@@ -27,6 +27,16 @@ O terminal mostra um endereço "Network", por exemplo `http://192.168.0.15:4173`
 - **Sala de jogos** (botão 🎮 no mapa): jogar livremente memória, caça-palavras, cruzadinha, ache o erro e complete a palavra com as palavras do mundo atual.
 - Nos campos de digitar aparece o contador "digitado / total" (laranja enquanto falta, verde quando bate, vermelho se passar).
 
+## App no celular (PWA)
+
+O jogo pode ser instalado como app: ícone da coruja na tela inicial, tela cheia sem barra do navegador e funcionamento offline depois da primeira abertura.
+
+- **iPhone/iPad:** abra no Safari → Compartilhar ⬆️ → "Adicionar à Tela de Início".
+- **Android:** abra no Chrome → menu ⋮ → "Instalar app". Para a instalação completa e o modo offline, o Android exige o site em HTTPS (ou localhost).
+- Na tela de jogadores há o botão "📲 Instalar o app", que mostra esses passos ou abre o pedido de instalação do próprio navegador.
+
+Arquivos: `public/manifest.webmanifest`, `public/sw.js` (cache offline) e `public/icons/`. Ao mudar o `sw.js`, troque a versão em `CACHE` para os aparelhos pegarem a atualização.
+
 ## Recompensas
 
 - **Quebra-cabeça:** cada mundo tem uma figura de 9 peças. Cada estrela ganha no mundo vale 1 peça, e a Missão do dia dá 1 peça bônus. Cada peça traz uma palavra em inglês do mundo, e cada lugar do tabuleiro mostra uma figura: a criança precisa saber o que a palavra significa para encaixar a peça. Ao completar, aparece o prêmio.

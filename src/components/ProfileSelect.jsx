@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Mascot from './Mascot'
 import Avatar, { isImage, imageToAvatar } from './Avatar'
+import InstallButton from './InstallButton'
 import { exportCode, importCode } from '../lib/storage'
 
 const AVATARS = ['🦊', '🐯', '🐼', '🦄', '🐲', '🐨', '🦖', '🐙', '🦈', '🐧', '🦁', '🐸', '🐵', '🦉', '🐱', '🐶', '🦋', '🐢', '🚀', '⚽', '🎮', '🦸', '🧙', '👸',
@@ -88,6 +89,7 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
           <button className="link-btn" onClick={() => setBackup(true)}>💾 Backup do progresso</button>
         </div>
       )}
+      {!creating && <InstallButton />}
       <AnimatePresence>{backup && <Backup state={fullState} onRestore={onRestore} onClose={() => setBackup(false)} />}</AnimatePresence>
 
       <AnimatePresence>

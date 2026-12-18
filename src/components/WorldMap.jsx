@@ -6,12 +6,12 @@ import { PIECES, puzzleState } from '../data/puzzles'
 
 // Zig-zag trail of levels. Next level unlocks with at least 1 star.
 const POS = [
-  { x: 25, y: 89 },
-  { x: 70, y: 75 },
-  { x: 30, y: 61 },
+  { x: 25, y: 85 },
+  { x: 70, y: 72 },
+  { x: 30, y: 59 },
   { x: 72, y: 47 },
   { x: 28, y: 33 },
-  { x: 66, y: 19 },
+  { x: 66, y: 20 },
 ]
 const DECO_POS = ['d1', 'd2', 'd3', 'd4']
 
@@ -31,6 +31,7 @@ export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound
 
   return (
     <div className="map">
+      <div className="map-header">
       <div className="map-top">
         <button className="player-chip" onClick={onSwitch} title="Trocar jogador">
           <Avatar value={profile.avatar} className="chip-avatar" /> {profile.name}
@@ -58,6 +59,7 @@ export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound
           </motion.div>
         </AnimatePresence>
         <button className="icon-btn" disabled={worldIdx === worlds.length - 1} onClick={() => setWorldIdx(worldIdx + 1)} aria-label="Próximo mundo">▶</button>
+      </div>
       </div>
 
       <AnimatePresence mode="wait">
