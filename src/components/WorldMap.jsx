@@ -54,7 +54,6 @@ export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound
             <div>
               <small>Mundo {worldIdx + 1} de {worlds.length}</small>
               <b>{world.title}</b>
-              <small>{world.subtitle}</small>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -111,22 +110,28 @@ export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound
         </motion.div>
       </AnimatePresence>
 
-      <div className="map-actions">
-        <motion.button className={`practice-btn mission ${missionDone ? 'done' : ''}`} whileTap={{ scale: 0.95 }} whileHover={{ y: -3 }} onClick={onMission}>
-          {missionDone ? '✅ Missão de hoje feita' : '⭐ Missão do dia'}
+      <nav className="tabbar" aria-label="Atalhos">
+        <motion.button className={`tab mission ${missionDone ? 'done' : ''}`} whileTap={{ scale: 0.9 }} onClick={onMission}>
+          <span className="tab-ico">{missionDone ? '✅' : '⭐'}</span>
+          <span className="tab-label">{missionDone ? 'Missão feita' : 'Missão do dia'}</span>
         </motion.button>
-        <motion.button className="practice-btn" whileTap={{ scale: 0.95 }} whileHover={{ y: -3 }} onClick={onGames}>
-          🎮 Jogos
+        <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onGames}>
+          <span className="tab-ico">🎮</span>
+          <span className="tab-label">Jogos</span>
         </motion.button>
-        <motion.button className="practice-btn" whileTap={{ scale: 0.95 }} whileHover={{ y: -3 }} onClick={onPuzzle}>
-          🧩 Quebra-cabeça <span className="count">{puzzleState(profile, world).placed.length}/{PIECES}</span>
+        <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPuzzle}>
+          <span className="tab-ico">🧩</span>
+          <span className="tab-label">Quebra-cabeça</span>
+          <span className="tab-badge info">{puzzleState(profile, world).placed.length}/{PIECES}</span>
         </motion.button>
         {toPractice > 0 && (
-          <motion.button className="practice-btn" whileTap={{ scale: 0.95 }} whileHover={{ y: -3 }} onClick={onPractice}>
-            💪 Treinar meus erros <span>{toPractice}</span>
+          <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPractice}>
+            <span className="tab-ico">💪</span>
+            <span className="tab-label">Treinar erros</span>
+            <span className="tab-badge">{toPractice}</span>
           </motion.button>
         )}
-      </div>
+      </nav>
     </div>
   )
 }
