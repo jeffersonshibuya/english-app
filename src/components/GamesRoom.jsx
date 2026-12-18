@@ -1,0 +1,32 @@
+import { motion } from 'framer-motion'
+
+export const GAMES = [
+  { kind: 'memory', icon: '🧠', title: 'Jogo da memória', desc: 'Ache os pares e veja como se escreve' },
+  { kind: 'wordsearch', icon: '🔎', title: 'Caça-palavras', desc: 'Encontre as palavras escondidas' },
+  { kind: 'crossword', icon: '✏️', title: 'Cruzadinha', desc: 'Escreva as palavras que se cruzam' },
+  { kind: 'fix', icon: '🐞', title: 'Ache o erro', desc: 'Corrija a palavra escrita errado' },
+  { kind: 'complete', icon: '🧩', title: 'Complete a palavra', desc: 'Coloque as letras que faltam' },
+]
+
+// Free play with the words of the chosen world.
+export default function GamesRoom({ world, onPlay, onBack }) {
+  return (
+    <div className="games-room">
+      <div className="level-top">
+        <button className="icon-btn" onClick={onBack} aria-label="Voltar ao mapa">✕</button>
+        <h1 className="puzzle-title">🎮 Sala de jogos</h1>
+      </div>
+      <p className="hint">Palavras do mundo {world.emoji} <b>{world.title}</b></p>
+      <div className="games-grid">
+        {GAMES.map((g, i) => (
+          <motion.button key={g.kind} className="game-card" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.06 }}
+            whileHover={{ y: -6, rotate: -1 }} whileTap={{ scale: 0.94 }} onClick={() => onPlay(g)}>
+            <span className="game-icon">{g.icon}</span>
+            <b>{g.title}</b>
+            <small>{g.desc}</small>
+          </motion.button>
+        ))}
+      </div>
+    </div>
+  )
+}
