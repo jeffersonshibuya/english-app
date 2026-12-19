@@ -17,7 +17,15 @@ window.addEventListener('beforeinstallprompt', (e) => {
 })
 
 // Installable app (PWA): register the service worker where the browser allows it.
-if ('serviceWorker' in navigator && window.isSecureContext && window.top === window.self) {
+// In development (npm run dev) there is no service worker, so changes always show up;
+// remove any worker left over from a build opened on the same address.
+if (import.meta.env.DEV && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then((regs) => {
+    if (!regs.length) return
+    Promise.all(regs.map((r) => r.unregister())).then(() => caches?.keys?.().then((ks) => Promise.all(ks.map((k) => caches.delete(k))))).then(() => location.reload())
+  })
+}
+if (import.meta.env.PROD && 'serviceWorker' in navigator && window.isSecureContext && window.top === window.self) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('./sw.js')
