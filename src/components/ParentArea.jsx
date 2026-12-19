@@ -612,7 +612,8 @@ function InviteSent({ invite, familyName, onNew }) {
         <p>Mande o link para o outro responsável. Vale até {fmtWhen(invite.expiresAt)}, uma vez só.</p>
       )}
       <div className="pa-invite-actions">
-        <a className="btn btn-primary" href={mail}>✉️ Enviar por e-mail</a>
+        <a className="btn btn-primary pa-whats" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        <a className="btn btn-light" href={mail}>✉️ E-mail</a>
         {typeof navigator.share === 'function' && <button type="button" className="btn btn-light" onClick={share}>📤 Compartilhar</button>}
         <button type="button" className="btn btn-light" onClick={copy}>{copied ? '✓ Link copiado' : '📋 Copiar link'}</button>
       </div>
