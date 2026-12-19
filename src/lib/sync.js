@@ -256,6 +256,14 @@ export async function listMembers(api, getToken) {
   return (rows ?? []).map((r) => ({ email: r.email ?? null, isMe: r.auth_subject === me, joinedAt: r.joined_at }))
 }
 
+// Invites this family made, newest first: who, until when, and whether someone already used it.
+export async function listInvites(api, getToken) {
+  const jwt = await signedIn(api, getToken)
+  const me = tokenSubject(jwt)
+  const rows = await call(api, jwt, 'invites?select=code,email,expires_at,used_at,used_by,created_by&order=expires_at.desc&limit=20')
+  return (rows ?? []).map((r) => ({ code: r.code, email: r.email ?? null, expiresAt: r.expires_at, usedAt: r.used_at ?? null, byMe: r.created_by === me }))
+}
+
 // A one-time code (valid 48 hours) for another parent to join this family: { code, expiresAt }
 // With an e-mail, that Google account joins by itself the first time it signs in (valid 7 days).
 export async function createInvite(api, getToken, email) {

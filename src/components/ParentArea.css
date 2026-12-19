@@ -104,3 +104,9 @@
 .pa-invite-actions .btn { text-decoration: none; font-size: .95rem; padding: 9px 14px; }
 .pa-link { color: var(--primary); margin-top: 4px; align-self: center; }
 .pa-invite-actions .pa-whats { background: linear-gradient(180deg, #4be07b, #25d366); color: #053d1c; box-shadow: 0 6px 0 #128c4a; }
+.pa-inv-item.ok .pa-row-value { color: #1e9e55; font-weight: 800; }
+.pa-inv-item.old .pa-row-label, .pa-inv-item.old .pa-row-value { color: #9a93b8; }
+.pa-inv-item.wait .pa-row-value { color: #b26a00; }
+.pa-inv-item .pa-row { flex-wrap: wrap; row-gap: 2px; }
+.pa-inv-item .pa-row-label { min-width: 0; overflow-wrap: anywhere; }
+.pa-inv-item .pa-row-value { order: 3; flex-basis: 100%; padding-left: 42px; text-align: left; }

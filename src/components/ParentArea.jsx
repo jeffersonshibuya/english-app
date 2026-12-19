@@ -519,6 +519,7 @@ function Family({ cloud, info, onSaveInfo }) {
   const [members, setMembers] = useState(null)
   const [invite, setInvite] = useState(null)
   const [email, setEmail] = useState('')
+  const [round, setRound] = useState(0) // bump to reload the invites list
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -539,6 +540,8 @@ function Family({ cloud, info, onSaveInfo }) {
     setMsg('')
     try {
       setInvite(await cloud.createInvite(email.trim() || undefined))
+      setEmail('')
+      setRound((n) => n + 1)
     } catch (e) {
       setMsg(apiHelp(e))
     }
@@ -577,12 +580,59 @@ function Family({ cloud, info, onSaveInfo }) {
           {msg && <p className="pa-warn">{msg}</p>}
         </div>
       </Section>
+      {typeof cloud.invites === 'function' && <InvitesList cloud={cloud} round={round} familyName={info?.name} />}
     </>
   )
 }
 
+// Invites already made: accepted, waiting or expired. One can be sent again while it is valid.
+function InvitesList({ cloud, round, familyName }) {
+  const [list, setList] = useState(null)
+  const [open, setOpen] = useState(null) // code shown with the send buttons
+  useEffect(() => {
+    let alive = true
+    cloud
+      .invites()
+      .then((l) => alive && setList(l))
+      .catch((e) => alive && setList({ error: apiHelp(e) }))
+    return () => {
+      alive = false
+    }
+  }, [cloud, round])
+  const status = (i) =>
+    i.usedAt ? { icon: '✅', text: `Aceito em ${fmtDay(i.usedAt)}`, cls: 'ok' }
+    : new Date(i.expiresAt) < new Date() ? { icon: '🚫', text: 'Venceu', cls: 'old' }
+    : { icon: '⏳', text: `Esperando · até ${fmtDay(i.expiresAt).slice(0, 5)}`, cls: 'wait' }
+  return (
+    <Section title="💌 Convites enviados" note="O app não sabe se a mensagem chegou: ele mostra quando a pessoa abre o link e entra com o Google.">
+      {list === null ? (
+        <p className="pa-empty">Carregando…</p>
+      ) : list.error ? (
+        <p className="pa-empty">{list.error}</p>
+      ) : !list.length ? (
+        <p className="pa-empty">Nenhum convite ainda.</p>
+      ) : (
+        list.map((i) => {
+          const st = status(i)
+          const canResend = st.cls === 'wait'
+          return (
+            <div key={i.code} className={`pa-inv-item ${st.cls}`}>
+              <Row icon={st.icon} label={i.email ?? `Link (código ${i.code})`} value={st.text} onClick={canResend ? () => setOpen(open === i.code ? null : i.code) : undefined} open={open === i.code} />
+              {open === i.code && (
+                <div className="pa-inline">
+                  <InviteSent invite={i} familyName={familyName} onNew={() => setOpen(null)} newLabel="Fechar" />
+                </div>
+              )}
+            </div>
+          )
+        })
+      )}
+    </Section>
+  )
+}
+
 // The invite is ready: send the link by e-mail, share it (WhatsApp etc.) or copy it.
-function InviteSent({ invite, familyName, onNew }) {
+function InviteSent({ invite, familyName, onNew, newLabel = 'Convidar outra pessoa' }) {
   const [copied, setCopied] = useState(false)
   const link = `${location.origin}${location.pathname}?convite=${invite.code}`
   const who = familyName ? `da ${familyName}` : 'da nossa família'
@@ -618,7 +668,7 @@ function InviteSent({ invite, familyName, onNew }) {
         <button type="button" className="btn btn-light" onClick={copy}>{copied ? '✓ Link copiado' : '📋 Copiar link'}</button>
       </div>
       <small className="pa-sub">Código do convite: <b>{invite.code}</b></small>
-      <button type="button" className="link-btn pa-link" onClick={onNew}>Convidar outra pessoa</button>
+      <button type="button" className="link-btn pa-link" onClick={onNew}>{newLabel}</button>
     </div>
   )
 }
