@@ -139,6 +139,7 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
       <AnimatePresence>
         {creating && (
           <motion.form className="create-form" onSubmit={submit} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }}>
+            <button type="button" className="form-back" onClick={close}>← Voltar</button>
             <div className="edit-preview"><Avatar value={avatar} className="edit-avatar" /> {name || '...'}</div>
             <input className="type-input" placeholder="Seu nome" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} maxLength={16} autoFocus />
 
