@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import ProfileSelect from './components/ProfileSelect'
-import WorldMap, { worldUnlocked } from './components/WorldMap'
-import Level, { buildPractice, buildMission, miniQueue, MINI, gameItems } from './components/Level'
+import WorldMap, { worldUnlocked, TopBar, TabBar } from './components/WorldMap'
+import Journey from './components/Journey'
+import { STORIES } from './data/stories'
+import Level, { buildPractice, buildMission, miniQueue, MINI, gameItems, dueCount, storyQueue } from './components/Level'
+import { review, difficulty } from './lib/srs'
+import { INDEX } from './data/worlds'
 import GamesRoom from './components/GamesRoom'
 import Puzzle from './components/Puzzle'
 import Prizes from './components/Prizes'
@@ -21,7 +25,7 @@ const lastOpenWorld = (p) => (p ? WORLDS.reduce((acc, _, i) => (worldUnlocked(WO
 
 export default function App() {
   const [state, setState] = useState(loadState)
-  const [screen, setScreen] = useState(() => (loadState().activeId ? 'map' : 'profiles'))
+  const [screen, setScreen] = useState(() => (loadState().activeId ? 'journey' : 'profiles'))
   const profile = state.profiles.find((p) => p.id === state.activeId)
   const [worldIdx, setWorldIdx] = useState(() => lastOpenWorld(profile))
   const [levelIdx, setLevelIdx] = useState(0)
@@ -29,6 +33,7 @@ export default function App() {
   const [run, setRun] = useState(0) // bump to restart a level
   const [result, setResult] = useState(null)
   const [showMedals, setShowMedals] = useState(false)
+  const [back, setBack] = useState('map') // where a free round (game, story) returns to
 
   useEffect(() => {
     saveState(state)
@@ -59,10 +64,15 @@ export default function App() {
   const playGame = (g) => {
     const pool = gameWorld.levels.flatMap((l) => l.pool)
     const lvl = { id: 'games', title: g.title, icon: g.icon, free: true, game: g }
+    setBack('games')
     const queue = MINI.includes(g.kind)
       ? [miniQueue(g.kind, pool)]
       : gameItems(pool, 6).map((item, i) => ({ kind: g.kind, item, key: `${i}` }))
     startSpecial(lvl, queue)
+  }
+  const playStory = (story, from) => {
+    setBack(from)
+    startSpecial({ id: 'story', title: story.pt, icon: '📖', free: true, story }, storyQueue(story))
   }
   const missionDone = profile?.missions?.includes(today())
   const rewards = state.settings.rewards ?? DEFAULT_REWARDS
@@ -96,6 +106,10 @@ export default function App() {
       return got
     }
     missed.forEach((k) => (p.mistakes[k] = (p.mistakes[k] ?? 0) + 1))
+    if (!special?.level.free) {
+      p.srs = review(p.srs, hits, missed, (k) => !!INDEX[k])
+      p.recent = [...(p.recent ?? []), ...hits.map(() => true), ...missed.map(() => false)].slice(-40)
+    }
     if (special?.level.mission) {
       if (!p.missions.includes(today())) {
         p.missions = [...p.missions, today()].slice(-120)
@@ -108,6 +122,15 @@ export default function App() {
           pieces = 1
         }
       }
+    } else if (special?.level.story) {
+      const id = special.level.story.id
+      if (!p.stories?.includes(id) && errors === 0) {
+        p.stories = [...(p.stories ?? []), id]
+        pts += RULES.story
+        note = 'Historinha perfeita!'
+      } else if (!p.stories?.includes(id)) {
+        note = `Acerte todas as perguntas para ganhar ${RULES.story} pontos com esta historinha.`
+      } else pts += extra(RULES.game)
     } else if (special?.level.free) {
       pts += extra(RULES.game)
     } else if (special) {
@@ -157,13 +180,13 @@ export default function App() {
           onPick={(id) => {
             setState((s) => ({ ...s, activeId: id }))
             setWorldIdx(lastOpenWorld(state.profiles.find((p) => p.id === id)))
-            setScreen('map')
+            setScreen('journey')
           }}
           onCreate={(name, avatar) => {
             const p = newProfile(name, avatar)
             setState((s) => ({ ...s, profiles: [...s.profiles, p], activeId: p.id }))
             setWorldIdx(0)
-            setScreen('map')
+            setScreen('journey')
           }}
           fullState={state}
           onUpdate={(id, name, avatar) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === id ? { ...p, name, avatar } : p)) }))}
@@ -174,33 +197,33 @@ export default function App() {
           onDelete={(id) => setState((s) => ({ ...s, profiles: s.profiles.filter((p) => p.id !== id), activeId: s.activeId === id ? null : s.activeId }))}
         />
       )
+    const top = (
+      <TopBar profile={profile} sound={state.settings.sound}
+        onToggleSound={() => setState((s) => ({ ...s, settings: { ...s.settings, sound: !s.settings.sound } }))}
+        onSwitch={() => setScreen('profiles')} onMedals={() => setShowMedals(true)} onPrizes={() => setScreen('prizes')} />
+    )
+    const tabs = (
+      <TabBar active={screen} profile={profile} missionDone={missionDone} reviews={dueCount(profile)}
+        onJourney={() => setScreen('journey')} onMission={mission} onGames={() => setScreen('games')}
+        onPrizes={() => setScreen('prizes')} onPractice={practice} />
+    )
+    if (screen === 'journey')
+      return <Journey worlds={WORLDS} profile={profile} top={top} tabs={tabs} onOpen={(i) => { setWorldIdx(i); setScreen('map') }} />
     if (screen === 'map')
       return (
-        <WorldMap
-          worlds={WORLDS}
-          worldIdx={worldIdx}
-          setWorldIdx={setWorldIdx}
-          profile={profile}
-          sound={state.settings.sound}
-          onToggleSound={() => setState((s) => ({ ...s, settings: { ...s.settings, sound: !s.settings.sound } }))}
-          onPlay={(i) => play(worldIdx, i)}
-          onSwitch={() => setScreen('profiles')}
-          onMedals={() => setShowMedals(true)}
-          onPractice={practice}
-          onMission={mission}
-          missionDone={missionDone}
-          onPrizes={() => setScreen('prizes')}
-          onGames={() => setScreen('games')}
-        />
+        <WorldMap worlds={WORLDS} worldIdx={worldIdx} setWorldIdx={setWorldIdx} profile={profile} top={top} tabs={tabs}
+          onPlay={(i) => play(worldIdx, i)} story={STORIES.find((st) => st.world === world.id)} onStory={(st) => playStory(st, 'map')} />
       )
     if (screen === 'games')
       return (
-        <GamesRoom world={gameWorld} onPlay={playGame} onBack={() => setScreen('map')}
+        <GamesRoom world={gameWorld} onPlay={playGame} onBack={() => setScreen('journey')}
+          stories={STORIES.filter((st) => { const wi = WORLDS.findIndex((w) => w.id === st.world); return wi >= 0 && (profile.stars[WORLDS[wi].levels[2].id] ?? 0) > 0 })}
+          storiesDone={profile.stories ?? []} onStory={(st) => playStory(st, 'games')}
           onPuzzle={() => setScreen('puzzle')} puzzleInfo={`${puzzleState(profile, gameWorld).placed.length}/${PIECES} peças`} />
       )
     if (screen === 'prizes')
       return (
-        <Prizes profile={profile} rewards={rewards} onRedeem={redeem} onBack={() => setScreen('map')}
+        <Prizes profile={profile} rewards={rewards} onRedeem={redeem} onBack={() => setScreen('journey')}
           onSaveRewards={(l) => setState((s) => ({ ...s, settings: { ...s.settings, rewards: l } }))} />
       )
     if (screen === 'puzzle')
@@ -215,15 +238,15 @@ export default function App() {
         />
       )
     if (screen === 'level')
-      return <Level key={run} level={level} initialQueue={special?.queue} onExit={() => setScreen(special?.level.free ? 'games' : 'map')} onFinish={finish} />
+      return <Level key={run} level={level} initialQueue={special?.queue} mode={difficulty(profile.recent)} onExit={() => setScreen(special?.level.free ? back : 'map')} onFinish={finish} />
     const next = nextTarget()
     return (
       <Results
         level={level}
         {...result}
         hasNext={!!next}
-        onMap={() => setScreen(special?.level.free ? 'games' : 'map')}
-        onRetry={() => (special?.level.free ? playGame(special.level.game) : special?.level.practice ? practice() : special ? mission() : play(worldIdx, levelIdx))}
+        onMap={() => setScreen(special?.level.free ? back : 'map')}
+        onRetry={() => (special?.level.story ? playStory(special.level.story, back) : special?.level.free ? playGame(special.level.game) : special?.level.practice ? practice() : special ? mission() : play(worldIdx, levelIdx))}
         onNext={() => next && play(...next)}
       />
     )

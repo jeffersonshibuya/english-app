@@ -14,49 +14,90 @@ const POS = [
 ]
 const DECO_POS = ['d1', 'd2', 'd3', 'd4']
 
-export const worldUnlocked = (worlds, profile, wi) => wi === 0 || worlds[wi - 1].levels.every((l) => (profile.stars[l.id] ?? 0) > 0)
+// A place opens when the one before it is done, or when the child already has stars in it.
+export const worldUnlocked = (worlds, profile, wi) =>
+  wi === 0 || worlds[wi - 1].levels.every((l) => (profile.stars[l.id] ?? 0) > 0) || worlds[wi].levels.some((l) => profile.stars[l.id])
 
-export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound, onToggleSound, onPlay, onSwitch, onMedals, onPractice, onMission, missionDone, onPrizes, onGames }) {
+export function TopBar({ profile, sound, onToggleSound, onSwitch, onMedals, onPrizes }) {
+  return (
+    <div className="map-top">
+      <button className="player-chip" onClick={onSwitch} title="Trocar jogador">
+        <Avatar value={profile.avatar} className="chip-avatar" /> {profile.name}
+      </button>
+      <div className="chips">
+        <div className="chip streak" title="Dias seguidos jogando">🔥 {streak(profile.days)}</div>
+        <button className="chip coins" onClick={onPrizes} title="Meus pontos">🪙 {profile.points ?? 0}</button>
+        <button className="chip" onClick={onMedals} title="Medalhas">🏅</button>
+        <button className="chip" onClick={onToggleSound} title={sound ? 'Desligar efeitos' : 'Ligar efeitos'} aria-label="Efeitos sonoros">
+          {sound ? '🔔' : '🔕'}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function TabBar({ active, profile, missionDone, reviews = 0, onJourney, onMission, onGames, onPrizes, onPractice }) {
+  const toPractice = Object.values(profile.mistakes).filter((n) => n > 0).length
+  return (
+    <nav className="tabbar" aria-label="Atalhos">
+      <motion.button className={`tab ${active === 'journey' ? 'active' : ''}`} whileTap={{ scale: 0.9 }} onClick={onJourney}>
+        <span className="tab-ico">🗺️</span>
+        <span className="tab-label">Jornada</span>
+      </motion.button>
+      <motion.button className={`tab mission ${missionDone ? 'done' : ''}`} whileTap={{ scale: 0.9 }} onClick={onMission}>
+        <span className="tab-ico">{missionDone ? '✅' : '⭐'}</span>
+        <span className="tab-label">{missionDone ? 'Feita!' : 'Missão'}</span>
+        {!missionDone && reviews > 0 && <span className="tab-badge" title="Palavras para revisar hoje">{reviews}</span>}
+      </motion.button>
+      <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onGames}>
+        <span className="tab-ico">🎮</span>
+        <span className="tab-label">Jogos</span>
+      </motion.button>
+      <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPrizes}>
+        <span className="tab-ico">🎁</span>
+        <span className="tab-label">Prêmios</span>
+        <span className="tab-badge info">{profile.points ?? 0}</span>
+      </motion.button>
+      {toPractice > 0 && (
+        <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPractice}>
+          <span className="tab-ico">💪</span>
+          <span className="tab-label">Erros</span>
+          <span className="tab-badge">{toPractice}</span>
+        </motion.button>
+      )}
+    </nav>
+  )
+}
+
+// One place of the journey: its 6 levels on a trail, plus its story.
+export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, onPlay, onStory, story, top, tabs }) {
   const world = worlds[worldIdx]
   const levels = world.levels
   const unlocked = (i) => (i === 0 ? worldUnlocked(worlds, profile, worldIdx) : (profile.stars[levels[i - 1].id] ?? 0) > 0)
   const currentIdx = Math.max(0, levels.findIndex((l, i) => unlocked(i) && !profile.stars[l.id]))
   const allDone = levels.every((l) => profile.stars[l.id])
-  const days = streak(profile.days)
-  const toPractice = Object.values(profile.mistakes).filter((n) => n > 0).length
   const path = POS.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ')
   const nextOpen = worldIdx + 1 < worlds.length && worldUnlocked(worlds, profile, worldIdx + 1)
+  const storyOpen = story && (profile.stars[levels[2].id] ?? 0) > 0
+  const storyDone = story && profile.stories?.includes(story.id)
 
   return (
     <div className="map">
       <div className="map-header">
-      <div className="map-top">
-        <button className="player-chip" onClick={onSwitch} title="Trocar jogador">
-          <Avatar value={profile.avatar} className="chip-avatar" /> {profile.name}
-        </button>
-        <div className="chips">
-          <div className="chip streak" title="Dias seguidos jogando">🔥 {days}</div>
-          <button className="chip coins" onClick={onPrizes} title="Meus pontos">🪙 {profile.points ?? 0}</button>
-          <button className="chip" onClick={onMedals} title="Medalhas">🏅</button>
-          <button className="chip" onClick={onToggleSound} title={sound ? 'Desligar efeitos' : 'Ligar efeitos'} aria-label="Efeitos sonoros">
-            {sound ? '🔔' : '🔕'}
-          </button>
+        {top}
+        <div className="world-nav">
+          <button className="icon-btn" disabled={worldIdx === 0} onClick={() => setWorldIdx(worldIdx - 1)} aria-label="Lugar anterior">◀</button>
+          <AnimatePresence mode="wait">
+            <motion.div key={world.id} className="world-title" initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }}>
+              <span>{world.placeEmoji ?? world.emoji}</span>
+              <div>
+                <small>Lugar {worldIdx + 1} de {worlds.length} · {world.title}</small>
+                <b>{world.place ?? world.subtitle}</b>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+          <button className="icon-btn" disabled={worldIdx === worlds.length - 1} onClick={() => setWorldIdx(worldIdx + 1)} aria-label="Próximo lugar">▶</button>
         </div>
-      </div>
-
-      <div className="world-nav">
-        <button className="icon-btn" disabled={worldIdx === 0} onClick={() => setWorldIdx(worldIdx - 1)} aria-label="Mundo anterior">◀</button>
-        <AnimatePresence mode="wait">
-          <motion.div key={world.id} className="world-title" initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }}>
-            <span>{world.emoji}</span>
-            <div>
-              <small>Mundo {worldIdx + 1} de {worlds.length}</small>
-              <b>{world.title}</b>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-        <button className="icon-btn" disabled={worldIdx === worlds.length - 1} onClick={() => setWorldIdx(worldIdx + 1)} aria-label="Próximo mundo">▶</button>
-      </div>
       </div>
 
       <AnimatePresence mode="wait">
@@ -97,39 +138,26 @@ export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound
             )
           })}
           {!worldUnlocked(worlds, profile, worldIdx) && (
-            <div className="world-lock">🔒 Termine o Mundo {worldIdx} para abrir este mundo</div>
+            <div className="world-lock">🔒 Termine {worlds[worldIdx - 1].place} para chegar aqui</div>
+          )}
+          {story && (
+            <motion.button className={`story-sign ${storyOpen ? '' : 'locked'} ${storyDone ? 'done' : ''}`} disabled={!storyOpen} onClick={() => onStory(story)}
+              whileTap={storyOpen ? { scale: 0.9 } : {}} animate={storyOpen && !storyDone ? { rotate: [-3, 3, -3] } : {}} transition={{ repeat: Infinity, duration: 1.6 }}
+              title={storyOpen ? story.pt : 'Ganhe estrelas na fase 3 para abrir a historinha'}>
+              <span>{storyOpen ? story.emoji : '🔒'}</span>
+              <small>{storyDone ? 'Historinha ✓' : 'Historinha'}</small>
+            </motion.button>
           )}
           {allDone && (
             <motion.button className="next-world" whileTap={{ scale: 0.92 }} animate={{ scale: [1, 1.06, 1] }} transition={{ repeat: Infinity, duration: 1.6 }}
               onClick={() => nextOpen && setWorldIdx(worldIdx + 1)}>
-              {nextOpen ? 'Mundo completo! Ir para o próximo ➜' : '🎉 Você completou todos os mundos!'}
+              {nextOpen ? `Lugar completo! Ir para: ${worlds[worldIdx + 1].place} ➜` : '🎉 Você completou a jornada!'}
             </motion.button>
           )}
         </motion.div>
       </AnimatePresence>
 
-      <nav className="tabbar" aria-label="Atalhos">
-        <motion.button className={`tab mission ${missionDone ? 'done' : ''}`} whileTap={{ scale: 0.9 }} onClick={onMission}>
-          <span className="tab-ico">{missionDone ? '✅' : '⭐'}</span>
-          <span className="tab-label">{missionDone ? 'Missão feita' : 'Missão do dia'}</span>
-        </motion.button>
-        <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onGames}>
-          <span className="tab-ico">🎮</span>
-          <span className="tab-label">Jogos</span>
-        </motion.button>
-        <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPrizes}>
-          <span className="tab-ico">🎁</span>
-          <span className="tab-label">Prêmios</span>
-          <span className="tab-badge info">{profile.points ?? 0}</span>
-        </motion.button>
-        {toPractice > 0 && (
-          <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPractice}>
-            <span className="tab-ico">💪</span>
-            <span className="tab-label">Treinar erros</span>
-            <span className="tab-badge">{toPractice}</span>
-          </motion.button>
-        )}
-      </nav>
+      {tabs}
     </div>
   )
 }

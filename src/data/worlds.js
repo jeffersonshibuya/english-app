@@ -12,6 +12,47 @@ const s = (text, pt, emoji, anim = 'bounce', prop) => ({ words: text.split(' '),
 // gap: text uses ___ for the blank; answer is the right word; options include it
 const g = (text, answer, options, pt, emoji) => ({ text, answer, options, pt, emoji })
 
+/* ---------- Place 0: First steps (the basics) ---------- */
+const GREET = [
+  w('hello', 'olá', '👋'), w('goodbye', 'tchau', '🚶‍♀️'), w('good morning', 'bom dia', '🌅'), w('good night', 'boa noite', '🌙'),
+  w('friend', 'amigo(a)', '🧑‍🤝‍🧑'), w('name', 'nome', '📛'), w('boy', 'menino', '👦'), w('girl', 'menina', '👧'),
+]
+const MANNERS = [
+  w('please', 'por favor', '🙏'), w('thank you', 'obrigado(a)', '💐'), w('sorry', 'desculpa', '😔'), w('yes', 'sim', '👍'),
+  w('no', 'não', '👎'), w('excuse me', 'com licença', '🙋'),
+]
+const letter = (L, word, emoji) => ({ en: L, pt: `letra ${L} (${word})`, emoji: L, hint: emoji })
+const ABC_1 = 'ABCDEFGHIJKLM'.split('').map((L) => letter(L, '', ''))
+const ABC_2 = 'NOPQRSTUVWXYZ'.split('').map((L) => letter(L, '', ''))
+const BASIC_GAPS = [
+  g('Hello! My ___ is Ana.', 'name', ['name', 'nose', 'cat'], 'Olá! Meu nome é Ana.', '👧📛'),
+  g('I ___ eight years old.', 'am', ['am', 'is', 'are'], 'Eu tenho oito anos.', '8️⃣'),
+  g('Good ___! It is the morning.', 'morning', ['morning', 'night', 'bye'], 'Bom dia!', '🌅'),
+  g('Thank ___ very much!', 'you', ['you', 'me', 'yes'], 'Muito obrigado!', '💐'),
+  g('Can I have water, ___?', 'please', ['please', 'sorry', 'no'], 'Posso tomar água, por favor?', '💧🙏'),
+  g('I am a ___. I am Pedro.', 'boy', ['boy', 'girl', 'dog'], 'Eu sou um menino. Sou o Pedro.', '👦'),
+]
+const BASIC_SENT = [
+  s('Hello, my name is Ana', 'Olá, meu nome é Ana', '👋', 'wiggle'),
+  s('Nice to meet you', 'Prazer em te conhecer', '🤝', 'dance'),
+  s('Good morning, teacher', 'Bom dia, professora', '🌅', 'bounce'),
+  s('Thank you very much', 'Muito obrigado', '💐', 'jump'),
+  s('You are my friend', 'Você é meu amigo', '🧑‍🤝‍🧑', 'dance'),
+  s('See you tomorrow', 'Até amanhã', '🚶‍♀️', 'walk'),
+]
+const WORLD0 = {
+  id: 'w0', title: 'First Steps', subtitle: 'Primeiros passos', emoji: '👋', theme: 'start',
+  deco: ['🎈', '🌟', '🎵', '🌼'],
+  levels: [
+    { id: 'w0l1', title: 'Olá!', icon: '👋', pool: GREET, plan: ['listen', 'listen', 'tiles', 'listen', 'memory', 'listen', 'complete', 'listen'] },
+    { id: 'w0l2', title: 'Educação', icon: '🙏', pool: MANNERS, review: GREET, plan: ['listen', 'listen', 'tiles', 'listen', 'complete', 'listen', 'listen', 'fix'] },
+    { id: 'w0l3', title: 'Alfabeto A-M', icon: '🔤', pool: ABC_1, plan: ['listen', 'listen', 'listen', 'listen', 'listen', 'listen', 'listen', 'listen'] },
+    { id: 'w0l4', title: 'Alfabeto N-Z', icon: '🔠', pool: ABC_2, plan: ['listen', 'listen', 'listen', 'listen', 'listen', 'listen', 'listen', 'listen'] },
+    { id: 'w0l5', title: 'Me apresentando', icon: '📛', gaps: BASIC_GAPS, sentences: BASIC_SENT, pool: GREET, plan: ['gap', 'sentence', 'gap', 'listen', 'sentence', 'gap', 'sentence', 'gap'] },
+    { id: 'w0l6', title: 'Desafio', icon: '🏆', gaps: BASIC_GAPS, sentences: BASIC_SENT, pool: [...GREET, ...MANNERS], plan: ['listen', 'tiles', 'gap', 'sentence', 'type', 'gap', 'sentence', 'complete', 'wordsearch', 'dictation'] },
+  ],
+}
+
 /* ---------- World 2: Family & Home ---------- */
 const FAMILY = [
   w('mother', 'mãe', '👩'), w('father', 'pai', '👨'), w('sister', 'irmã', '👧'), w('brother', 'irmão', '👦'),
@@ -228,7 +269,98 @@ const WORLD6 = {
   ],
 }
 
-export const WORLDS = [{ ...WORLD1, theme: 'forest', deco: ['🌳', '🌴', '🌻', '🍄'] }, WORLD2, WORLD3, WORLD4, WORLD5, WORLD6]
+
+/* ---------- World 7: Clothes & Weather ---------- */
+const CLOTHES = [
+  w('shirt', 'camiseta', '👕'), w('pants', 'calça', '👖'), w('dress', 'vestido', '👗'), w('shoes', 'sapatos', '👟'),
+  w('cap', 'boné', '🧢'), w('socks', 'meias', '🧦'), w('jacket', 'jaqueta', '🧥'), w('scarf', 'cachecol', '🧣'),
+  w('gloves', 'luvas', '🧤'), w('sunglasses', 'óculos de sol', '🕶️'),
+]
+const WEATHER = [
+  w('sunny', 'ensolarado', '☀️'), w('rainy', 'chuvoso', '🌧️'), w('cloudy', 'nublado', '☁️'), w('windy', 'ventando', '🌬️'),
+  w('snowy', 'com neve', '🌨️'), w('hot', 'quente', '🥵'), w('stormy', 'tempestade', '⛈️'), w('rainbow', 'arco-íris', '🌈'),
+]
+const WEATHER_GAPS = [
+  g("It ___ sunny today.", 'is', ['is', 'are', 'am'], 'Está ensolarado hoje.', '☀️'),
+  g("It is rainy. Take an ___.", 'umbrella', ['umbrella', 'apple', 'egg'], 'Está chovendo. Leve um guarda-chuva.', '☔'),
+  g("I am ___ a red shirt.", 'wearing', ['wearing', 'wear', 'wears'], 'Estou usando uma camiseta vermelha.', '👕'),
+  g("She is wearing a ___.", 'dress', ['dress', 'dog', 'door'], 'Ela está usando um vestido.', '👗'),
+  g("It is cold. Put ___ your jacket.", 'on', ['on', 'in', 'at'], 'Está frio. Coloque sua jaqueta.', '🧥'),
+  g("There ___ a cat on the bed.", 'is', ['is', 'are'], 'Tem um gato na cama.', '🐱🛏️'),
+  g("There ___ two socks.", 'are', ['is', 'are'], 'Tem duas meias.', '🧦🧦'),
+  g("___ is the weather like? It is windy.", 'What', ['What', 'Who', 'Where'], 'Como está o tempo? Está ventando.', '🌬️'),
+]
+const WEATHER_SENT = [
+  s('It is sunny today', 'Está ensolarado hoje', '☀️', 'dance'),
+  s('It is raining', 'Está chovendo', '🌧️', 'wiggle'),
+  s('I am wearing my cap', 'Estou usando meu boné', '🧢', 'walk'),
+  s('Put on your shoes', 'Coloque seus sapatos', '👟', 'run'),
+  s('There are three socks', 'Tem três meias', '🧦'),
+  s('I like rainy days', 'Eu gosto de dias chuvosos', '🌧️', 'jump'),
+]
+const WORLD7 = {
+  id: 'w7', title: 'Clothes & Weather', subtitle: 'Roupas e Tempo', emoji: '🌦️', theme: 'weather',
+  deco: ['🌈', '☂️', '🌤️', '🪁'],
+  levels: [
+    { id: 'w7l1', title: 'Roupas', icon: '👕', pool: CLOTHES, review: COLORS, plan: ['listen', 'listen', 'tiles', 'memory', 'complete', 'listen', 'tiles', 'fix'] },
+    { id: 'w7l2', title: 'Tempo', icon: '🌦️', pool: WEATHER, review: CLOTHES, plan: ['listen', 'tiles', 'listen', 'complete', 'memory', 'tiles', 'type', 'fix'] },
+    { id: 'w7l3', title: 'There is / are', icon: '🧩', gaps: WEATHER_GAPS, pool: CLOTHES, plan: ['gap', 'gap', 'listen', 'gap', 'gap', 'type', 'gap', 'gap'] },
+    { id: 'w7l4', title: 'Soletrando', icon: '✏️', pool: [...CLOTHES, ...WEATHER], plan: ['wordsearch', 'type', 'complete', 'fix', 'listen', 'type', 'crossword', 'fix'] },
+    { id: 'w7l5', title: 'Frases', icon: '💬', sentences: WEATHER_SENT, gaps: WEATHER_GAPS, pool: WEATHER, plan: ['sentence', 'dictation', 'gap', 'sentence', 'sentence', 'gap', 'sentence', 'dictation'] },
+    { id: 'w7l6', title: 'Desafio', icon: '🏆', sentences: WEATHER_SENT, gaps: WEATHER_GAPS, pool: [...CLOTHES, ...WEATHER], plan: ['listen', 'type', 'gap', 'sentence', 'type', 'gap', 'dictation', 'type', 'gap', 'dictation', 'fix', 'crossword'] },
+  ],
+}
+
+/* ---------- World 8: Body & Town ---------- */
+const BODY = [
+  w('head', 'cabeça', '🙆'), w('eyes', 'olhos', '👀'), w('ears', 'orelhas', '👂'), w('nose', 'nariz', '👃'),
+  w('mouth', 'boca', '👄'), w('hand', 'mão', '✋'), w('foot', 'pé', '🦶'), w('leg', 'perna', '🦵'),
+  w('arm', 'braço', '💪'), w('teeth', 'dentes', '🦷'),
+]
+const TOWN = [
+  w('park', 'parque', '🏞️'), w('hospital', 'hospital', '🏥'), w('store', 'loja', '🏪'), w('supermarket', 'supermercado', '🛒'),
+  w('restaurant', 'restaurante', '🍽️'), w('beach', 'praia', '🏖️'), w('zoo', 'zoológico', '🦓'), w('library', 'biblioteca', '🏛️'),
+  w('street', 'rua', '🛣️'), w('car', 'carro', '🚗'),
+]
+const TOWN_GAPS = [
+  g('I ___ swim. I am a good swimmer.', 'can', ['can', "can't"], 'Eu sei nadar.', '🏊'),
+  g("A fish ___ walk.", "can't", ['can', "can't"], 'Um peixe não consegue andar.', '🐟'),
+  g('Birds ___ fly.', 'can', ['can', "can't"], 'Pássaros conseguem voar.', '🐦'),
+  g('I see with my ___.', 'eyes', ['eyes', 'ears', 'feet'], 'Eu vejo com meus olhos.', '👀'),
+  g('I hear with my ___.', 'ears', ['nose', 'ears', 'hands'], 'Eu ouço com minhas orelhas.', '👂'),
+  g('The park is ___ to the school.', 'next', ['next', 'on', 'in'], 'O parque fica ao lado da escola.', '🏞️🏫'),
+  g('The car is ___ the house.', 'behind', ['behind', 'happy', 'blue'], 'O carro está atrás da casa.', '🏠🚗'),
+  g('The dog is ___ the two cats.', 'between', ['between', 'under', 'with'], 'O cachorro está entre os dois gatos.', '🐱🐶🐱'),
+  g('We buy food at the ___.', 'supermarket', ['supermarket', 'hospital', 'beach'], 'Compramos comida no supermercado.', '🛒'),
+]
+const TOWN_SENT = [
+  s('I can swim', 'Eu sei nadar', '🏊', 'swim'),
+  s("A cat can't fly", 'Um gato não consegue voar', '🐱', 'wiggle'),
+  s("Let's go to the park", 'Vamos ao parque', '🏞️', 'walk'),
+  s('My head hurts', 'Minha cabeça dói', '🤕', 'wiggle'),
+  s('The zoo is next to the park', 'O zoológico fica ao lado do parque', '🦓', 'walk'),
+  s('Wash your hands', 'Lave suas mãos', '🧼', 'brush'),
+]
+const WORLD8 = {
+  id: 'w8', title: 'Body & Town', subtitle: 'Corpo e Cidade', emoji: '🏙️', theme: 'town',
+  deco: ['🚗', '🏪', '🌳', '🚦'],
+  levels: [
+    { id: 'w8l1', title: 'Corpo', icon: '🦵', pool: BODY, review: FEELINGS, plan: ['listen', 'listen', 'tiles', 'memory', 'complete', 'listen', 'tiles', 'fix'] },
+    { id: 'w8l2', title: 'Cidade', icon: '🏙️', pool: TOWN, review: BODY, plan: ['listen', 'tiles', 'listen', 'complete', 'memory', 'tiles', 'type', 'fix'] },
+    { id: 'w8l3', title: "Can / Can't", icon: '🧩', gaps: TOWN_GAPS.slice(0, 5), pool: BODY, plan: ['gap', 'gap', 'listen', 'gap', 'gap', 'type', 'gap', 'gap'] },
+    { id: 'w8l4', title: 'Onde fica?', icon: '📍', gaps: TOWN_GAPS.slice(4), pool: TOWN, plan: ['gap', 'gap', 'listen', 'gap', 'gap', 'type', 'gap', 'gap'] },
+    { id: 'w8l5', title: 'Frases', icon: '💬', sentences: TOWN_SENT, gaps: TOWN_GAPS, pool: [...BODY, ...TOWN], plan: ['sentence', 'dictation', 'gap', 'wordsearch', 'sentence', 'gap', 'sentence', 'dictation'] },
+    { id: 'w8l6', title: 'Grande final', icon: '👑', sentences: [...TOWN_SENT, ...WEATHER_SENT], gaps: [...TOWN_GAPS, ...WEATHER_GAPS], pool: [...BODY, ...TOWN, ...CLOTHES], plan: ['listen', 'type', 'gap', 'sentence', 'type', 'gap', 'dictation', 'type', 'gap', 'dictation', 'fix', 'crossword'] },
+  ],
+}
+
+// The journey: each world is a place in town. Ids never change, so saved stars keep working.
+const PLACES = {
+  w0: ['Primeiros passos', '👋'], w1: ['Zoológico', '🦁'], w2: ['Casa', '🏠'], w3: ['Mercado', '🛒'], w4: ['Escola', '🏫'],
+  w5: ['Vizinhança', '🏘️'], w6: ['Festa', '🎉'], w7: ['Loja de roupas', '👗'], w8: ['Centro da cidade', '🏙️'],
+}
+export const WORLDS = [WORLD0, { ...WORLD1, theme: 'forest', deco: ['🌳', '🌴', '🌻', '🍄'] }, WORLD2, WORLD3, WORLD4, WORLD5, WORLD6, WORLD7, WORLD8]
+  .map((x) => ({ ...x, place: PLACES[x.id][0], placeEmoji: PLACES[x.id][1] }))
 
 // Full sentence text for a gap item (used for audio and answers)
 export const gapFull = (gp) => gp.text.replace('___', gp.answer)
@@ -236,10 +368,10 @@ export const gapFull = (gp) => gp.text.replace('___', gp.answer)
 // Index of everything a child can miss, for the "practice mistakes" mode.
 export const INDEX = (() => {
   const idx = {}
-  const words = [ANIMALS_1, ANIMALS_2, VERBS_1, VERBS_2, FAMILY, HOME, FOOD, COLORS, SCHOOL, NUM_1, NUM_2, ROUTINE, DAYS, VERBS_3, FEELINGS].flat()
+  const words = [GREET, MANNERS, ABC_1, ABC_2, ANIMALS_1, ANIMALS_2, VERBS_1, VERBS_2, FAMILY, HOME, FOOD, COLORS, SCHOOL, NUM_1, NUM_2, ROUTINE, DAYS, VERBS_3, FEELINGS, CLOTHES, WEATHER, BODY, TOWN].flat()
   words.forEach((it) => (idx[it.en] = { type: 'word', item: it }))
-  ;[SENTENCES, FAMILY_SENT, FOOD_SENT, SCHOOL_SENT, DAY_SENT, Q_SENT].flat().forEach((it) => (idx[it.words.join(' ')] = { type: 'sentence', item: it }))
-  ;[FAMILY_GAPS, FOOD_GAPS, SCHOOL_GAPS, DAY_GAPS, Q_GAPS].flat().forEach((it) => (idx[gapFull(it)] = { type: 'gap', item: it }))
+  ;[BASIC_SENT, SENTENCES, FAMILY_SENT, FOOD_SENT, SCHOOL_SENT, DAY_SENT, Q_SENT, WEATHER_SENT, TOWN_SENT].flat().forEach((it) => (idx[it.words.join(' ')] = { type: 'sentence', item: it }))
+  ;[BASIC_GAPS, FAMILY_GAPS, FOOD_GAPS, SCHOOL_GAPS, DAY_GAPS, Q_GAPS, WEATHER_GAPS, TOWN_GAPS].flat().forEach((it) => (idx[gapFull(it)] = { type: 'gap', item: it }))
   return idx
 })()
 export const ALL_WORDS = Object.values(INDEX).filter((x) => x.type === 'word').map((x) => x.item)

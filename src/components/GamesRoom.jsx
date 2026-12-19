@@ -9,7 +9,7 @@ export const GAMES = [
 ]
 
 // Free play with the words of the chosen world.
-export default function GamesRoom({ world, onPlay, onPuzzle, puzzleInfo, onBack }) {
+export default function GamesRoom({ world, onPlay, onPuzzle, puzzleInfo, onBack, stories = [], storiesDone = [], onStory }) {
   return (
     <div className="games-room">
       <div className="level-top">
@@ -32,6 +32,17 @@ export default function GamesRoom({ world, onPlay, onPuzzle, puzzleInfo, onBack 
           <b>Quebra-cabeça</b>
           <small>Ganhe peças com estrelas e monte a figura ({puzzleInfo})</small>
         </motion.button>
+      </div>
+      <h2 className="games-sub">📖 Historinhas</h2>
+      {stories.length === 0 && <p className="hint">Ganhe estrelas na fase 3 de cada lugar para abrir a historinha de lá.</p>}
+      <div className="games-grid">
+        {stories.map((st) => (
+          <motion.button key={st.id} className="game-card" whileTap={{ scale: 0.94 }} whileHover={{ y: -6 }} onClick={() => onStory(st)}>
+            <span className="game-icon">{st.emoji}</span>
+            <b>{st.title}</b>
+            <small>{st.pt}{storiesDone.includes(st.id) ? ' · ✓ feita' : ''}</small>
+          </motion.button>
+        ))}
       </div>
     </div>
   )

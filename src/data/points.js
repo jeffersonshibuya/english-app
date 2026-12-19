@@ -7,7 +7,8 @@ export const RULES = {
   mission: 20, // daily mission, once a day
   practice: 5, // mistake practice
   game: 2, // a round in the games room
-  replay: 1, // replaying a lesson that already has 3 stars
+  replay: 1,
+  story: 10, // a story answered with no mistakes, once per story // replaying a lesson that already has 3 stars
   extrasPerDay: 15, // practice + games + replays together, per day
   streakBonus: 30, // every 7 days in a row
 }
@@ -25,6 +26,7 @@ export const DEFAULT_REWARDS = [
 export const HOW_TO_EARN = [
   ['⭐', `${RULES.perStar} pontos por estrela nova numa fase`],
   ['📅', `${RULES.mission} pontos na Missão do dia`],
+  ['📖', `${RULES.story} pontos por historinha sem erros (uma vez cada)`],
   ['🔥', `${RULES.streakBonus} pontos a cada 7 dias seguidos jogando`],
   ['🎮', `Jogos, treino dos erros e repetir fases: até ${RULES.extrasPerDay} pontos por dia`],
 ]

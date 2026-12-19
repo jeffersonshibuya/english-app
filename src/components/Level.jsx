@@ -12,9 +12,11 @@ import FixWord from '../challenges/FixWord'
 import MemoryGame from '../challenges/MemoryGame'
 import WordSearch from '../challenges/WordSearch'
 import Crossword from '../challenges/Crossword'
+import { StoryRead, StoryQuestion } from '../challenges/Story'
 import Mascot from './Mascot'
 import { pick, sample, shuffle } from '../lib/util'
 import { INDEX, ALL_WORDS, WORLDS, gapFull } from '../data/worlds'
+import { dueKeys } from '../lib/srs'
 
 const PRAISE = ['Muito bem!', 'Incrível!', 'Mandou bem!', 'Perfeito!', 'Uhuul!', 'Great job!', 'Awesome!']
 const TRY = ['Quase!', 'Tudo bem, vamos de novo depois!', 'Não desista!']
@@ -38,17 +40,23 @@ export function miniQueue(kind, pool, i = 0) {
   return { kind, items, key: `${i}` }
 }
 
-const keyOf = (c) => MINI.includes(c.kind) ? 'game' : (c.kind === 'sentence' || c.kind === 'dictation' ? c.item.words.join(' ') : c.kind === 'gap' ? gapFull(c.item) : c.item.en)
+const keyOf = (c) => MINI.includes(c.kind) ? 'game' : c.kind === 'storyq' ? `${c.item.story.id}:${c.item.q.q}` : c.kind === 'storyread' ? c.item.id : (c.kind === 'sentence' || c.kind === 'dictation' ? c.item.words.join(' ') : c.kind === 'gap' ? gapFull(c.item) : c.item.en)
 const wordOptions = (item, pool) => shuffle([item, ...pick(pool.filter((w) => w.en !== item.en && w.emoji !== item.emoji), 3)])
 
-function buildQueue(level) {
+function buildQueue(level, mode = 'normal') {
   const pool = shuffle(level.pool)
   const sentences = shuffle(level.sentences ?? [])
   const gaps = shuffle(level.gaps ?? [])
   let p = 0
   let s = 0
   let gi = 0
-  return level.plan.map((kind, i) => {
+  // easier or harder versions of the same challenges, by how the child is doing
+  const plan = level.plan.map((k, i) => {
+    if (mode === 'easy') return k === 'type' ? 'tiles' : k === 'dictation' ? 'sentence' : k
+    if (mode === 'hard') return k === 'tiles' ? 'type' : k === 'sentence' && i % 2 ? 'dictation' : k === 'listen' && i % 3 === 2 ? 'type' : k
+    return k
+  })
+  return plan.map((kind, i) => {
     if (kind === 'sentence' || kind === 'dictation') return { kind, item: sentences[s++ % sentences.length], key: `${i}` }
     if (kind === 'gap') return { kind, item: gaps[gi++ % gaps.length], key: `${i}` }
     if (MINI.includes(kind)) return miniQueue(kind, [...level.pool, ...(level.review ?? [])], i)
@@ -56,9 +64,26 @@ function buildQueue(level) {
     let item = fromReview ? sample(level.review) : pool[p++ % pool.length]
     // spelling tiles only work with single words
     if ((kind === 'tiles' || kind === 'complete' || kind === 'fix') && (!single(item) || item.en.length < 3)) kind = 'listen'
+    if (kind === 'type' && mode === 'hard' && !single(item)) kind = 'listen'
     if (kind === 'verb' && !item.anim) kind = 'listen'
     return { kind, item, options: wordOptions(item, [...level.pool, ...(level.review ?? [])]), key: `${i}` }
   })
+}
+
+// A story round: read it, then answer its questions.
+export const storyQueue = (story) => [
+  { kind: 'storyread', item: story, key: 'read' },
+  ...story.questions.map((q, i) => ({ kind: 'storyq', item: { story, q }, options: shuffle(q.options), key: `q${i}` })),
+]
+
+// One challenge for a known word, sentence or grammar item (practice and reviews).
+function challengeFor(k, i) {
+  const { type, item } = INDEX[k]
+  if (type === 'sentence') return { kind: i % 2 ? 'dictation' : 'sentence', item, key: `${i}` }
+  if (type === 'gap') return { kind: 'gap', item, key: `${i}` }
+  const kind = item.anim ? (i % 2 ? 'verb' : 'listen') : single(item) && item.en.length >= 3 ? ['listen', 'type', 'fix', 'complete'][i % 4] : i % 2 ? 'type' : 'listen'
+  const pool = item.anim ? ALL_WORDS.filter((w) => w.anim) : ALL_WORDS
+  return { kind, item, options: wordOptions(item, pool), key: `${i}` }
 }
 
 // Practice round made from the words and sentences a child got wrong most often.
@@ -68,18 +93,19 @@ export function buildPractice(mistakes) {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8)
     .map(([k]) => k)
-  return shuffle(keys).map((k, i) => {
-    const { type, item } = INDEX[k]
-    if (type === 'sentence') return { kind: i % 2 ? 'dictation' : 'sentence', item, key: `${i}` }
-    if (type === 'gap') return { kind: 'gap', item, key: `${i}` }
-    const kind = item.anim ? 'verb' : single(item) && item.en.length >= 3 ? ['listen', 'type', 'fix', 'complete'][i % 4] : i % 2 ? 'type' : 'listen'
-    const pool = item.anim ? ALL_WORDS.filter((w) => w.anim) : ALL_WORDS
-    return { kind, item, options: wordOptions(item, pool), key: `${i}` }
-  })
+  return shuffle(keys).map(challengeFor)
 }
 
-// Daily mission: 7 mixed challenges from the levels the child has already played.
+// Daily mission: first the reviews that are due today (spaced review), then mixed challenges
+// from the levels the child has already played, 8 in total.
 export function buildMission(profile) {
+  const due = dueKeys(profile.srs).filter((k) => INDEX[k]).slice(0, 6)
+  const rest = buildMixed(profile).slice(0, Math.max(2, 8 - due.length))
+  return [...due.map((k, i) => ({ ...challengeFor(k, i), review: true })), ...rest].map((c, i) => ({ ...c, key: `${i}` }))
+}
+export const dueCount = (profile) => dueKeys(profile.srs).filter((k) => INDEX[k]).length
+
+function buildMixed(profile) {
   let levels = WORLDS.flatMap((w) => w.levels).filter((l) => profile.stars[l.id])
   if (!levels.length) levels = [WORLDS[0].levels[0]]
   const words = levels.flatMap((l) => l.pool)
@@ -95,8 +121,8 @@ export function buildMission(profile) {
   })
 }
 
-export default function Level({ level, initialQueue, onExit, onFinish }) {
-  const [queue, setQueue] = useState(() => initialQueue ?? buildQueue(level))
+export default function Level({ level, initialQueue, mode = 'normal', onExit, onFinish }) {
+  const [queue, setQueue] = useState(() => initialQueue ?? buildQueue(level, mode))
   const [idx, setIdx] = useState(0)
   const [errors, setErrors] = useState(0)
   const [missed, setMissed] = useState([]) // keys answered wrong
@@ -106,7 +132,11 @@ export default function Level({ level, initialQueue, onExit, onFinish }) {
   const current = queue[idx]
 
   const onResult = useCallback(
-    (ok, answer) => {
+    (ok, answer, opts) => {
+      if (opts?.silent) {
+        setIdx((i) => i + 1)
+        return
+      }
       setFeedback({ ok, answer, text: ok ? sample(PRAISE) : sample(TRY) })
       const mini = MINI.includes(queue[idx].kind)
       if (mini) {
@@ -143,7 +173,7 @@ export default function Level({ level, initialQueue, onExit, onFinish }) {
   }, [feedback, next])
 
   const Comp = useMemo(
-    () => ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword })[current.kind],
+    () => ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword, storyread: StoryRead, storyq: StoryQuestion })[current.kind],
     [current.kind]
   )
 
@@ -159,6 +189,11 @@ export default function Level({ level, initialQueue, onExit, onFinish }) {
         <span className="level-name">
           {level.icon} {level.title}
         </span>
+        {!initialQueue && mode !== 'normal' && (
+          <span className={`mode-tag ${mode}`} title={mode === 'hard' ? 'Você está indo muito bem: desafios mais difíceis!' : 'Versão com mais ajuda'}>
+            {mode === 'hard' ? '🔥 Desafio' : '🤝 Com ajuda'}
+          </span>
+        )}
       </div>
 
       <AnimatePresence mode="wait">
@@ -171,6 +206,7 @@ export default function Level({ level, initialQueue, onExit, onFinish }) {
           transition={{ type: 'spring', stiffness: 140, damping: 18 }}
         >
           {current.retry && <div className="retry-tag">🔁 Vamos tentar de novo</div>}
+          {current.review && !current.retry && <div className="retry-tag">🧠 Revisão: você aprendeu esta antes</div>}
           <Comp item={current.item} items={current.items} options={current.options} onResult={onResult} />
         </motion.div>
       </AnimatePresence>
