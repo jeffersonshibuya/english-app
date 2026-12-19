@@ -21,7 +21,7 @@ export default function FamilyCloud({ cloud }) {
       <button className={`link-btn cloud-btn ${cloud.on ? 'on' : ''}`} onClick={() => setOpen(true)}>☁️ {LABEL[cloud.status] ?? LABEL.off}</button>
       <AnimatePresence>
         {open && (
-          <ParentGate title="☁️ Conta da família" onClose={() => setOpen(false)}>
+          <ParentGate title="☁️ Conta da família" gate={false} onClose={() => setOpen(false)}>
             {cloud.on ? (
               <div className="cloud-box">
                 <p>Este aparelho está ligado à conta <b>{cloud.email}</b>. O progresso de todos os jogadores vai para a nuvem e aparece nos outros aparelhos da família.</p>

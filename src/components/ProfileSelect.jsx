@@ -96,9 +96,9 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
             </button>
           )}
           <button className="link-btn" onClick={() => setBackup(true)}>💾 Backup do progresso</button>
-          {cloud && <FamilyCloud cloud={cloud} />}
         </div>
       )}
+      {!creating && cloud && <div className="cloud-row"><FamilyCloud cloud={cloud} /></div>}
       {!creating && <InstallButton />}
       <AnimatePresence>{backup && <Backup state={fullState} onRestore={onRestore} onClose={() => setBackup(false)} />}</AnimatePresence>
 
