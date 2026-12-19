@@ -1,7 +1,7 @@
 // Keeps this device in sync with the family account (when a parent signed in on it).
 // The game never waits for it: everything keeps working offline and catches up later.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { bootstrap, syncNow, applyRemote, pendingCount, forgetFamily, lastSync } from './sync'
+import { bootstrap, syncNow, applyRemote, pendingCount, forgetFamily, lastSync, listMembers, createInvite, joinFamily } from './sync'
 
 // The login code is loaded only when needed, so the game opens fast (and offline).
 const auth = () => import('./auth')
@@ -73,5 +73,22 @@ export default function useCloudSync(state, setState) {
     setStatus('off')
   }
 
-  return { on, email: state.settings.sync?.email ?? null, status, pending: pendingCount(), lastSync: lastSync(), signIn: async () => (await auth()).signInWithGoogle(), signOut: leave, syncNow: run }
+  // Family with several parents (for example mother and father, each with a Google account).
+  const members = async () => {
+    const { DATA_API_URL, token } = await auth()
+    return listMembers(DATA_API_URL, token)
+  }
+  const invite = async () => {
+    const { DATA_API_URL, token } = await auth()
+    return createInvite(DATA_API_URL, token)
+  }
+  // After joining, this device's progress goes up again into the new family and the family's comes down.
+  const join = async (code) => {
+    const { DATA_API_URL, token } = await auth()
+    await joinFamily(DATA_API_URL, token, code)
+    bootstrap(stateRef.current)
+    await run()
+  }
+
+  return { members, createInvite: invite, joinFamily: join, on, email: state.settings.sync?.email ?? null, status, pending: pendingCount(), lastSync: lastSync(), signIn: async () => (await auth()).signInWithGoogle(), signOut: leave, syncNow: run }
 }

@@ -11,9 +11,9 @@
 const KEY = 'englishQuest.sync'
 const LISTS = { days: 60, medals: 0, missions: 120, stories: 0, homeDays: 60 } // 0 = no limit
 const MAPS = ['srs', 'mistakes', 'puzzles']
-const SETS = ['lastPlayed', 'extras', 'recent']
+const SETS = ['lastPlayed', 'extras', 'recent', 'cred'] // cred: player's password hash (src/lib/password.js)
 const COUNTERS = ['played', 'practiced']
-const SETTINGS = ['rewards', 'family']
+const SETTINGS = ['rewards', 'family', 'parentPin'] // parentPin: hash of the parents' PIN
 
 const uid = () =>
   globalThis.crypto?.randomUUID?.() ??
@@ -208,17 +208,72 @@ async function call(api, jwt, path, { method = 'GET', body, prefer } = {}) {
   return res.status === 204 || res.headers.get('content-length') === '0' ? null : res.json().catch(() => null)
 }
 
-// The family of the signed-in parent; created on the first sync.
+// The family of the signed-in parent (a family can have several parents); created on the first sync.
+// The database adds the creator as the family's first parent. The new row is only readable after
+// that, so it is created with return=minimal and then read.
 async function familyId(api, jwt) {
   if (meta.family) return meta.family
   let rows = await call(api, jwt, 'families?select=id')
   if (!rows?.length) {
-    // another device may create it at the same moment: then just read it again
-    rows = await call(api, jwt, 'families?select=id', { method: 'POST', body: {}, prefer: 'return=representation' }).catch(() => call(api, jwt, 'families?select=id'))
+    // another device may create it at the same moment: then the database refuses this one, just read again
+    await call(api, jwt, 'families', { method: 'POST', body: {}, prefer: 'return=minimal' }).catch(() => null)
+    rows = await call(api, jwt, 'families?select=id')
   }
+  if (!rows?.length) throw new Error('sync: no family')
   meta.family = rows[0].id
   writeMeta()
   return meta.family
+}
+
+// The user id inside the login token (only to mark "you" in the list of parents).
+function tokenSubject(jwt) {
+  try {
+    const part = jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+    return JSON.parse(atob(part + '='.repeat((4 - (part.length % 4)) % 4))).sub ?? null
+  } catch {
+    return null
+  }
+}
+
+async function signedIn(api, getToken) {
+  if (!navigator.onLine) throw new Error('offline')
+  const jwt = await getToken()
+  if (!jwt) throw new Error('signed out')
+  await familyId(api, jwt)
+  return jwt
+}
+
+// Parents in this family: [{ email, isMe, joinedAt }]
+export async function listMembers(api, getToken) {
+  const jwt = await signedIn(api, getToken)
+  const me = tokenSubject(jwt)
+  const rows = await call(api, jwt, 'family_members?select=auth_subject,email,joined_at&order=joined_at.asc')
+  return (rows ?? []).map((r) => ({ email: r.email ?? null, isMe: r.auth_subject === me, joinedAt: r.joined_at }))
+}
+
+// A one-time code (valid 48 hours) for another parent to join this family: { code, expiresAt }
+export async function createInvite(api, getToken) {
+  const jwt = await signedIn(api, getToken)
+  const rows = await call(api, jwt, 'invites?select=code,expires_at', { method: 'POST', body: {}, prefer: 'return=representation' })
+  return { code: rows[0].code, expiresAt: rows[0].expires_at }
+}
+
+// Join another parent's family with their code. Throws Error('invalid') for a wrong, used or
+// expired code. On success this device forgets its old family; the caller then sends the
+// device's progress again (bootstrap) and syncs, so everything ends up in the new family.
+export async function joinFamily(api, getToken, code) {
+  if (!navigator.onLine) throw new Error('offline')
+  const jwt = await getToken()
+  if (!jwt) throw new Error('signed out')
+  const clean = String(code ?? '').toUpperCase().replace(/[^0-9A-F]/g, '')
+  if (clean.length !== 8) throw new Error('invalid')
+  try {
+    await call(api, jwt, 'family_members', { method: 'POST', body: { invite_code: clean }, prefer: 'return=minimal' })
+  } catch (e) {
+    if (/: 4\d\d$/.test(e.message)) throw new Error('invalid')
+    throw e
+  }
+  forgetFamily()
 }
 
 let running = null

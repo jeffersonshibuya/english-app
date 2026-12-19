@@ -90,6 +90,14 @@ Banco (Neon Postgres, versões com Drizzle):
 
 Num aparelho novo, entre na conta antes de criar jogadores: os jogadores que já existem aparecem sozinhos.
 
+Dois responsáveis na mesma família (por exemplo pai e mãe, cada um com sua conta Google):
+
+1. Quem já está na família cria um **código de convite** na Área dos pais (vale 48 horas e só uma vez).
+2. No aparelho do outro responsável: ☁️ Salvar na nuvem → entrar com a própria conta Google → **Tem um código de convite? Entrar na família** → digitar o código.
+3. Esse aparelho passa a usar a família de quem convidou (os jogadores dele também vão para ela). O que essa conta tinha enviado antes fica guardado, mas não aparece mais.
+
+O banco cuida disso sozinho (migrações `0003` a `0005`: tabela `family_members`, tabela `invites` e gatilhos que conferem o código). Depois de atualizar o código, rode `npm run db:migrate` de novo.
+
 ## Estrutura
 
 - `src/data/world1.js` e `src/data/worlds.js`: todo o conteúdo (palavras, verbos, frases, lacunas e o plano de cada fase).

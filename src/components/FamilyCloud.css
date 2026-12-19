@@ -1,0 +1,8 @@
+/* Joining a family with an invite code (inside "Conta da família") */
+.cloud-box .join-link { color: var(--primary); margin-top: 14px; font-size: .95rem; }
+.join-family { margin-top: 16px; padding: 14px; border-radius: 18px; background: #f6f2ff; text-align: left; }
+.join-family .row { align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.join-family .join-code { max-width: 240px; padding-left: 8px; padding-right: 8px; text-align: center; letter-spacing: .08em; text-transform: uppercase; font-size: 1.3rem; }
+.join-msg { margin: 10px 0 0; font-weight: 700; }
+.join-msg.ok { color: #1e9e55; }
+.join-msg.bad { color: #c62850; }

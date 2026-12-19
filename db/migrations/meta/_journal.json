@@ -22,6 +22,27 @@
       "when": 1797679063617,
       "tag": "0002_permissoes_data_api",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797680658235,
+      "tag": "0003_funcao_minha_familia",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797680675853,
+      "tag": "0004_familia_com_varios_pais",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797680692536,
+      "tag": "0005_convites_e_permissoes",
+      "breakpoints": true
     }
   ]
 }

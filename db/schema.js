@@ -11,22 +11,62 @@ import { authenticatedRole } from 'drizzle-orm/neon'
 
 // Access rules (Row Level Security), checked by Postgres on every Data API call.
 // auth.user_id() is the signed-in parent's id from the Neon Auth token.
+// my_family_id() (migration 0003) is the family that parent belongs to.
 // A family sees and writes only its own rows; nobody can see another family.
 const me = sql`(select auth.user_id())`
-const myFamily = sql`family_id in (select id from families where auth_subject = (select auth.user_id()))`
+const fam = sql`(select my_family_id())`
+const myFamily = sql`family_id = ${fam}`
 
-// One family = one parent account. authSubject is the parent's user id in Neon Auth
-// (filled in by the database from the login token). Passwords are never stored here.
+// A family. authSubject is the parent who created it (Neon Auth user id, filled in by the
+// database from the login token). A parent creates a family only if not in one yet.
+// Passwords are never stored here.
 export const families = pgTable(
   'families',
   {
     id: uuid('id').primaryKey().defaultRandom(),
-    authSubject: text('auth_subject').notNull().unique().default(sql`auth.user_id()`),
+    authSubject: text('auth_subject').notNull().default(sql`auth.user_id()`),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   () => [
-    pgPolicy('families_own_select', { for: 'select', to: authenticatedRole, using: sql`auth_subject = ${me}` }),
-    pgPolicy('families_own_insert', { for: 'insert', to: authenticatedRole, withCheck: sql`auth_subject = ${me}` }),
+    pgPolicy('families_own_select', { for: 'select', to: authenticatedRole, using: sql`id = ${fam}` }),
+    pgPolicy('families_own_insert', { for: 'insert', to: authenticatedRole, withCheck: sql`auth_subject = ${me} and ${fam} is null` }),
+  ]
+)
+
+// Parents of a family (for example mother and father, each with their own Google account).
+// The creator is added by the database (trigger in migration 0005); another parent joins
+// with an invite code: the client sends only invite_code and the database fills in the rest.
+// Each parent is in one family at most.
+export const familyMembers = pgTable(
+  'family_members',
+  {
+    authSubject: text('auth_subject').primaryKey().default(sql`auth.user_id()`),
+    familyId: uuid('family_id').notNull().references(() => families.id, { onDelete: 'cascade' }),
+    email: text('email'), // from the login token, to show who is in the family
+    inviteCode: text('invite_code'),
+    joinedAt: timestamp('joined_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  () => [
+    pgPolicy('members_family_select', { for: 'select', to: authenticatedRole, using: myFamily }),
+    pgPolicy('members_join_insert', { for: 'insert', to: authenticatedRole, withCheck: sql`auth_subject = ${me}` }),
+  ]
+)
+
+// Invite codes: a parent creates one and gives it to the other parent (valid 48 hours, once).
+// The database fills in every column (trigger in migration 0005), the client sends {}.
+export const invites = pgTable(
+  'invites',
+  {
+    code: text('code').primaryKey().default(sql`upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8))`),
+    familyId: uuid('family_id').notNull().default(sql`my_family_id()`).references(() => families.id, { onDelete: 'cascade' }),
+    createdBy: text('created_by').notNull().default(sql`auth.user_id()`),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull().default(sql`now() + interval '48 hours'`),
+    usedBy: text('used_by'),
+    usedAt: timestamp('used_at', { withTimezone: true }),
+  },
+  () => [
+    pgPolicy('invites_family_select', { for: 'select', to: authenticatedRole, using: myFamily }),
+    pgPolicy('invites_family_insert', { for: 'insert', to: authenticatedRole, withCheck: sql`${myFamily} and created_by = ${me}` }),
   ]
 )
 

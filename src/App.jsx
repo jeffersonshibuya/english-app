@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import ProfileSelect from './components/ProfileSelect'
+import ParentArea from './components/ParentArea'
 import WorldMap, { worldUnlocked, TopBar, TabBar } from './components/WorldMap'
 import Journey from './components/Journey'
 import { STORIES } from './data/stories'
@@ -182,7 +183,14 @@ export default function App() {
     return null
   }
 
+  // Leaving a player (switch player): forget who is logged in, so the next one types a password.
+  const toProfiles = () => {
+    setState((s) => ({ ...s, activeId: null }))
+    setScreen('profiles')
+  }
+
   const view = (() => {
+    if (screen === 'parents') return <ParentArea state={state} setState={setState} cloud={cloud} onClose={() => setScreen('profiles')} />
     if (screen === 'profiles' || !profile)
       return (
         <ProfileSelect
@@ -192,26 +200,27 @@ export default function App() {
             setWorldIdx(lastOpenWorld(state.profiles.find((p) => p.id === id)))
             setScreen('journey')
           }}
-          onCreate={(name, avatar) => {
-            const p = newProfile(name, avatar)
+          onCreate={(name, avatar, cred) => {
+            const p = { ...newProfile(name, avatar), cred }
             setState((s) => ({ ...s, profiles: [...s.profiles, p], activeId: p.id }))
             setWorldIdx(0)
             setScreen('journey')
           }}
           fullState={state}
           cloud={cloud}
-          onUpdate={(id, name, avatar) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === id ? { ...p, name, avatar } : p)) }))}
+          onUpdate={(id, name, avatar, cred) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === id ? { ...p, name, avatar, ...(cred ? { cred } : {}) } : p)) }))}
+          onSetCred={(id, cred) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === id ? { ...p, cred } : p)) }))}
+          onParents={() => setScreen('parents')}
           onRestore={(ns) => {
-            setState(ns)
+            setState({ ...ns, activeId: null })
             setScreen('profiles')
           }}
-          onDelete={(id) => setState((s) => ({ ...s, profiles: s.profiles.filter((p) => p.id !== id), activeId: s.activeId === id ? null : s.activeId }))}
         />
       )
     const top = (
       <TopBar profile={profile} sound={state.settings.sound}
         onToggleSound={() => setState((s) => ({ ...s, settings: { ...s.settings, sound: !s.settings.sound } }))}
-        onSwitch={() => setScreen('profiles')} onMedals={() => setShowMedals(true)} onPrizes={() => setScreen('prizes')} />
+        onSwitch={toProfiles} onMedals={() => setShowMedals(true)} onPrizes={() => setScreen('prizes')} />
     )
     const tabs = (
       <TabBar active={screen} profile={profile} missionDone={missionDone} reviews={dueCount(profile)}
