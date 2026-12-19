@@ -52,3 +52,27 @@
   /* on wide screens the sheet sits at the side, so the object stays visible */
   .x3d-sheet { left: auto; right: 14px; translate: none; width: 400px; }
 }
+
+/* Dollhouse view: tools, list of words to find */
+.x3d-modes { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.x3d-tools { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; z-index: 3; }
+.x3d-tools button { background: #ffffffe6; color: var(--ink); font-weight: 800; font-size: .85rem; padding: 7px 12px; border-radius: 999px; box-shadow: 0 3px 0 #0002; white-space: nowrap; }
+.x3d-hint { top: auto; bottom: 12px; }
+.x3d-canvas.with-list .x3d-hint { display: none; }
+.x3d-list { position: absolute; left: 8px; right: 8px; bottom: 8px; background: #fff; color: var(--ink); border-radius: 20px; box-shadow: 0 -4px 24px #0003, 0 5px 0 #0002; z-index: 4; overflow: hidden; }
+.x3d-list-head { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fff8e1; color: var(--ink); font-size: 1rem; }
+.x3d-list ul { list-style: none; margin: 0; padding: 8px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 34vh; overflow: auto; }
+.x3d-list li { display: flex; align-items: center; gap: 8px; background: #f4f1fb; border-radius: 14px; padding: 4px 10px 4px 4px; font-weight: 800; font-size: 1.05rem; min-height: 40px; }
+.x3d-list li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.x3d-list li.got { background: #e8fff1; color: #1e9e55; }
+.x3d-list li.got span { text-decoration: line-through; text-decoration-thickness: 3px; opacity: .8; }
+.x3d-list li em { font-style: normal; }
+.x3d-list-say { width: 34px; height: 34px; border-radius: 50%; background: #ffe7a3; flex: none; font-size: 1rem; }
+.x3d-list-hint { display: block; margin: 0 auto 10px; background: #f1ecff; color: var(--ink); font-weight: 800; padding: 8px 16px; border-radius: 999px; }
+.x3d-list-hint small { font-weight: 600; opacity: .7; }
+.x3d-list-hint:disabled { opacity: .5; }
+@media (min-width: 900px) {
+  .x3d-list { left: auto; right: 12px; top: 12px; bottom: auto; width: 270px; }
+  .x3d-list ul { grid-template-columns: 1fr; max-height: none; }
+  .x3d-canvas.with-list .x3d-tools { right: 296px; }
+}

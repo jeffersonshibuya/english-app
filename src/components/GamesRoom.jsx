@@ -5,7 +5,7 @@ import { RULES } from '../data/points'
 import { canListen } from '../challenges/SayWord'
 
 export const GAMES = [
-  { kind: 'explore3d', icon: '🏠', title: 'Explorar em 3D', desc: 'Entre no quarto, na cozinha e na escola e dê nome às coisas' },
+  { kind: 'explore3d', icon: '🏠', title: 'Explorar em 3D', desc: 'Gire a casinha (quarto, cozinha, escola, hospital) e encontre os objetos da lista' },
   { kind: 'rush', icon: '⏱️', title: 'Corrida contra o tempo', desc: 'Arraste e toque rápido: 60 segundos!' },
   { kind: 'spellbee', icon: '🐝', title: 'Soletração', desc: 'Ouça, escreva e suba os degraus' },
   { kind: 'memory', icon: '🧠', title: 'Jogo da memória', desc: 'Ache os pares e veja como se escreve' },

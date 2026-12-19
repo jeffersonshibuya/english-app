@@ -9,6 +9,7 @@ const R = [0, -Math.PI / 2, 0] // on the right wall
 export const ROOMS = [
   {
     id: 'bedroom',
+    view: [-0.4, 0.8, 1], // camera from the side opposite the door, so the door wall faces it
     name: 'Quarto',
     emoji: '🛏️',
     wall: '#ffe3ec',
@@ -44,6 +45,7 @@ export const ROOMS = [
   },
   {
     id: 'kitchen',
+    view: [0.4, 0.8, 1], // camera from the side opposite the door, so the door wall faces it
     name: 'Cozinha',
     emoji: '🍳',
     wall: '#e3f6ea',
@@ -84,6 +86,7 @@ export const ROOMS = [
   },
   {
     id: 'classroom',
+    view: [-0.4, 0.8, 1], // camera from the side opposite the door, so the door wall faces it
     name: 'Sala de aula',
     emoji: '🏫',
     wall: '#fff4cf',
@@ -119,6 +122,61 @@ export const ROOMS = [
             <meshStandardMaterial color={['#ff8a65', '#ffd54f', '#4fc3a1', '#7c4dff', '#4f8cff'][i % 5]} roughness={0.8} />
           </mesh>
         ))}
+      </>
+    ),
+  },
+  {
+    id: 'hospital',
+    view: [-0.4, 0.8, 1], // camera from the side opposite the door, so the door wall faces it
+    name: 'Hospital',
+    emoji: '🏥',
+    wall: '#b9e8dc',
+    wallDot: '#9fdccc',
+    side: '#cfe2ff',
+    floor: ['#dcefff', '#b3d2ef'],
+    tiles: true,
+    items: [
+      { word: 'bed', pt: 'cama', C: O.HospitalBed, pos: [-2.7, 0, -2.2], hit: [2.2, 1.5, 3], hy: 0.75 },
+      { word: 'stethoscope', pt: 'estetoscópio', C: O.Stethoscope, pos: [-2.5, 1.02, -1.35], hit: [0.8, 0.3, 0.8], hy: 0.05 },
+      { word: 'medicine', pt: 'remédio', C: O.Medicine, pos: [-0.75, 0.95, -3.35], hit: [0.5, 0.6, 0.5], hy: 0.2 },
+      { word: 'thermometer', pt: 'termômetro', C: O.Thermometer, pos: [-0.3, 0.95, -3.2], rot: [0, 0.4, 0], hit: [0.75, 0.25, 0.5], hy: 0.05 },
+      { word: 'clock', pt: 'relógio', C: O.Clock, pos: [-0.5, 2.75, -3.9], hit: [1, 1, 0.3], hy: 0 },
+      { word: 'window', pt: 'janela', C: O.WindowPane, pos: [1.5, 2.2, -3.93], hit: [2.4, 2, 0.3], hy: 0 },
+      { word: 'first aid kit', pt: 'kit de primeiros socorros', C: O.FirstAidKit, pos: [3.7, 1.9, -3.85], hit: [1.1, 0.9, 0.4], hy: 0 },
+      { word: 'sink', pt: 'pia', C: O.HandSink, pos: [4.6, 0, -1.4], rot: R, hit: [1, 2.4, 0.8], hy: 1.2 },
+      { word: 'door', pt: 'porta', C: O.Door, pos: [4.94, 0, 1.7], rot: R, props: { color: '#7fb3ff' }, hit: [1.5, 2.7, 0.3], hy: 1.3 },
+      { word: 'wheelchair', pt: 'cadeira de rodas', C: O.Wheelchair, pos: [1.9, 0, 0.6], rot: [0, -0.7, 0], hit: [1.1, 1.5, 1.1], hy: 0.7 },
+      { word: 'chair', pt: 'cadeira', C: O.Chair, pos: [-0.4, 0, 0.2], rot: [0, -2.5, 0], props: { color: '#8fd8c4' }, hit: [0.9, 1.5, 0.9], hy: 0.72 },
+      { word: 'bandage', pt: 'atadura', C: O.Bandage, pos: [-2.45, 1.06, 1.55], hit: [0.75, 0.4, 0.5], hy: 0.15 },
+      { word: 'mask', pt: 'máscara', C: O.Mask, pos: [-1.65, 1.06, 1.6], rot: [0, -0.3, 0], hit: [0.7, 0.25, 0.5], hy: 0.05 },
+      { word: 'plant', pt: 'planta', C: O.Plant, pos: [-4.3, 0, 3.4], hit: [0.9, 1.4, 0.9], hy: 0.6 },
+    ],
+    decor: () => (
+      <>
+        {/* bedside cabinet */}
+        <Box size={[1.3, 0.95, 0.75]} pos={[-0.55, 0.475, -3.35]} color="#ffffff" r={0.06} />
+        <Box size={[1.1, 0.04, 0.02]} pos={[-0.55, 0.6, -2.97]} color="#c9d6e4" r={0.01} />
+        {/* tray table at the foot of the bed */}
+        <group position={[-2.05, 0, 1.55]}>
+          <O.Table w={1.6} d={0.8} top="#e9f4ff" />
+        </group>
+        {/* drip stand */}
+        <Cyl r={0.03} h={2.3} pos={[-1.15, 1.15, -1.3]} color="#c9d1dc" metal={0.6} />
+        <Cyl r={0.25} h={0.04} pos={[-1.15, 0.03, -1.3]} color="#c9d1dc" metal={0.6} />
+        <Box size={[0.3, 0.42, 0.1]} pos={[-1.15, 2.05, -1.3]} color="#dff1ff" r={0.05} opacity={0.85} />
+        {/* heart monitor on the left wall */}
+        <Box size={[0.12, 0.8, 1.1]} pos={[-4.92, 2.2, -2.4]} color="#3a3f4e" r={0.05} />
+        <mesh position={[-4.85, 2.2, -2.4]} rotation={[0, Math.PI / 2, 0]}>
+          <planeGeometry args={[0.95, 0.62]} />
+          <meshBasicMaterial color="#0f2a2a" toneMapped={false} />
+        </mesh>
+        <mesh position={[-4.84, 2.2, -2.4]} rotation={[0, Math.PI / 2, 0]}>
+          <planeGeometry args={[0.8, 0.05]} />
+          <meshBasicMaterial color="#5cffb0" toneMapped={false} />
+        </mesh>
+        {/* a red cross sign */}
+        <Box size={[0.5, 0.15, 0.04]} pos={[1.5, 3.45, -3.95]} color="#ff3d5a" r={0.02} />
+        <Box size={[0.15, 0.5, 0.04]} pos={[1.5, 3.45, -3.95]} color="#ff3d5a" r={0.02} />
       </>
     ),
   },
