@@ -5,11 +5,13 @@ import WorldMap, { worldUnlocked } from './components/WorldMap'
 import Level, { buildPractice, buildMission, miniQueue, MINI, gameItems } from './components/Level'
 import GamesRoom from './components/GamesRoom'
 import Puzzle from './components/Puzzle'
+import Prizes from './components/Prizes'
 import Results from './components/Results'
 import Medals from './components/Medals'
 import { WORLDS } from './data/worlds'
 import { earnedMedals } from './data/medals'
-import { loadState, saveState, newProfile, starsFor, today } from './lib/storage'
+import { loadState, saveState, newProfile, starsFor, today, streak } from './lib/storage'
+import { RULES, DEFAULT_REWARDS, addExtra } from './data/points'
 import { PIECES, puzzleState } from './data/puzzles'
 import { setMuted } from './lib/sfx'
 
@@ -63,6 +65,13 @@ export default function App() {
     startSpecial(lvl, queue)
   }
   const missionDone = profile?.missions?.includes(today())
+  const rewards = state.settings.rewards ?? DEFAULT_REWARDS
+  const redeem = (r) =>
+    updateProfile((p) => {
+      const np = { ...p, points: (p.points ?? 0) - r.cost, redeemed: [...(p.redeemed ?? []), { id: r.id, emoji: r.emoji, name: r.name, cost: r.cost, date: new Date().toISOString() }] }
+      const earned = earnedMedals(np)
+      return { ...np, medals: [...np.medals, ...earned.filter((m) => !np.medals.includes(m))] }
+    })
 
   const updateProfile = (fn) => setState((s) => ({ ...s, profiles: s.profiles.map((x) => (x.id === s.activeId ? fn(x) : x)) }))
   const placePiece = (worldId, piece) =>
@@ -78,10 +87,19 @@ export default function App() {
     const p = { ...profile, mistakes: { ...profile.mistakes }, puzzles: { ...profile.puzzles } }
     const piecesBefore = puzzleState(profile, world).earned
     let pieces = 0
+    let pts = 0
+    let note = ''
+    const extra = (want) => {
+      const { got, extras } = addExtra(p, want)
+      p.extras = extras
+      if (!got) note = 'Você já ganhou todos os pontos extras de hoje. Amanhã tem mais!'
+      return got
+    }
     missed.forEach((k) => (p.mistakes[k] = (p.mistakes[k] ?? 0) + 1))
     if (special?.level.mission) {
       if (!p.missions.includes(today())) {
         p.missions = [...p.missions, today()].slice(-120)
+        pts += RULES.mission
         // bonus piece goes to the first unlocked world whose puzzle still needs pieces
         const target = WORLDS.find((w, i) => i <= lastOpenWorld(profile) && puzzleState(p, w).earned < PIECES)
         if (target) {
@@ -91,23 +109,37 @@ export default function App() {
         }
       }
     } else if (special?.level.free) {
-      // games room: just play
+      pts += extra(RULES.game)
     } else if (special) {
+      pts += extra(RULES.practice)
       hits.forEach((k) => (p.mistakes[k] = Math.max(0, (p.mistakes[k] ?? 0) - 1)))
       Object.keys(p.mistakes).forEach((k) => p.mistakes[k] === 0 && delete p.mistakes[k])
       p.practiced = (p.practiced ?? 0) + 1
     } else {
-      p.stars = { ...p.stars, [level.id]: Math.max(p.stars[level.id] ?? 0, stars) }
+      const before = p.stars[level.id] ?? 0
+      if (stars > before) pts += (stars - before) * RULES.perStar
+      else if (before === 3) pts += extra(RULES.replay)
+      else note = `Faça ${before + 1} estrelas para ganhar mais pontos nesta fase.`
+      p.stars = { ...p.stars, [level.id]: Math.max(before, stars) }
       pieces = puzzleState(p, world).earned - piecesBefore
     }
     p.played += 1
     p.lastPlayed = new Date().toISOString()
-    if (!p.days.includes(today())) p.days = [...p.days, today()].slice(-60)
+    if (!p.days.includes(today())) {
+      p.days = [...p.days, today()].slice(-60)
+      const s = streak(p.days)
+      if (s > 0 && s % 7 === 0) {
+        pts += RULES.streakBonus
+        note = `${s} dias seguidos! +${RULES.streakBonus} pontos de bônus 🔥`
+      }
+    }
+    p.points = (p.points ?? 0) + pts
+    p.pointsTotal = (p.pointsTotal ?? 0) + pts
     const earned = earnedMedals(p)
     const newMedals = earned.filter((m) => !p.medals.includes(m))
     p.medals = [...p.medals, ...newMedals]
     setState((s) => ({ ...s, profiles: s.profiles.map((x) => (x.id === p.id ? p : x)) }))
-    setResult({ stars, errors, missed, newMedals, pieces })
+    setResult({ stars, errors, missed, newMedals, pieces, points: pts, pointsNote: note })
     setScreen('results')
   }
 
@@ -157,11 +189,20 @@ export default function App() {
           onPractice={practice}
           onMission={mission}
           missionDone={missionDone}
-          onPuzzle={() => setScreen('puzzle')}
+          onPrizes={() => setScreen('prizes')}
           onGames={() => setScreen('games')}
         />
       )
-    if (screen === 'games') return <GamesRoom world={gameWorld} onPlay={playGame} onBack={() => setScreen('map')} />
+    if (screen === 'games')
+      return (
+        <GamesRoom world={gameWorld} onPlay={playGame} onBack={() => setScreen('map')}
+          onPuzzle={() => setScreen('puzzle')} puzzleInfo={`${puzzleState(profile, gameWorld).placed.length}/${PIECES} peças`} />
+      )
+    if (screen === 'prizes')
+      return (
+        <Prizes profile={profile} rewards={rewards} onRedeem={redeem} onBack={() => setScreen('map')}
+          onSaveRewards={(l) => setState((s) => ({ ...s, settings: { ...s.settings, rewards: l } }))} />
+      )
     if (screen === 'puzzle')
       return (
         <Puzzle
@@ -169,10 +210,8 @@ export default function App() {
           worldIdx={worldIdx}
           setWorldIdx={setWorldIdx}
           profile={profile}
-          prizes={state.settings.prizes}
           onPlace={placePiece}
-          onSetPrize={(wid, text) => setState((s) => ({ ...s, settings: { ...s.settings, prizes: { ...s.settings.prizes, [wid]: text } } }))}
-          onBack={() => setScreen('map')}
+          onBack={() => setScreen('games')}
         />
       )
     if (screen === 'level')

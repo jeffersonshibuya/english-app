@@ -15,6 +15,8 @@ export const MEDALS = [
   { id: 'streak3', icon: '🔥', title: '3 dias seguidos', desc: 'Jogue 3 dias seguidos', test: (p) => streak(p.days) >= 3 },
   { id: 'streak7', icon: '🚀', title: 'Uma semana!', desc: 'Jogue 7 dias seguidos', test: (p) => streak(p.days) >= 7 },
   { id: 'practice', icon: '💪', title: 'Não desiste', desc: 'Faça um treino dos erros', test: (p) => (p.practiced ?? 0) >= 1 },
+  { id: 'reward1', icon: '🎁', title: 'Primeiro prêmio', desc: 'Troque pontos por um prêmio', test: (p) => (p.redeemed?.length ?? 0) > 0 },
+  { id: 'points500', icon: '🪙', title: 'Juntador', desc: 'Ganhe 500 pontos no total', test: (p) => (p.pointsTotal ?? 0) >= 500 },
   { id: 'puzzle1', icon: '🧩', title: 'Montador', desc: 'Complete um quebra-cabeça', test: (p) => Object.values(p.puzzles ?? {}).some((z) => (z.placed ?? []).length >= 9) },
   { id: 'mission1', icon: '⭐', title: 'Missão cumprida', desc: 'Faça uma Missão do dia', test: (p) => (p.missions ?? []).length >= 1 },
   { id: 'mission5', icon: '🎯', title: 'Agente secreto', desc: 'Faça 5 Missões do dia', test: (p) => (p.missions ?? []).length >= 5 },

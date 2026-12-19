@@ -5,7 +5,7 @@ import Mascot from './Mascot'
 import { sfx } from '../lib/sfx'
 import { MEDALS } from '../data/medals'
 
-export default function Results({ level, stars, errors, missed, newMedals = [], pieces = 0, hasNext, onMap, onRetry, onNext }) {
+export default function Results({ level, stars, errors, missed, newMedals = [], pieces = 0, points = 0, pointsNote = '', hasNext, onMap, onRetry, onNext }) {
   useEffect(() => {
     sfx.win()
     const end = Date.now() + 1200
@@ -44,6 +44,12 @@ export default function Results({ level, stars, errors, missed, newMedals = [], 
           ))}
         </div>
       )}
+      {points > 0 && (
+        <motion.div className="piece-reward points-reward" initial={{ scale: 0 }} animate={{ scale: 1, rotate: [0, -6, 6, 0] }} transition={{ delay: 0.9, type: 'spring' }}>
+          <span>🪙</span> +{points} pontos!{pointsNote && <small> {pointsNote}</small>}
+        </motion.div>
+      )}
+      {points === 0 && pointsNote && <p className="results-sub small">{pointsNote}</p>}
       {pieces > 0 && (
         <motion.div className="piece-reward" initial={{ scale: 0 }} animate={{ scale: 1, rotate: [0, -6, 6, 0] }} transition={{ delay: 1, type: 'spring' }}>
           <span>🧩</span> {pieces === 1 ? 'Você ganhou 1 peça do quebra-cabeça!' : `Você ganhou ${pieces} peças do quebra-cabeça!`}

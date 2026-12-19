@@ -9,7 +9,7 @@ export const GAMES = [
 ]
 
 // Free play with the words of the chosen world.
-export default function GamesRoom({ world, onPlay, onBack }) {
+export default function GamesRoom({ world, onPlay, onPuzzle, puzzleInfo, onBack }) {
   return (
     <div className="games-room">
       <div className="level-top">
@@ -26,6 +26,12 @@ export default function GamesRoom({ world, onPlay, onBack }) {
             <small>{g.desc}</small>
           </motion.button>
         ))}
+        <motion.button className="game-card" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: GAMES.length * 0.06 }}
+          whileHover={{ y: -6, rotate: -1 }} whileTap={{ scale: 0.94 }} onClick={onPuzzle}>
+          <span className="game-icon">🖼️</span>
+          <b>Quebra-cabeça</b>
+          <small>Ganhe peças com estrelas e monte a figura ({puzzleInfo})</small>
+        </motion.button>
       </div>
     </div>
   )

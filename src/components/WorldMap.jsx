@@ -2,7 +2,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Mascot from './Mascot'
 import Avatar from './Avatar'
 import { streak } from '../lib/storage'
-import { PIECES, puzzleState } from '../data/puzzles'
 
 // Zig-zag trail of levels. Next level unlocks with at least 1 star.
 const POS = [
@@ -17,13 +16,12 @@ const DECO_POS = ['d1', 'd2', 'd3', 'd4']
 
 export const worldUnlocked = (worlds, profile, wi) => wi === 0 || worlds[wi - 1].levels.every((l) => (profile.stars[l.id] ?? 0) > 0)
 
-export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound, onToggleSound, onPlay, onSwitch, onMedals, onPractice, onMission, missionDone, onPuzzle, onGames }) {
+export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound, onToggleSound, onPlay, onSwitch, onMedals, onPractice, onMission, missionDone, onPrizes, onGames }) {
   const world = worlds[worldIdx]
   const levels = world.levels
   const unlocked = (i) => (i === 0 ? worldUnlocked(worlds, profile, worldIdx) : (profile.stars[levels[i - 1].id] ?? 0) > 0)
   const currentIdx = Math.max(0, levels.findIndex((l, i) => unlocked(i) && !profile.stars[l.id]))
   const allDone = levels.every((l) => profile.stars[l.id])
-  const total = Object.values(profile.stars).reduce((a, b) => a + b, 0)
   const days = streak(profile.days)
   const toPractice = Object.values(profile.mistakes).filter((n) => n > 0).length
   const path = POS.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ')
@@ -38,7 +36,7 @@ export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound
         </button>
         <div className="chips">
           <div className="chip streak" title="Dias seguidos jogando">🔥 {days}</div>
-          <div className="chip stars">★ {total}</div>
+          <button className="chip coins" onClick={onPrizes} title="Meus pontos">🪙 {profile.points ?? 0}</button>
           <button className="chip" onClick={onMedals} title="Medalhas">🏅</button>
           <button className="chip" onClick={onToggleSound} title={sound ? 'Desligar efeitos' : 'Ligar efeitos'} aria-label="Efeitos sonoros">
             {sound ? '🔔' : '🔕'}
@@ -119,10 +117,10 @@ export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, sound
           <span className="tab-ico">🎮</span>
           <span className="tab-label">Jogos</span>
         </motion.button>
-        <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPuzzle}>
-          <span className="tab-ico">🧩</span>
-          <span className="tab-label">Quebra-cabeça</span>
-          <span className="tab-badge info">{puzzleState(profile, world).placed.length}/{PIECES}</span>
+        <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPrizes}>
+          <span className="tab-ico">🎁</span>
+          <span className="tab-label">Prêmios</span>
+          <span className="tab-badge info">{profile.points ?? 0}</span>
         </motion.button>
         {toPractice > 0 && (
           <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPractice}>

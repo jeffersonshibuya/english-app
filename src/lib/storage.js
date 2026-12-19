@@ -1,10 +1,19 @@
 // Progress is saved only on this device (localStorage). No login, no server.
 const KEY = 'englishQuest.v1'
 
-const empty = () => ({ profiles: [], activeId: null, settings: { sound: true, prizes: {} } })
+const empty = () => ({ profiles: [], activeId: null, settings: { sound: true, rewards: null } })
 
 // Older saves are upgraded in place, so nobody loses progress.
-const upgrade = (p) => ({ stars: {}, mistakes: {}, played: 0, lastPlayed: null, days: [], medals: [], puzzles: {}, missions: [], ...p })
+const base = (p) => ({ stars: {}, mistakes: {}, played: 0, lastPlayed: null, days: [], medals: [], puzzles: {}, missions: [], redeemed: [], extras: null, ...p })
+// Saves from before points existed get the points their stars and missions would have earned.
+const upgrade = (p) => {
+  const q = base(p)
+  if (q.points == null) {
+    const n = Object.values(q.stars).reduce((a, s) => a + s * 5, 0) + q.missions.length * 20
+    return { ...q, points: n, pointsTotal: n }
+  }
+  return q
+}
 
 export function loadState() {
   try {
