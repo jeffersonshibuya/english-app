@@ -215,6 +215,11 @@ async function familyId(api, jwt) {
   if (meta.family) return meta.family
   let rows = await call(api, jwt, 'families?select=id')
   if (!rows?.length) {
+    // invited by e-mail? the database adds this parent to that family (fails quietly when not invited)
+    await call(api, jwt, 'family_members', { method: 'POST', body: { invite_code: null }, prefer: 'return=minimal' }).catch(() => null)
+    rows = await call(api, jwt, 'families?select=id')
+  }
+  if (!rows?.length) {
     // another device may create it at the same moment: then the database refuses this one, just read again
     await call(api, jwt, 'families', { method: 'POST', body: {}, prefer: 'return=minimal' }).catch(() => null)
     rows = await call(api, jwt, 'families?select=id')
@@ -252,10 +257,12 @@ export async function listMembers(api, getToken) {
 }
 
 // A one-time code (valid 48 hours) for another parent to join this family: { code, expiresAt }
-export async function createInvite(api, getToken) {
+// With an e-mail, that Google account joins by itself the first time it signs in (valid 7 days).
+export async function createInvite(api, getToken, email) {
   const jwt = await signedIn(api, getToken)
-  const rows = await call(api, jwt, 'invites?select=code,expires_at', { method: 'POST', body: {}, prefer: 'return=representation' })
-  return { code: rows[0].code, expiresAt: rows[0].expires_at }
+  const body = email ? { email: String(email).trim().toLowerCase() } : {}
+  const rows = await call(api, jwt, 'invites?select=code,expires_at,email', { method: 'POST', body, prefer: 'return=representation' })
+  return { code: rows[0].code, expiresAt: rows[0].expires_at, email: rows[0].email ?? null }
 }
 
 // Join another parent's family with their code. Throws Error('invalid') for a wrong, used or

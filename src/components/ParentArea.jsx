@@ -518,6 +518,7 @@ function Family({ cloud, info, onSaveInfo }) {
   const canInvite = typeof cloud.createInvite === 'function'
   const [members, setMembers] = useState(null)
   const [invite, setInvite] = useState(null)
+  const [email, setEmail] = useState('')
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -537,7 +538,7 @@ function Family({ cloud, info, onSaveInfo }) {
     setBusy(true)
     setMsg('')
     try {
-      setInvite(await cloud.createInvite())
+      setInvite(await cloud.createInvite(email.trim() || undefined))
     } catch (e) {
       setMsg(apiHelp(e))
     }
@@ -564,24 +565,60 @@ function Family({ cloud, info, onSaveInfo }) {
           {!canInvite ? (
             <p className="pa-sub">Convidar outro responsável: em breve.</p>
           ) : invite ? (
-            <div className="pa-invite">
-              <small>Código do convite</small>
-              <b className="pa-code">{invite.code}</b>
-              <small>Vale até {fmtWhen(invite.expiresAt)}. Use uma vez só.</small>
-              <ol>
-                <li>No aparelho do outro responsável, abra o English Quest.</li>
-                <li>Toque em ☁️ Salvar na nuvem.</li>
-                <li>Toque em Entrar com Google e use a conta dele ou dela.</li>
-                <li>Digite este código para entrar na família.</li>
-              </ol>
-            </div>
+            <InviteSent invite={invite} familyName={info?.name} onNew={() => setInvite(null)} />
           ) : (
-            <button className="btn btn-primary" disabled={busy} onClick={makeInvite}>👥 Convidar outro responsável</button>
+            <form className="pa-invite-form" onSubmit={(e) => { e.preventDefault(); makeInvite() }}>
+              <label htmlFor="pa-invite-email">E-mail Google do outro responsável</label>
+              <input id="pa-invite-email" className="type-input" type="email" inputMode="email" autoComplete="off" placeholder="nome@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <button className="btn btn-primary" disabled={busy}>{busy ? 'Criando…' : '💌 Convidar'}</button>
+              <small className="pa-sub">Quando essa pessoa entrar com esse Google no English Quest, ela já entra na família. Você também recebe um link para mandar.</small>
+            </form>
           )}
           {msg && <p className="pa-warn">{msg}</p>}
         </div>
       </Section>
     </>
+  )
+}
+
+// The invite is ready: send the link by e-mail, share it (WhatsApp etc.) or copy it.
+function InviteSent({ invite, familyName, onNew }) {
+  const [copied, setCopied] = useState(false)
+  const link = `${location.origin}${location.pathname}?convite=${invite.code}`
+  const who = familyName ? `da ${familyName}` : 'da nossa família'
+  const text = `Oi! Entre na conta ${who} no English Quest para acompanhar as crianças. Abra o link e entre com o seu Google: ${link}`
+  const mail = `mailto:${invite.email ?? ''}?subject=${encodeURIComponent('Convite para o English Quest')}&body=${encodeURIComponent(text)}`
+  const share = async () => {
+    try {
+      await navigator.share({ title: 'Convite para o English Quest', text, url: link })
+    } catch {
+      // closed the share sheet: nothing to do
+    }
+  }
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
+  return (
+    <div className="pa-invite">
+      <b>💌 Convite pronto!</b>
+      {invite.email ? (
+        <p>Quando <b>{invite.email}</b> entrar com o Google no English Quest, já entra na família. Vale até {fmtWhen(invite.expiresAt)}.</p>
+      ) : (
+        <p>Mande o link para o outro responsável. Vale até {fmtWhen(invite.expiresAt)}, uma vez só.</p>
+      )}
+      <div className="pa-invite-actions">
+        <a className="btn btn-primary" href={mail}>✉️ Enviar por e-mail</a>
+        {typeof navigator.share === 'function' && <button type="button" className="btn btn-light" onClick={share}>📤 Compartilhar</button>}
+        <button type="button" className="btn btn-light" onClick={copy}>{copied ? '✓ Link copiado' : '📋 Copiar link'}</button>
+      </div>
+      <small className="pa-sub">Código do convite: <b>{invite.code}</b></small>
+      <button type="button" className="link-btn pa-link" onClick={onNew}>Convidar outra pessoa</button>
+    </div>
   )
 }
 

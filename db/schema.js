@@ -61,6 +61,7 @@ export const invites = pgTable(
     familyId: uuid('family_id').notNull().default(sql`my_family_id()`).references(() => families.id, { onDelete: 'cascade' }),
     createdBy: text('created_by').notNull().default(sql`auth.user_id()`),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull().default(sql`now() + interval '48 hours'`),
+    email: text('email'), // optional: the invited parent's Google e-mail (joins by itself on first sign-in)
     usedBy: text('used_by'),
     usedAt: timestamp('used_at', { withTimezone: true }),
   },

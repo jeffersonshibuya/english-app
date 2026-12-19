@@ -92,8 +92,11 @@ Num aparelho novo, entre na conta antes de criar jogadores: os jogadores que já
 
 Dois responsáveis na mesma família (por exemplo pai e mãe, cada um com sua conta Google):
 
-1. Quem já está na família cria um **código de convite** na Área dos pais (vale 48 horas e só uma vez).
-2. No aparelho do outro responsável: ☁️ Salvar na nuvem → entrar com a própria conta Google → **Tem um código de convite? Entrar na família** → digitar o código.
+1. Na Área dos pais → Família, digite o **e-mail Google** do outro responsável e toque em **Convidar** (vale 7 dias, uma vez só).
+2. Mande o link pelo botão **Enviar por e-mail** (abre o seu app de e-mail), **Compartilhar** (WhatsApp etc.) ou **Copiar link**.
+3. A pessoa abre o link, entra com aquele Google e já cai na família. Mesmo sem o link, ao entrar pela primeira vez com aquele e-mail, ela entra sozinha.
+4. Sem e-mail, o convite vira só um link/código (48 horas), que também pode ser digitado em ☁️ → **Tem um código de convite?**
+5. Depois de atualizar, rode `npm run db:migrate` e, no Neon, Data API → **Refresh schema cache**.
 3. Esse aparelho passa a usar a família de quem convidou (os jogadores dele também vão para ela). O que essa conta tinha enviado antes fica guardado, mas não aparece mais.
 
 O banco cuida disso sozinho (migrações `0003` a `0005`: tabela `family_members`, tabela `invites` e gatilhos que conferem o código). Depois de atualizar o código, rode `npm run db:migrate` de novo.

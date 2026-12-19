@@ -76,6 +76,19 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
         English <span>Quest</span>
       </motion.h1>
       {cloud?.familyInfo?.name && <div className="family-badge">{cloud.familyInfo.emoji ?? '🏠'} {cloud.familyInfo.name}</div>}
+      {cloud?.invited && !cloud.on && (
+        <div className="invite-banner">
+          <b>💌 Você recebeu um convite para entrar na família!</b>
+          <span>Entre com o seu Google para aceitar.</span>
+          <button className="btn btn-primary" onClick={() => cloud.signIn()}>Entrar com Google</button>
+        </div>
+      )}
+      {cloud?.inviteMsg && (
+        <div className={`invite-banner ${cloud.inviteMsg}`} role="status">
+          <b>{cloud.inviteMsg === 'joined' ? '🎉 Pronto! Você entrou na família.' : '😕 Esse convite não vale mais. Peça um novo.'}</b>
+          <button className="link-btn" onClick={cloud.clearInviteMsg}>Fechar</button>
+        </div>
+      )}
       <Mascot
         say={!creating && tab === 'settings' ? 'Ajustes do jogo' : editId ? 'Escolha seu novo nome e avatar!' : creating ? 'Olá! Qual é o seu nome?' : profiles.length ? 'Quem vai jogar hoje?' : 'Vamos criar o primeiro jogador?'}
         size={80}

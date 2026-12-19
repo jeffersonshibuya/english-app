@@ -545,3 +545,7 @@ img.edit-avatar { width: 64px; height: 64px; }
 .home-settings .link-btn.cloud-btn.on { background: #e8fff1; }
 .home-ok { color: #1e9e55; font-weight: 800; }
 .family-badge { margin-top: -8px; background: #ffffff26; color: #fff; font-weight: 800; padding: 6px 16px; border-radius: 999px; border: 2px solid #ffffff55; text-shadow: 0 1px 2px #0004; }
+.invite-banner { width: min(460px, 100%); background: #fff; color: var(--ink); border-radius: 22px; padding: 14px 18px; box-shadow: 0 6px 0 #0002; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.invite-banner.joined { background: #e8fff1; }
+.invite-banner.invalid { background: #fff0f3; }
+.invite-banner .link-btn { color: var(--primary); margin-top: 0; }

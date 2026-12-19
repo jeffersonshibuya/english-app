@@ -6,6 +6,27 @@ import { bootstrap, syncNow, applyRemote, pendingCount, forgetFamily, lastSync, 
 // The login code is loaded only when needed, so the game opens fast (and offline).
 const auth = () => import('./auth')
 
+// An invite link (…/?convite=CODE) opened on this device: kept until a parent signs in here.
+const INVITE_KEY = 'eq.invite'
+try {
+  const url = new URL(location.href)
+  const code = url.searchParams.get('convite')
+  if (code) {
+    sessionStorage.setItem(INVITE_KEY, code)
+    url.searchParams.delete('convite')
+    history.replaceState(null, '', url)
+  }
+} catch {
+  // no URL or storage (tests): ignore
+}
+const pendingInvite = () => {
+  try {
+    return sessionStorage.getItem(INVITE_KEY)
+  } catch {
+    return null
+  }
+}
+
 export default function useCloudSync(state, setState) {
   const on = Boolean(state.settings.sync)
   const [status, setStatus] = useState(on ? 'waiting' : 'off') // off | waiting | syncing | ok | offline | error
@@ -78,9 +99,9 @@ export default function useCloudSync(state, setState) {
     const { DATA_API_URL, token } = await auth()
     return listMembers(DATA_API_URL, token)
   }
-  const invite = async () => {
+  const invite = async (email) => {
     const { DATA_API_URL, token } = await auth()
-    return createInvite(DATA_API_URL, token)
+    return createInvite(DATA_API_URL, token, email)
   }
   // After joining, this device's progress goes up again into the new family and the family's comes down.
   const join = async (code) => {
@@ -90,5 +111,28 @@ export default function useCloudSync(state, setState) {
     await run()
   }
 
-  return { members, createInvite: invite, joinFamily: join, on, email: state.settings.sync?.email ?? null, familyInfo: state.settings.familyInfo ?? null, status, pending: pendingCount(), lastSync: lastSync(), signIn: async () => (await auth()).signInWithGoogle(), signOut: leave, syncNow: run }
+  // Opened from an invite link: join that family as soon as a parent is signed in on this device.
+  const [invited, setInvited] = useState(pendingInvite) // code | null
+  const [inviteMsg, setInviteMsg] = useState(null) // 'joined' | 'invalid' | null
+  useEffect(() => {
+    if (!on || !invited) return
+    let alive = true
+    join(invited)
+      .then(() => alive && setInviteMsg('joined'))
+      .catch((e) => alive && e.message === 'invalid' && setInviteMsg('invalid'))
+      .finally(() => {
+        if (!alive) return
+        try {
+          sessionStorage.removeItem(INVITE_KEY)
+        } catch {
+          // ignore
+        }
+        setInvited(null)
+      })
+    return () => {
+      alive = false
+    }
+  }, [on, invited]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  return { invited: Boolean(invited), inviteMsg, clearInviteMsg: () => setInviteMsg(null), members, createInvite: invite, joinFamily: join, on, email: state.settings.sync?.email ?? null, familyInfo: state.settings.familyInfo ?? null, status, pending: pendingCount(), lastSync: lastSync(), signIn: async () => (await auth()).signInWithGoogle(), signOut: leave, syncNow: run }
 }
