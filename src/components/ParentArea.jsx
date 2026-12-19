@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Avatar from './Avatar'
+import { deletePhoto } from '../photo/photoStore'
 import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
 import { streak } from '../lib/storage'
 import { WORLDS, INDEX } from '../data/worlds'
@@ -209,6 +210,7 @@ function Dashboard({ state, setState, cloud }) {
   // Same as deleting a player on the players screen.
   const removeKid = (id) => {
     setKidId(null)
+    deletePhoto(id) // the photo on this device goes too
     setState((s) => ({ ...s, profiles: s.profiles.filter((p) => p.id !== id), activeId: s.activeId === id ? null : s.activeId }))
   }
   const go = (id) => {
@@ -281,7 +283,7 @@ function KidsTab({ kids, onOpen }) {
           const days = streak(p.days ?? [])
           return (
             <button key={p.id} className="pa-row tap pa-kid-row" onClick={() => onOpen(p.id)}>
-              <Avatar value={p.avatar} className="pa-avatar" />
+              <Avatar value={p.avatar} profileId={p.id} className="pa-avatar" />
               <span className="pa-kid-name">
                 <b>{p.name}</b>
                 <small>★ {sum(p.stars)} · 🔥 {days} {days === 1 ? 'dia' : 'dias'} · 🪙 {p.points ?? 0}</small>
@@ -309,7 +311,7 @@ function KidDetail({ p, onBack, onCred, onRemove }) {
     <motion.div className="pa-detail" initial={{ x: 30, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
       <button className="pa-back" onClick={onBack}>← Voltar</button>
       <div className="pa-hero">
-        <Avatar value={p.avatar} className="pa-hero-avatar" />
+        <Avatar value={p.avatar} profileId={p.id} className="pa-hero-avatar" />
         <div>
           <b>{p.name}</b>
           <small>★ {sum(p.stars)} · 🔥 {days} {days === 1 ? 'dia' : 'dias'} · 🪙 {p.points ?? 0}</small>
@@ -395,7 +397,7 @@ function FamilyWeek({ kids }) {
       <Row icon="⏱️" label="Tempo de jogo da família" value={mins(total)} chevron={false} />
       {reps.map(({ p, r }) => (
         <div key={p.id} className="pa-row pa-week-kid">
-          <Avatar value={p.avatar} className="pa-avatar small" />
+          <Avatar value={p.avatar} profileId={p.id} className="pa-avatar small" />
           <span className="pa-row-label">{p.name}</span>
           <DayDots days={r.days} />
           <span className="pa-row-value">{mins(r.minutes)}</span>

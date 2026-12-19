@@ -1,10 +1,27 @@
 // Built avatars ("Monte seu avatar"): saved as 'av1:' + the chosen item ids, e.g.
 //   av1:skin=s2.face=round.eyes=big.mouth=smile.hair=short.hairColor=h2.top=tee.topColor=c1.hat=none.acc=none.bg=lilac.pet=none
-// Only known ids are kept, so a saved string can never inject anything into the picture.
-import { DEFAULT_LOOK, LOOK_KEYS, listFor, SKINS, HAIR_COLORS, TOP_COLORS, FACES, EYES, MOUTHS, HAIR, TOPS, HATS, ACCS, BGS, PETS } from '../data/avatarParts'
+// Newer keys (eyeColor, brows, nose, cheeks, hatColor, photo) are optional: an old string gets their
+// defaults, which draw nothing new, so it looks exactly the same.
+// Only known ids are kept, and color keys also accept a strict '#rrggbb' ("Cor livre"), so a saved
+// (or synced) string can never inject anything into the picture.
+import {
+  DEFAULT_LOOK, LOOK_KEYS, COLOR_KEYS, ALL_ITEMS, listFor,
+  SKINS, HAIR_COLORS, EYE_COLORS, TOP_COLORS, HAT_COLORS,
+  FACES, EYES, MOUTHS, BROWS, NOSES, CHEEKS, HAIR, TOPS, HATS, ACCS, BGS, PETS,
+  EXPRESSION_MOUTHS, TEAR,
+} from '../data/avatarParts'
 import { earnedMedals } from '../data/medals'
 
 export const isLook = (a) => typeof a === 'string' && a.startsWith('av1:')
+export const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)
+
+// The stored form of `v` for `key`, or the default when it is not allowed.
+function clean(key, v) {
+  const s = v == null ? '' : String(v)
+  if (key === 'photo') return s === '1' ? '1' : '0'
+  if (COLOR_KEYS.includes(key) && isHex(s)) return s.toLowerCase()
+  return (listFor(key) ?? []).some((i) => i.id === s) ? s : DEFAULT_LOOK[key]
+}
 
 export function decodeLook(value) {
   const look = { ...DEFAULT_LOOK }
@@ -14,42 +31,112 @@ export function decodeLook(value) {
     .split('.')
     .forEach((pair) => {
       const [k, v] = pair.split('=')
-      if (LOOK_KEYS.includes(k) && listFor(k).some((i) => i.id === v)) look[k] = v
+      if (LOOK_KEYS.includes(k)) look[k] = clean(k, v)
     })
   return look
 }
 
-export const encodeLook = (look) => 'av1:' + LOOK_KEYS.map((k) => `${k}=${look[k] ?? DEFAULT_LOOK[k]}`).join('.')
+export const encodeLook = (look) => 'av1:' + LOOK_KEYS.map((k) => `${k}=${clean(k, look?.[k])}`).join('.')
 
 const find = (list, id) => list.find((i) => i.id === id) ?? list[0]
+// A palette id or a checked custom hex -> '#rrggbb'.
+const colorOf = (list, v) => (isHex(v) ? v : find(list, v).color)
 const shade = (hex, f) => {
   const n = parseInt(hex.slice(1, 7), 16)
   const ch = (s) => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * f)))
   return `#${[16, 8, 0].map((s) => ch(s).toString(16).padStart(2, '0')).join('')}`
 }
+// Accepts an 'av1:' string or a look object; both come out checked.
+const asLook = (v) => (typeof v === 'string' ? decodeLook(v) : decodeLook(encodeLook({ ...DEFAULT_LOOK, ...(v ?? {}) })))
+
+// The colors every part receives.
+function colorsOf(L) {
+  const skin = colorOf(SKINS, L.skin)
+  const hair = colorOf(HAIR_COLORS, L.hairColor)
+  const top = colorOf(TOP_COLORS, L.topColor)
+  const hat = L.hatColor === 'auto' ? top : colorOf(HAT_COLORS.slice(1), L.hatColor)
+  return {
+    skin, skinShade: shade(skin, 0.82), hair, brow: shade(hair, 0.75), eye: colorOf(EYE_COLORS, L.eyeColor),
+    top, dark: shade(top, 0.7), hat, hatDark: shade(hat, 0.7),
+  }
+}
+const parts = (c) => (list, id, side) => find(list, id)[side]?.(c) ?? ''
+
+// Where the drawn face sits in the 100 x 100 picture. The photo avatar uses these to line up
+// a face photo under the hat / accessory layers. Head: circle at (50, 44), radius 24.
+export const FACE_ANCHORS = Object.freeze({
+  viewBox: '0 0 100 100',
+  leftEye: [41, 44], // on the viewer's left
+  rightEye: [59, 44],
+  noseTip: [50, 50],
+  chin: [50, 68], // bottom of the round head
+  forehead: [50, 26], // hairline, where hat brims sit
+})
+
+// Only the things worn on top of a face (for the photo avatar), as SVG text in FACE_ANCHORS space:
+//   back: behind the head, over the background (e.g. the cape)
+//   face: glasses / masks and the hat, drawn over the face
+//   pet:  the bichinho in the bottom-right corner
+// Accepts a look object or an 'av1:' string. Same safety as lookSvg: only our own parts.
+export function accessoryLayers(lookOrValue) {
+  const L = asLook(lookOrValue)
+  const p = parts(colorsOf(L))
+  return {
+    back: p(ACCS, L.acc, 'back'),
+    face: p(ACCS, L.acc, 'front') + p(HATS, L.hat, 'front'),
+    pet: p(PETS, L.pet, 'front'),
+  }
+}
+
+// Expressions for game reactions. 'idle' = the kid's own face.
+export const EXPRESSIONS = ['idle', 'happy', 'sad', 'wow']
 
 // The whole picture as SVG markup (100 x 100), built only from our own part definitions.
-export function lookSvg(value) {
-  const L = decodeLook(value)
-  const top = find(TOP_COLORS, L.topColor).color
-  const c = { skin: find(SKINS, L.skin).color, hair: find(HAIR_COLORS, L.hairColor).color, top, dark: shade(top, 0.7) }
-  const part = (list, id, side) => find(list, id)[side]?.(c) ?? ''
+// Everything but the background sits in <g class="av-body"> and the eyes in <g class="av-eyes">,
+// so CSS can make the avatar breathe and blink (see .avatar-look.anim in index.css).
+export function lookSvg(value, { expression = 'idle' } = {}) {
+  const L = asLook(value)
+  const c = colorsOf(L)
+  const p = parts(c)
   const ear = `<circle cx="26" cy="46" r="5" fill="${c.skin}"/><circle cx="74" cy="46" r="5" fill="${c.skin}"/>`
   const neck = `<rect x="44" y="62" width="12" height="12" rx="4" fill="${shade(c.skin, 0.9)}"/>`
+
+  let eyes = p(EYES, L.eyes, 'front')
+  let mouth = p(MOUTHS, L.mouth, 'front')
+  let brows = p(BROWS, L.brows, 'front')
+  let extra = ''
+  if (expression === 'happy') {
+    eyes = p(EYES, 'happy', 'front')
+    mouth = p(MOUTHS, 'grin', 'front')
+  } else if (expression === 'sad') {
+    brows = p(BROWS, 'worried', 'front')
+    mouth = EXPRESSION_MOUTHS.frown()
+    extra = TEAR
+  } else if (expression === 'wow') {
+    brows = p(BROWS, 'raised', 'front')
+    mouth = p(MOUTHS, 'oh', 'front')
+  }
+
   return [
-    part(BGS, L.bg, 'back'),
-    part(ACCS, L.acc, 'back'),
-    part(HAIR, L.hair, 'back'),
+    p(BGS, L.bg, 'back'),
+    '<g class="av-body">',
+    p(ACCS, L.acc, 'back'),
+    p(HAIR, L.hair, 'back'),
     neck,
-    part(TOPS, L.top, 'front'),
+    p(TOPS, L.top, 'front'),
     ear,
-    part(FACES, L.face, 'front'),
-    part(EYES, L.eyes, 'front'),
-    part(MOUTHS, L.mouth, 'front'),
-    part(HAIR, L.hair, 'front'),
-    part(ACCS, L.acc, 'front'),
-    part(HATS, L.hat, 'front'),
-    part(PETS, L.pet, 'front'),
+    p(FACES, L.face, 'front'),
+    p(CHEEKS, L.cheeks, 'front'),
+    p(NOSES, L.nose, 'front'),
+    `<g class="av-eyes">${eyes}</g>`,
+    mouth,
+    extra,
+    p(HAIR, L.hair, 'front'),
+    brows,
+    p(ACCS, L.acc, 'front'),
+    p(HATS, L.hat, 'front'),
+    '</g>',
+    p(PETS, L.pet, 'front'),
   ].join('')
 }
 
@@ -78,8 +165,7 @@ export function lockOf(item, progress) {
 
 // The next item to unlock (smallest amount left), for "faltam 12 ⭐ para a coroa".
 export function nextUnlock(progress) {
-  const all = [SKINS, HAIR_COLORS, TOP_COLORS, FACES, EYES, MOUTHS, HAIR, TOPS, HATS, ACCS, BGS, PETS].flat()
-  return all
+  return ALL_ITEMS
     .map((item) => ({ item, lock: lockOf(item, progress) }))
     .filter((x) => x.lock)
     .sort((a, b) => a.lock.left - b.lock.left)[0] ?? null
@@ -87,14 +173,17 @@ export function nextUnlock(progress) {
 
 // Items unlocked between two progress snapshots (for the "novo item" celebration).
 export function newlyUnlocked(before, after) {
-  const all = [SKINS, HAIR_COLORS, TOP_COLORS, FACES, EYES, MOUTHS, HAIR, TOPS, HATS, ACCS, BGS, PETS].flat()
-  return all.filter((item) => item.unlock && lockOf(item, before) && !lockOf(item, after))
+  return ALL_ITEMS.filter((item) => item.unlock && lockOf(item, before) && !lockOf(item, after))
 }
 
-// A random look using only unlocked items.
-export function randomLook(progress) {
+// A random look using only unlocked palette items. The photo flag is kept from `keep`.
+export function randomLook(progress, keep = {}) {
   const look = {}
   LOOK_KEYS.forEach((k) => {
+    if (k === 'photo') {
+      look.photo = keep.photo ?? DEFAULT_LOOK.photo
+      return
+    }
     const open = listFor(k).filter((i) => !lockOf(i, progress))
     look[k] = open[Math.floor(Math.random() * open.length)].id
   })

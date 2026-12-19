@@ -27,6 +27,9 @@ import { recordAnswer, recordDone, recordTime } from './lib/activity'
 import { RULES, DEFAULT_REWARDS, DEFAULT_FAMILY, addExtra } from './data/points'
 import { PIECES, puzzleState } from './data/puzzles'
 import { setMuted } from './lib/sfx'
+import { isImage } from './components/Avatar'
+import { PHOTO_LOOK } from './photo/photoFlag'
+import { savePhoto } from './photo/photoStore'
 
 // 3D rooms load only when opened (three.js is big)
 const Explore3D = lazy(() => import('./explore3d/Explore3D'))
@@ -56,6 +59,15 @@ export default function App() {
   useEffect(() => {
     setMuted(!state.settings.sound)
   }, [state.settings.sound])
+  useEffect(() => {
+    // Old picture avatars (saved in the profile, so synced) move to this device only (src/photo);
+    // the profile keeps just the photo=1 flag. Runs once per such profile, then finds nothing.
+    const old = state.profiles.filter((p) => isImage(p.avatar))
+    if (!old.length) return
+    Promise.all(old.map((p) => savePhoto(p.id, { image: p.avatar, landmarks: null }).then(() => p.id)))
+      .then((ids) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (ids.includes(p.id) && isImage(p.avatar) ? { ...p, avatar: PHOTO_LOOK } : p)) })))
+      .catch(() => {}) // could not save here: keep the old avatar and try again next time
+  }, [state.profiles])
 
   const world = WORLDS[worldIdx]
   const level = special ? special.level : world.levels[levelIdx]
@@ -253,8 +265,9 @@ export default function App() {
             setWorldIdx(lastOpenWorld(state.profiles.find((p) => p.id === id)))
             setScreen('journey')
           }}
-          onCreate={(name, avatar, cred) => {
+          onCreate={(name, avatar, cred, photo) => {
             const p = { ...newProfile(name, avatar), cred }
+            if (photo) savePhoto(p.id, photo) // only on this device
             setState((s) => ({ ...s, profiles: [...s.profiles, p], activeId: p.id }))
             setWorldIdx(0)
             setScreen('journey')
@@ -316,7 +329,7 @@ export default function App() {
         </Suspense>
       )
     if (screen === 'level')
-      return <Level key={run} level={level} initialQueue={special?.queue} mode={difficulty(profile.recent)} onExit={() => setScreen(special?.level.free ? back : 'map')} onFinish={finish} onAnswer={onAnswer} />
+      return <Level key={run} level={level} initialQueue={special?.queue} mode={difficulty(profile.recent)} onExit={() => setScreen(special?.level.free ? back : 'map')} onFinish={finish} onAnswer={onAnswer} avatar={profile.avatar} />
     const next = nextTarget()
     return (
       <Results

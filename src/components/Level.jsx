@@ -20,6 +20,8 @@ import { grammarRound } from '../data/grammar'
 import SpellingBee from '../challenges/SpellingBee'
 import TimeRush from '../challenges/TimeRush'
 import Mascot from './Mascot'
+import Avatar from './Avatar'
+import { isLook } from '../lib/avatarLook'
 import { pick, sample, shuffle } from '../lib/util'
 import { INDEX, ALL_WORDS, WORLDS, gapFull } from '../data/worlds'
 import { dueKeys } from '../lib/srs'
@@ -129,7 +131,7 @@ function buildMixed(profile) {
   })
 }
 
-export default function Level({ level, initialQueue, mode = 'normal', onExit, onFinish, onAnswer }) {
+export default function Level({ level, initialQueue, mode = 'normal', onExit, onFinish, onAnswer, avatar }) {
   const [queue, setQueue] = useState(() => initialQueue ?? buildQueue(level, mode))
   const [idx, setIdx] = useState(0)
   const [errors, setErrors] = useState(0)
@@ -231,6 +233,7 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
             transition={{ type: 'spring', stiffness: 160, damping: 20 }}
           >
             <Mascot mood={feedback.ok ? 'happy' : 'sad'} size={48} />
+            {isLook(avatar) && <Avatar value={avatar} expression={feedback.ok ? 'happy' : 'sad'} animated className="fb-avatar" />}
             <div className="feedback-text">
               <strong>{feedback.text}</strong>
               {!feedback.ok && (

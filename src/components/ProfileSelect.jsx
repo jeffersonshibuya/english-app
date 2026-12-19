@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Mascot from './Mascot'
-import Avatar, { isImage, imageToAvatar } from './Avatar'
+import Avatar from './Avatar'
 import { isLook } from '../lib/avatarLook'
+import { hasPhoto } from '../photo/photoFlag'
+import { deletePhoto, savePhoto } from '../photo/photoStore'
 import AvatarBuilder from './AvatarBuilder'
 import InstallButton from './InstallButton'
 import FamilyCloud from './FamilyCloud'
 import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
+
+// the camera and face finder load only when a kid opens "Minha foto"
+const PhotoStudio = lazy(() => import('../photo/PhotoStudio'))
 
 const AVATARS = ['🦊', '🐯', '🐼', '🦄', '🐲', '🐨', '🦖', '🐙', '🦈', '🐧', '🦁', '🐸', '🐵', '🦉', '🐱', '🐶', '🦋', '🐢', '🚀', '⚽', '🎮', '🦸', '🧙', '👸',
   // themed: speedy hedgehog, spider hero, pirate, friendly monsters, ogre, spinning battle
@@ -18,6 +23,8 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
   const [name, setName] = useState('')
   const [avatar, setAvatar] = useState(AVATARS[0])
   const [building, setBuilding] = useState(false) // "Monte seu avatar" open
+  const [studio, setStudio] = useState(false) // "Minha foto" open
+  const [photoRec, setPhotoRec] = useState(undefined) // new photo to save on this device (null = remove, undefined = no change)
   const [pass, setPass] = useState('')
   const [pass2, setPass2] = useState('')
   const [show, setShow] = useState(false)
@@ -38,6 +45,7 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
     setShow(false)
     setErr('')
     setEditId(null)
+    setPhotoRec(undefined)
   }
   const close = () => {
     reset()
@@ -57,8 +65,12 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
     setBusy(true)
     const cred = wantsPass ? await makeCred(pass) : null
     setBusy(false)
+    // the photo is saved only on this device, never in the synced profile
+    const photo = hasPhoto(avatar) ? photoRec : undefined // a photo taken, then an emoji chosen: not kept
+    if (editId && photo) await savePhoto(editId, photo)
+    if (editId && photoRec === null) await deletePhoto(editId)
     if (editId) onUpdate(editId, n, avatar, cred)
-    else onCreate(n, avatar, cred)
+    else onCreate(n, avatar, cred, photo ?? null)
     close()
   }
   const openEdit = (p) => {
@@ -109,7 +121,7 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
           {profiles.map((p, i) => (
             <motion.div key={p.id} className="profile-wrap" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: i * 0.1, type: 'spring' }}>
               <motion.button className="profile-card" whileHover={{ y: -8, rotate: -2 }} whileTap={{ scale: 0.92 }} onClick={() => setLogin({ profile: p, then: 'play' })}>
-                <Avatar value={p.avatar} className="profile-avatar" />
+                <Avatar value={p.avatar} profileId={p.id} className="profile-avatar" />
                 <span className="profile-name">{p.name}</span>
                 <span className="profile-stars">★ {totalStars(p)}</span>
               </motion.button>
@@ -183,7 +195,7 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
         {creating && (
           <motion.form className="create-form" onSubmit={submit} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }}>
             <button type="button" className="form-back" onClick={close}>← Voltar</button>
-            <div className="edit-preview"><Avatar value={avatar} className="edit-avatar" /> {name || '...'}</div>
+            <div className="edit-preview"><Avatar value={avatar} profileId={editId} photo={photoRec} className="edit-avatar" /> {name || '...'}</div>
             <input className="type-input" placeholder="Seu nome" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} maxLength={16} autoFocus />
 
             <div className="pass-box">
@@ -198,30 +210,21 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
             <div className="avatar-section">
               <b>🎨 Escolha seu avatar</b>
               <button type="button" className={`build-avatar-btn ${isLook(avatar) ? 'on' : ''}`} onClick={() => setBuilding(true)}>
-                {isLook(avatar) ? <Avatar value={avatar} className="build-avatar-mini" /> : <span>✨</span>}
+                {isLook(avatar) ? <Avatar value={avatar} profileId={editId} photo={photoRec} className="build-avatar-mini" /> : <span>✨</span>}
                 <b>Montar avatar</b>
                 <small>cabelo, roupa, chapéu, bichinho…</small>
               </button>
               <div className="avatar-pick">
-                <label className={`avatar-opt avatar-upload ${isImage(avatar) ? 'on' : ''}`} title="Usar uma imagem">
-                  {isImage(avatar) ? <Avatar value={avatar} /> : '📷'}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    hidden
-                    onChange={async (e) => {
-                      const f = e.target.files?.[0]
-                      if (f) setAvatar(await imageToAvatar(f).catch(() => avatar))
-                    }}
-                  />
-                </label>
+                <motion.button type="button" className={`avatar-opt avatar-upload ${hasPhoto(avatar) ? 'on' : ''}`} whileTap={{ scale: 0.85 }} title="Usar minha foto" aria-label="Usar minha foto" onClick={() => setStudio(true)}>
+                  {hasPhoto(avatar) ? <Avatar value={avatar} profileId={editId} photo={photoRec} /> : '📷'}
+                </motion.button>
                 {AVATARS.map((a) => (
                   <motion.button type="button" key={a} className={`avatar-opt ${a === avatar ? 'on' : ''}`} whileTap={{ scale: 0.85 }} onClick={() => setAvatar(a)}>
                     {a}
                   </motion.button>
                 ))}
               </div>
-              <small className="upload-tip">📷 = usar uma imagem do aparelho (por exemplo, o personagem favorito)</small>
+              <small className="upload-tip">📷 = usar a sua foto com chapéu, óculos e mais. A foto fica só neste aparelho.</small>
             </div>
 
             {err && <p className="pass-err" role="alert">{err}</p>}
@@ -238,6 +241,22 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
       <AnimatePresence>
         {building && <AvatarBuilder value={avatar} profile={editing} onClose={() => setBuilding(false)} onSave={(v) => { setAvatar(v); setBuilding(false) }} />}
       </AnimatePresence>
+      {studio && (
+        <Suspense fallback={null}>
+          {/* saveNow false: the photo waits here and is saved on this device with "Salvar" / "Começar" */}
+          <PhotoStudio
+            profileId={photoRec === undefined ? editId : null}
+            saveNow={false}
+            look={isLook(avatar) ? avatar : 'av1:'}
+            onClose={() => setStudio(false)}
+            onDone={(next, rec) => {
+              setAvatar(next)
+              setPhotoRec(rec)
+              setStudio(false)
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }
@@ -293,7 +312,7 @@ function Login({ profile, onOk, onClose, onSetCred }) {
           <button type="button" className="icon-btn dark" onClick={onClose} aria-label="Fechar">✕</button>
         </div>
         <div className="login-who">
-          <Avatar value={profile.avatar} className="login-avatar" />
+          <Avatar value={profile.avatar} profileId={profile.id} className="login-avatar" />
           <b>{profile.name}</b>
         </div>
         {isNew && <p className="modal-sub">Agora cada jogador tem uma senha. Crie a sua para proteger seu progresso.</p>}

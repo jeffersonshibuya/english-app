@@ -28,7 +28,7 @@ export function TopBar({ profile, sound, onToggleSound, onSwitch, onMedals, onPr
         {shop && <AvatarBuilder title="✨ Loja de visual" value={profile.avatar} profile={profile} onClose={() => setShop(false)} onSave={(v) => { onSaveAvatar?.(v); setShop(false) }} />}
       </AnimatePresence>
       <button className="player-chip" onClick={onSwitch} title="Trocar jogador">
-        <Avatar value={profile.avatar} className="chip-avatar" /> {profile.name}
+        <Avatar value={profile.avatar} profileId={profile.id} className="chip-avatar" /> {profile.name}
       </button>
       <div className="chips">
         <div className="chip streak" title="Dias seguidos jogando">🔥 {streak(profile.days)}</div>

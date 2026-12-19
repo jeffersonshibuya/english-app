@@ -45,12 +45,16 @@ export const deviceId = () => meta.deviceId
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const redeemKey = (r) => r.uid ?? `${r.id}@${r.date}`
 
+// A player's photo stays ONLY on the device (src/photo): an old picture avatar (data URL)
+// is never sent, and an old copy still in the cloud is never brought back; both become 'av1:photo=1'.
+const cloudAvatar = (v) => (typeof v === 'string' && v.startsWith('data:') ? 'av1:photo=1' : v)
+
 // Records that turn profile a into profile b. a may be null (a new profile).
 export function profileEvents(a, b) {
   const out = []
   const ev = (kind, data) => out.push({ kind, profile: b.id, data })
   const A = a ?? { id: b.id, stars: {}, redeemed: [], pointsTotal: 0 }
-  if (!a || A.name !== b.name || A.avatar !== b.avatar) ev('profile', { name: b.name, avatar: b.avatar })
+  if (!a || A.name !== b.name || A.avatar !== b.avatar) ev('profile', { name: b.name, avatar: cloudAvatar(b.avatar) })
   const earned = (b.pointsTotal ?? 0) - (A.pointsTotal ?? 0)
   if (earned > 0) ev('earn', { n: earned })
   const had = new Set((A.redeemed ?? []).map(redeemKey))
@@ -160,7 +164,7 @@ export function applyEvents(state, events, lww = {}) {
     edit(e.profile, (p) => {
       switch (e.kind) {
         case 'profile':
-          return { ...p, name: d.name, avatar: d.avatar }
+          return { ...p, name: d.name, avatar: cloudAvatar(d.avatar) }
         case 'earn':
           return { ...p, points: (p.points ?? 0) + d.n, pointsTotal: (p.pointsTotal ?? 0) + d.n }
         case 'spend':
