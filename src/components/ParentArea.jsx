@@ -559,7 +559,7 @@ function Family({ cloud, info, onSaveInfo }) {
         ) : members.error ? (
           <p className="pa-empty">{members.error}</p>
         ) : (
-          members.map((m) => <Row key={m.email ?? m.joinedAt} icon={m.isMe ? '⭐' : '👤'} label={`${m.email ?? 'Responsável'}${m.isMe ? ' (você)' : ''}`} value={`desde ${fmtDay(m.joinedAt)}`} />)
+          members.map((m) => <Row key={m.email ?? m.joinedAt} icon={m.isMe ? '⭐' : '👤'} label={`${m.email ?? (m.isMe ? cloud.email : null) ?? 'Responsável'}${m.isMe ? ' (você)' : ''}`} value={`desde ${fmtDay(m.joinedAt)}`} />)
         )}
         <div className="pa-inline">
           {!canInvite ? (
