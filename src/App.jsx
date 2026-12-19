@@ -4,6 +4,9 @@ import ProfileSelect from './components/ProfileSelect'
 import WorldMap, { worldUnlocked, TopBar, TabBar } from './components/WorldMap'
 import Journey from './components/Journey'
 import { STORIES } from './data/stories'
+import { ALL_PHONICS } from './data/phonics'
+import { pick } from './lib/util'
+import { homeMission } from './data/home'
 import Level, { buildPractice, buildMission, miniQueue, MINI, gameItems, dueCount, storyQueue } from './components/Level'
 import { review, difficulty } from './lib/srs'
 import { INDEX } from './data/worlds'
@@ -15,7 +18,7 @@ import Medals from './components/Medals'
 import { WORLDS } from './data/worlds'
 import { earnedMedals } from './data/medals'
 import { loadState, saveState, newProfile, starsFor, today, streak } from './lib/storage'
-import { RULES, DEFAULT_REWARDS, addExtra } from './data/points'
+import { RULES, DEFAULT_REWARDS, DEFAULT_FAMILY, addExtra } from './data/points'
 import { PIECES, puzzleState } from './data/puzzles'
 import { setMuted } from './lib/sfx'
 
@@ -65,7 +68,9 @@ export default function App() {
     const pool = gameWorld.levels.flatMap((l) => l.pool)
     const lvl = { id: 'games', title: g.title, icon: g.icon, free: true, game: g }
     setBack('games')
-    const queue = MINI.includes(g.kind)
+    const queue = g.kind === 'phonics'
+      ? pick(ALL_PHONICS, 8).map((item, i) => ({ kind: 'phonics', item, key: `${i}` }))
+      : MINI.includes(g.kind)
       ? [miniQueue(g.kind, pool)]
       : gameItems(pool, 6).map((item, i) => ({ kind: g.kind, item, key: `${i}` }))
     startSpecial(lvl, queue)
@@ -216,14 +221,17 @@ export default function App() {
       )
     if (screen === 'games')
       return (
-        <GamesRoom world={gameWorld} onPlay={playGame} onBack={() => setScreen('journey')}
+        <GamesRoom world={gameWorld} onPlay={playGame} onBack={() => setScreen('journey')} tabs={tabs}
           stories={STORIES.filter((st) => { const wi = WORLDS.findIndex((w) => w.id === st.world); return wi >= 0 && (profile.stars[WORLDS[wi].levels[2].id] ?? 0) > 0 })}
           storiesDone={profile.stories ?? []} onStory={(st) => playStory(st, 'games')}
+          home={homeMission(profile.id, today())} homeDone={profile.homeDays?.includes(today())}
+          onHomeDone={() => updateProfile((p) => p.homeDays?.includes(today()) ? p : { ...p, homeDays: [...(p.homeDays ?? []), today()].slice(-60), points: (p.points ?? 0) + RULES.home, pointsTotal: (p.pointsTotal ?? 0) + RULES.home })}
           onPuzzle={() => setScreen('puzzle')} puzzleInfo={`${puzzleState(profile, gameWorld).placed.length}/${PIECES} peças`} />
       )
     if (screen === 'prizes')
       return (
-        <Prizes profile={profile} rewards={rewards} onRedeem={redeem} onBack={() => setScreen('journey')}
+        <Prizes profile={profile} rewards={rewards} onRedeem={redeem} tabs={tabs} profiles={state.profiles} family={state.settings.family ?? DEFAULT_FAMILY}
+          onSaveFamily={(f) => setState((s) => ({ ...s, settings: { ...s.settings, family: f } }))} onBack={() => setScreen('journey')}
           onSaveRewards={(l) => setState((s) => ({ ...s, settings: { ...s.settings, rewards: l } }))} />
       )
     if (screen === 'puzzle')

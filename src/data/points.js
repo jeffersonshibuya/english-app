@@ -8,6 +8,7 @@ export const RULES = {
   practice: 5, // mistake practice
   game: 2, // a round in the games room
   replay: 1,
+  home: 10, // real-life mission at home, confirmed by a parent, once a day
   story: 10, // a story answered with no mistakes, once per story // replaying a lesson that already has 3 stars
   extrasPerDay: 15, // practice + games + replays together, per day
   streakBonus: 30, // every 7 days in a row
@@ -23,9 +24,12 @@ export const DEFAULT_REWARDS = [
   { id: 'r7', emoji: '🏆', name: 'Brinquedo de até R$ 50', cost: 1800 },
 ]
 
+export const DEFAULT_FAMILY = { emoji: '🎬', name: 'Cinema em família', cost: 1500 }
+
 export const HOW_TO_EARN = [
   ['⭐', `${RULES.perStar} pontos por estrela nova numa fase`],
   ['📅', `${RULES.mission} pontos na Missão do dia`],
+  ['🏠', `${RULES.home} pontos na Missão em casa (os pais confirmam)`],
   ['📖', `${RULES.story} pontos por historinha sem erros (uma vez cada)`],
   ['🔥', `${RULES.streakBonus} pontos a cada 7 dias seguidos jogando`],
   ['🎮', `Jogos, treino dos erros e repetir fases: até ${RULES.extrasPerDay} pontos por dia`],

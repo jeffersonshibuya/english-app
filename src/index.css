@@ -473,3 +473,28 @@ img.edit-avatar { width: 64px; height: 64px; }
 .story-options .pic-card { min-height: 120px; }
 .theme-start { background: radial-gradient(circle at 50% 120%, #00897b 0 30%, transparent 31%), linear-gradient(180deg, #b39ddb 0%, #ede7f6 35%, #80cbc4 36%, #26a69a 100%); }
 .games-sub { color: #fff; margin: 18px 0 8px; font-size: 1.3rem; }
+.phonics-word { font-size: 2.6rem; font-weight: 900; color: #fff; letter-spacing: 2px; text-shadow: 0 4px 0 #0002; }
+.phonics-gap { display: inline-block; min-width: 1.8em; margin: 0 4px; padding: 0 6px; border-bottom: 5px solid #ffd54f; color: #ffd54f; }
+.phonics-gap.right { color: #b9f6ca; border-color: #69f0ae; }
+.phonics-gap.wrong { color: #ffcdd2; border-color: #ff8a80; }
+.phonics-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(560px, 100%); }
+.phonics-opt { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 6px; }
+.phonics-opt b { font-size: 2rem; }
+.phonics-opt small { font-size: .75rem; opacity: .7; text-align: center; }
+.say-word { font-size: 2.2rem; font-weight: 900; color: #fff; text-shadow: 0 4px 0 #0002; }
+.mic-btn { width: 96px; height: 96px; border-radius: 50%; font-size: 2.8rem; background: linear-gradient(180deg, #ff8a80, #e53935); box-shadow: 0 6px 0 #b71c1c; }
+.mic-btn.listening { background: linear-gradient(180deg, #ffd54f, #ffb300); box-shadow: 0 6px 0 #c77c00; }
+.mic-btn.ok { background: linear-gradient(180deg, #69f0ae, #00c853); box-shadow: 0 6px 0 #00873a; }
+.say-help { color: #fff; font-weight: 700; font-size: 1.1rem; text-align: center; margin: 0; }
+.family-goal { display: flex; align-items: center; gap: 12px; background: linear-gradient(180deg, #e1f5fe, #fff); color: var(--ink); border-radius: 20px; padding: 12px 14px; box-shadow: 0 5px 0 #4fc3f7; }
+.family-goal.can { box-shadow: 0 5px 0 #ffb300; }
+.home-mission { display: flex; align-items: center; gap: 12px; background: #fff; color: var(--ink); border-radius: 22px; padding: 12px 14px; box-shadow: 0 6px 0 #ffb300; margin-bottom: 6px; }
+.home-mission.done { box-shadow: 0 6px 0 #43a047; }
+.home-mission > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.home-mission small { font-weight: 800; opacity: .7; }
+.home-mission b { font-size: 1.05rem; }
+.home-emoji { font-size: 2.4rem; }
+.home-ok { font-weight: 800; color: #2e7d32; white-space: nowrap; }
+.home-mission .btn { padding: 8px 16px; font-size: 1rem; }
+.games-room, .prizes { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 760px; }
+.tabbar { margin-top: auto; }

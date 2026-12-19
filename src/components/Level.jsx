@@ -13,6 +13,8 @@ import MemoryGame from '../challenges/MemoryGame'
 import WordSearch from '../challenges/WordSearch'
 import Crossword from '../challenges/Crossword'
 import { StoryRead, StoryQuestion } from '../challenges/Story'
+import Phonics from '../challenges/Phonics'
+import SayWord from '../challenges/SayWord'
 import Mascot from './Mascot'
 import { pick, sample, shuffle } from '../lib/util'
 import { INDEX, ALL_WORDS, WORLDS, gapFull } from '../data/worlds'
@@ -134,7 +136,8 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
   const onResult = useCallback(
     (ok, answer, opts) => {
       if (opts?.silent) {
-        setIdx((i) => i + 1)
+        if (idx + 1 >= queue.length) onFinish({ errors, missed, hits })
+        else setIdx(idx + 1)
         return
       }
       setFeedback({ ok, answer, text: ok ? sample(PRAISE) : sample(TRY) })
@@ -153,7 +156,7 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
         setQueue((q) => (q[idx].retry ? q : [...q, { ...q[idx], retry: true, key: `${q[idx].key}r` }]))
       }
     },
-    [idx, queue]
+    [idx, queue, errors, missed, hits, onFinish]
   )
 
   const next = useCallback(() => {
@@ -173,7 +176,7 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
   }, [feedback, next])
 
   const Comp = useMemo(
-    () => ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword, storyread: StoryRead, storyq: StoryQuestion })[current.kind],
+    () => ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword, storyread: StoryRead, storyq: StoryQuestion, phonics: Phonics, say: SayWord })[current.kind],
     [current.kind]
   )
 

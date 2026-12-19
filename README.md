@@ -39,6 +39,13 @@ Arquivos: `public/manifest.webmanifest`, `public/sw.js` (cache offline) e `publi
 
 ## Recompensas
 
+- **Jornada pela cidade:** a tela inicial é um mapa com 9 lugares em ordem (Primeiros passos, Zoológico, Casa, Mercado, Escola, Vizinhança, Festa, Loja de roupas, Centro da cidade). Cada lugar tem 6 fases e abre quando o anterior termina (ou se a criança já tem estrelas nele). Os nomes dos lugares ficam em `PLACES`, em `src/data/worlds.js`.
+- **Revisão espaçada:** cada palavra ou frase acertada volta depois de 1, 3, 7, 15 e 30 dias; um erro faz ela recomeçar. A Missão do dia começa pelas revisões do dia (o número aparece no botão). Código em `src/lib/srs.js`.
+- **Dificuldade que se ajusta:** com as últimas 40 respostas, se a criança acerta menos de 60% as fases trocam digitação por letras e ditado por blocos ("Com ajuda"); acima de 90% fica mais difícil ("Desafio").
+- **Historinhas:** cada lugar tem uma história narrada em quadrinhos com 3 perguntas de compreensão (`src/data/stories.js`). Abre com estrelas na fase 3 do lugar; também ficam na Sala de jogos. Sem erros na primeira vez vale 10 pontos.
+- **Sons das letras e Fale em inglês:** na Sala de jogos. O jogo de falar usa o reconhecimento de voz do navegador (Chrome, Edge, Safari) e só aparece onde funciona; nunca conta como erro.
+- **Missão em casa:** uma tarefa por dia para usar o inglês na vida real (`src/data/home.js`). Os pais confirmam com a conta e a criança ganha 10 pontos.
+- **Meta da família:** os pontos dos irmãos somam juntos para um prêmio da família (padrão: Cinema em família, 1500), sem diminuir o saldo de cada um. Os pais mudam a meta em "Pais: editar prêmios".
 - **Pontos e prêmios:** a criança ganha pontos estudando e troca por prêmios reais na tela "Prêmios" (botão 🎁 no rodapé). Regras em `src/data/points.js`:
   - 5 pontos por estrela nova numa fase (3 estrelas na primeira vez = 15).
   - 20 pontos na Missão do dia e 30 de bônus a cada 7 dias seguidos jogando.

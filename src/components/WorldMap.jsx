@@ -49,11 +49,11 @@ export function TabBar({ active, profile, missionDone, reviews = 0, onJourney, o
         <span className="tab-label">{missionDone ? 'Feita!' : 'Missão'}</span>
         {!missionDone && reviews > 0 && <span className="tab-badge" title="Palavras para revisar hoje">{reviews}</span>}
       </motion.button>
-      <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onGames}>
+      <motion.button className={`tab ${active === 'games' ? 'active' : ''}`} whileTap={{ scale: 0.9 }} onClick={onGames}>
         <span className="tab-ico">🎮</span>
         <span className="tab-label">Jogos</span>
       </motion.button>
-      <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPrizes}>
+      <motion.button className={`tab ${active === 'prizes' ? 'active' : ''}`} whileTap={{ scale: 0.9 }} onClick={onPrizes}>
         <span className="tab-ico">🎁</span>
         <span className="tab-label">Prêmios</span>
         <span className="tab-badge info">{profile.points ?? 0}</span>
