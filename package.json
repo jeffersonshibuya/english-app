@@ -14,15 +14,18 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:check": "drizzle-kit check",
-    "test:sync": "node scripts/test-sync.mjs && node scripts/test-sync-net.mjs && node scripts/test-password.mjs"
+    "test:sync": "node scripts/test-sync.mjs && node scripts/test-sync-net.mjs && node scripts/test-password.mjs && node scripts/test-activity.mjs"
   },
   "dependencies": {
     "@neondatabase/auth": "^0.7.0-beta",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "canvas-confetti": "^1.9.4",
     "drizzle-orm": "^0.45.4",
     "framer-motion": "^15.0.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",

@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Mascot from './Mascot'
 import Avatar from './Avatar'
+import AvatarBuilder from './AvatarBuilder'
 import { streak } from '../lib/storage'
 
 // Zig-zag trail of levels. Next level unlocks with at least 1 star.
@@ -18,15 +20,20 @@ const DECO_POS = ['d1', 'd2', 'd3', 'd4']
 export const worldUnlocked = (worlds, profile, wi) =>
   wi === 0 || worlds[wi - 1].levels.every((l) => (profile.stars[l.id] ?? 0) > 0) || worlds[wi].levels.some((l) => profile.stars[l.id])
 
-export function TopBar({ profile, sound, onToggleSound, onSwitch, onMedals, onPrizes }) {
+export function TopBar({ profile, sound, onToggleSound, onSwitch, onMedals, onPrizes, onSaveAvatar }) {
+  const [shop, setShop] = useState(false) // "Loja de visual"
   return (
     <div className="map-top">
+      <AnimatePresence>
+        {shop && <AvatarBuilder title="✨ Loja de visual" value={profile.avatar} profile={profile} onClose={() => setShop(false)} onSave={(v) => { onSaveAvatar?.(v); setShop(false) }} />}
+      </AnimatePresence>
       <button className="player-chip" onClick={onSwitch} title="Trocar jogador">
         <Avatar value={profile.avatar} className="chip-avatar" /> {profile.name}
       </button>
       <div className="chips">
         <div className="chip streak" title="Dias seguidos jogando">🔥 {streak(profile.days)}</div>
         <button className="chip coins" onClick={onPrizes} title="Meus pontos">🪙 {profile.points ?? 0}</button>
+        {onSaveAvatar && <button className="chip shop-chip" onClick={() => setShop(true)} title="Loja de visual: monte seu avatar">✨</button>}
         <button className="chip" onClick={onMedals} title="Medalhas">🏅</button>
         <button className="chip" onClick={onToggleSound} title={sound ? 'Desligar efeitos' : 'Ligar efeitos'} aria-label="Efeitos sonoros">
           {sound ? '🔔' : '🔕'}

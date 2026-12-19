@@ -113,3 +113,30 @@
 .pa-cancel-link { color: #c62850; margin-top: 2px; font-size: .95rem; }
 .pa-confirm { width: 100%; text-align: center; }
 .pa-confirm p { margin: 0 0 8px; color: #c62850; font-weight: 700; }
+
+/* Weekly report */
+.pa-week { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; color: var(--ink); }
+.pa-week-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pa-week-top > div { display: flex; flex-direction: column; }
+.pa-week-min { font-size: 1.7rem; line-height: 1.1; }
+.pa-week-top small, .pa-week-done { color: #6b6290; font-size: .85rem; }
+.pa-dots { display: inline-flex; gap: 4px; }
+.pa-dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 800; background: #efeaff; color: #9a93b8; }
+.pa-dot.on { background: var(--primary); color: #fff; }
+.pa-skills { display: flex; flex-direction: column; gap: 8px; }
+.pa-skill { display: grid; grid-template-columns: 112px 1fr 92px; align-items: center; gap: 8px; font-size: .92rem; }
+.pa-skill-name { font-weight: 700; white-space: nowrap; }
+.pa-skill-bar { height: 12px; background: #efeaff; border-radius: 999px; overflow: hidden; }
+.pa-skill-bar span { display: block; height: 100%; border-radius: 999px; background: #f5a623; }
+.pa-skill-bar span.good { background: #2ecc71; }
+.pa-skill-bar span.low { background: #ff5c7a; }
+.pa-skill-val { text-align: right; font-weight: 800; }
+.pa-skill-val small { color: #6b6290; font-weight: 600; }
+.pa-tips { background: #f7f4ff; border-radius: 14px; padding: 8px 12px; }
+.pa-tips p { margin: 4px 0; font-size: .92rem; }
+.pa-new-words small { color: #6b6290; font-weight: 700; }
+.pa-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pa-chips span { background: #e8fff1; color: #1e7a45; border-radius: 999px; padding: 3px 10px; font-weight: 700; font-size: .9rem; }
+.pa-week-kid { gap: 10px; }
+.pa-week-kid .pa-dot { width: 18px; height: 18px; font-size: .6rem; }
+.pa-avatar.small { width: 30px; height: 30px; font-size: 1.4rem; }

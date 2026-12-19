@@ -4,6 +4,7 @@ import Avatar from './Avatar'
 import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
 import { streak } from '../lib/storage'
 import { WORLDS, INDEX } from '../data/worlds'
+import { weekReport } from '../lib/activity'
 import './ParentArea.css'
 
 // Parents' area: progress of every child, prizes they chose, passwords and the family account.
@@ -273,6 +274,7 @@ function KidsTab({ kids, onOpen }) {
         <Stat icon="🪙" n={kids.reduce((n, p) => n + (p.points ?? 0), 0)} label="pontos para gastar" />
         <Stat icon="🎁" n={monthPrizes.length} label="prêmios este mês" />
       </div>
+      {kids.length > 0 && <FamilyWeek kids={kids} />}
       <Section title="Crianças" note="Toque em uma criança para ver os detalhes.">
         {kids.length === 0 && <p className="pa-empty">Nenhum jogador ainda. As crianças criam o próprio jogador na tela inicial.</p>}
         {kids.map((p) => {
@@ -313,6 +315,8 @@ function KidDetail({ p, onBack, onCred, onRemove }) {
           <small>★ {sum(p.stars)} · 🔥 {days} {days === 1 ? 'dia' : 'dias'} · 🪙 {p.points ?? 0}</small>
         </div>
       </div>
+
+      <WeekReport p={p} />
 
       <Section title="📊 Resumo">
         <div className="pa-grid">
@@ -364,6 +368,92 @@ function KidDetail({ p, onBack, onCred, onRemove }) {
 
       <KidActions p={p} onCred={onCred} onRemove={onRemove} />
     </motion.div>
+  )
+}
+
+const WEEKDAY = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
+const mins = (n) => (n < 60 ? `${n} min` : `${Math.floor(n / 60)} h ${String(n % 60).padStart(2, '0')}`)
+
+function DayDots({ days }) {
+  return (
+    <span className="pa-dots" aria-label={`Jogou em ${days.filter((d) => d.played).length} de 7 dias`}>
+      {days.map((d) => (
+        <span key={d.day} className={`pa-dot ${d.played ? 'on' : ''}`} title={d.day.split('-').reverse().join('/')}>
+          {WEEKDAY[new Date(`${d.day}T12:00:00`).getDay()]}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+// Minutes this week for each child, and the family total.
+function FamilyWeek({ kids }) {
+  const reps = kids.map((p) => ({ p, r: weekReport(p) }))
+  const total = reps.reduce((n, x) => n + x.r.minutes, 0)
+  return (
+    <Section title="📅 Esta semana" note="Últimos 7 dias, somando todos os aparelhos.">
+      <Row icon="⏱️" label="Tempo de jogo da família" value={mins(total)} chevron={false} />
+      {reps.map(({ p, r }) => (
+        <div key={p.id} className="pa-row pa-week-kid">
+          <Avatar value={p.avatar} className="pa-avatar small" />
+          <span className="pa-row-label">{p.name}</span>
+          <DayDots days={r.days} />
+          <span className="pa-row-value">{mins(r.minutes)}</span>
+        </div>
+      ))}
+    </Section>
+  )
+}
+
+// The child's last 7 days: time, days, accuracy per skill, new words and one tip.
+function WeekReport({ p }) {
+  const r = weekReport(p)
+  const diff = r.minutes - r.prevMinutes
+  return (
+    <Section title="📅 Semana" note="Últimos 7 dias, somando todos os aparelhos.">
+      {r.empty ? (
+        <p className="pa-empty">Ainda sem atividade nesta semana. O relatório aparece assim que {p.name} jogar.</p>
+      ) : (
+        <div className="pa-week">
+          <div className="pa-week-top">
+            <div>
+              <b className="pa-week-min">{mins(r.minutes)}</b>
+              <small>{r.prevMinutes || r.minutes ? (diff === 0 ? 'igual à semana passada' : `${diff > 0 ? '▲' : '▼'} ${mins(Math.abs(diff))} ${diff > 0 ? 'a mais' : 'a menos'} que na semana passada`) : ''}</small>
+            </div>
+            <DayDots days={r.days} />
+          </div>
+          <small className="pa-week-done">{r.done} {r.done === 1 ? 'fase ou jogo concluído' : 'fases e jogos concluídos'}</small>
+
+          {r.skills.length > 0 && (
+            <div className="pa-skills" role="list" aria-label="Acertos por habilidade">
+              {r.skills.map((x) => (
+                <div key={x.skill} className="pa-skill" role="listitem">
+                  <span className="pa-skill-name">{x.icon} {x.label}</span>
+                  <span className="pa-skill-bar"><span style={{ width: `${x.pct}%` }} className={x.pct >= 80 ? 'good' : x.pct < 60 ? 'low' : ''} /></span>
+                  <span className="pa-skill-val">{x.pct}% <small>({x.ok}/{x.total})</small></span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {(r.strongest || r.weakest) && (
+            <div className="pa-tips">
+              {r.strongest && <p>💪 Ponto forte: <b>{r.strongest.label}</b> ({r.strongest.pct}% de acertos)</p>}
+              {r.weakest && r.weakest.skill !== r.strongest?.skill && <p>🎯 {r.weakest.tip}</p>}
+            </div>
+          )}
+
+          <div className="pa-new-words">
+            <small>🆕 Palavras novas ({r.words.length})</small>
+            {r.words.length ? (
+              <div className="pa-chips">{r.words.slice(0, 30).map((w) => <span key={w} title={INDEX[w]?.item?.pt ?? ''}>{w}</span>)}</div>
+            ) : (
+              <p className="pa-empty">Nenhuma palavra nova nesta semana.</p>
+            )}
+          </div>
+        </div>
+      )}
+    </Section>
   )
 }
 

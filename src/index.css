@@ -549,3 +549,70 @@ img.edit-avatar { width: 64px; height: 64px; }
 .invite-banner.joined { background: #e8fff1; }
 .invite-banner.invalid { background: #fff0f3; }
 .invite-banner .link-btn { color: var(--primary); margin-top: 0; }
+
+/* Listening dialogues */
+.dialogue .hint { margin: 0; }
+.dlg-stage { display: flex; align-items: flex-end; justify-content: center; gap: 18px; width: min(520px, 100%); background: #ffffff26; border-radius: 26px; padding: 18px 10px 14px; }
+.dlg-speaker { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; position: relative; min-width: 96px; }
+.dlg-speaker b { font-size: 1rem; text-shadow: 0 1px 2px #0005; }
+.dlg-face { font-size: 4rem; line-height: 1; background: #fff; border-radius: 50%; width: 92px; height: 92px; display: grid; place-items: center; box-shadow: 0 6px 0 #0002; transition: box-shadow .2s; }
+.dlg-speaker.talking .dlg-face { box-shadow: 0 0 0 5px var(--sun), 0 6px 0 #0002; }
+.dlg-wave { position: absolute; top: -6px; right: -4px; font-size: 1.4rem; }
+.dlg-place { font-size: 2.4rem; align-self: center; }
+.dlg-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.dlg-actions .link-btn.ink, .dlg-mini .link-btn.ink { margin-top: 0; }
+.dlg-text { width: min(520px, 100%); background: #fff; color: var(--ink); border-radius: 20px; padding: 6px 12px; overflow: hidden; }
+.dlg-line { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; font-weight: 700; padding: 4px 6px; border-radius: 12px; }
+.dlg-line small { display: block; font-weight: 500; color: #6b5fa0; }
+.dlg-line.b { flex-direction: row-reverse; text-align: right; }
+.dlg-line.now { background: #fff8e1; }
+.dlg-mini { display: flex; gap: 10px; align-items: center; background: #ffffff2e; border-radius: 999px; padding: 6px 14px; font-size: 1.6rem; }
+.dlg-mini .talking { filter: drop-shadow(0 0 6px var(--sun)); }
+.dlg-mini .link-btn { font-size: .95rem; }
+
+/* Sentence builder: drag and drop */
+.block { touch-action: none; cursor: grab; position: relative; }
+.block:active { cursor: grabbing; }
+.sentence-line.over { background: #ffffff55; border-color: var(--sun); }
+.sentence-end { font-size: 1.6rem; font-weight: 800; color: #fff; }
+.grammar-step { background: #ffffff33; color: #fff; font-weight: 800; padding: 4px 14px; border-radius: 999px; font-size: .9rem; }
+/* Built avatars (SVG) and the "Monte seu avatar" / "Loja de visual" builder */
+.avatar-look { display: inline-flex; width: 1.15em; height: 1.15em; vertical-align: middle; line-height: 1; }
+.avatar-look svg { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.build-avatar-btn { width: 100%; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: left; padding: 10px 14px; border-radius: 18px; background: linear-gradient(135deg, #f1ecff, #fff6d6); border: 2px dashed #b9a6ff; color: var(--ink); }
+.build-avatar-btn > span, .build-avatar-btn > .build-avatar-mini { grid-row: span 2; font-size: 2.4rem; }
+.build-avatar-btn small { color: #6b5fa0; }
+.build-avatar-btn.on { border-style: solid; border-color: #ffb300; background: #fff6d6; }
+.shop-chip { background: linear-gradient(180deg, #fff6d6, #ffe08a); }
+.modal.ab { width: min(560px, 100%); display: flex; flex-direction: column; gap: 10px; }
+.ab-top { display: flex; gap: 14px; align-items: center; }
+.ab-preview { flex: none; width: 132px; height: 132px; border-radius: 50%; box-shadow: 0 6px 0 #0002, 0 0 0 5px #fff, 0 0 0 8px #e0d7ff; overflow: hidden; }
+.ab-big { font-size: 115px; width: 132px; height: 132px; }
+.ab-big svg { border-radius: 0; }
+.ab-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ab-have { display: flex; gap: 8px; flex-wrap: wrap; font-weight: 800; }
+.ab-have span { background: #f4f1fb; padding: 3px 10px; border-radius: 999px; font-size: .95rem; }
+.ab-next { margin: 0; font-size: .9rem; color: #5b5384; display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.ab-bar { display: block; height: 8px; background: #eee8ff; border-radius: 99px; overflow: hidden; }
+.ab-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd54f, #ffb300); }
+.ab-rand { font-size: 1rem; padding: 8px 16px; }
+.ab-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.ab-tab { flex: none; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 10px; border-radius: 14px; background: #f4f1fb; color: var(--ink); min-width: 62px; }
+.ab-tab span { font-size: 1.3rem; }
+.ab-tab small { font-size: .72rem; font-weight: 800; }
+.ab-tab.on { background: var(--primary); color: #fff; }
+.ab-grid-wrap { max-height: 300px; overflow-y: auto; background: #faf8ff; border-radius: 18px; padding: 8px; box-shadow: inset 0 2px 6px #0001; }
+.ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.ab-grid.swatches, .ab-swatches { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ab-swatches { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px dashed #e0d7ff; }
+.ab-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 16px; background: #fff; box-shadow: 0 3px 0 #0001; color: var(--ink); }
+.ab-tile small { font-size: .72rem; font-weight: 700; line-height: 1.1; text-align: center; }
+.ab-tile.on { box-shadow: 0 0 0 3px #ffb300; background: #fff6d6; }
+.ab-tile.locked { opacity: .55; filter: grayscale(.7); }
+.ab-tile.swatch { width: 46px; height: 46px; padding: 4px; justify-content: center; }
+.ab-color { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 -3px 0 #0002; }
+.ab-mini { font-size: 54px; }
+.ab-lock { position: absolute; top: 2px; right: 2px; background: #2b2350; color: #fff; font-size: .62rem; font-weight: 800; padding: 1px 5px; border-radius: 999px; white-space: nowrap; }
+.ab-tile.swatch .ab-lock { top: -6px; right: -6px; font-size: .55rem; }
+.ab-hint { margin: 0; background: #fff6d6; padding: 8px 12px; border-radius: 12px; font-weight: 700; color: #7a4b00; }
+.ab-actions { justify-content: flex-end; }

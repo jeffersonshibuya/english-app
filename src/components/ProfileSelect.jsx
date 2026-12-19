@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Mascot from './Mascot'
 import Avatar, { isImage, imageToAvatar } from './Avatar'
+import { isLook } from '../lib/avatarLook'
+import AvatarBuilder from './AvatarBuilder'
 import InstallButton from './InstallButton'
 import FamilyCloud from './FamilyCloud'
 import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
@@ -15,6 +17,7 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
   const [creating, setCreating] = useState(false) // create or edit form open
   const [name, setName] = useState('')
   const [avatar, setAvatar] = useState(AVATARS[0])
+  const [building, setBuilding] = useState(false) // "Monte seu avatar" open
   const [pass, setPass] = useState('')
   const [pass2, setPass2] = useState('')
   const [show, setShow] = useState(false)
@@ -194,6 +197,11 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
             </div>
             <div className="avatar-section">
               <b>🎨 Escolha seu avatar</b>
+              <button type="button" className={`build-avatar-btn ${isLook(avatar) ? 'on' : ''}`} onClick={() => setBuilding(true)}>
+                {isLook(avatar) ? <Avatar value={avatar} className="build-avatar-mini" /> : <span>✨</span>}
+                <b>Montar avatar</b>
+                <small>cabelo, roupa, chapéu, bichinho…</small>
+              </button>
               <div className="avatar-pick">
                 <label className={`avatar-opt avatar-upload ${isImage(avatar) ? 'on' : ''}`} title="Usar uma imagem">
                   {isImage(avatar) ? <Avatar value={avatar} /> : '📷'}
@@ -226,6 +234,9 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
             </div>
           </motion.form>
         )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {building && <AvatarBuilder value={avatar} profile={editing} onClose={() => setBuilding(false)} onSave={(v) => { setAvatar(v); setBuilding(false) }} />}
       </AnimatePresence>
     </div>
   )

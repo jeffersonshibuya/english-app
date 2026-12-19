@@ -15,6 +15,10 @@ import Crossword from '../challenges/Crossword'
 import { StoryRead, StoryQuestion } from '../challenges/Story'
 import Phonics from '../challenges/Phonics'
 import SayWord from '../challenges/SayWord'
+import { DialogueListen, DialogueQuestion } from '../challenges/Dialogue'
+import { grammarRound } from '../data/grammar'
+import SpellingBee from '../challenges/SpellingBee'
+import TimeRush from '../challenges/TimeRush'
 import Mascot from './Mascot'
 import { pick, sample, shuffle } from '../lib/util'
 import { INDEX, ALL_WORDS, WORLDS, gapFull } from '../data/worlds'
@@ -23,7 +27,7 @@ import { dueKeys } from '../lib/srs'
 const PRAISE = ['Muito bem!', 'Incrível!', 'Mandou bem!', 'Perfeito!', 'Uhuul!', 'Great job!', 'Awesome!']
 const TRY = ['Quase!', 'Tudo bem, vamos de novo depois!', 'Não desista!']
 
-export const MINI = ['memory', 'wordsearch', 'crossword']
+export const MINI = ['memory', 'wordsearch', 'crossword', 'spellbee', 'rush']
 const single = (w) => /^[a-z]+$/i.test(w.en)
 // Words for the multi-word games: single words, different pictures.
 export function gameItems(pool, n, maxLen = 9) {
@@ -42,7 +46,7 @@ export function miniQueue(kind, pool, i = 0) {
   return { kind, items, key: `${i}` }
 }
 
-const keyOf = (c) => MINI.includes(c.kind) ? 'game' : c.kind === 'storyq' ? `${c.item.story.id}:${c.item.q.q}` : c.kind === 'storyread' ? c.item.id : (c.kind === 'sentence' || c.kind === 'dictation' ? c.item.words.join(' ') : c.kind === 'gap' ? gapFull(c.item) : c.item.en)
+const keyOf = (c) => c.kind === 'dialogueq' ? `${c.item.dialogue.title}: ${c.item.q.q}` : c.kind === 'dialogue' ? c.item.id : c.kind === 'build' ? c.item.words.join(' ') + (c.item.end ?? '') : MINI.includes(c.kind) ? 'game' : c.kind === 'storyq' ? `${c.item.story.id}:${c.item.q.q}` : c.kind === 'storyread' ? c.item.id : (c.kind === 'sentence' || c.kind === 'dictation' ? c.item.words.join(' ') : c.kind === 'gap' ? gapFull(c.item) : c.item.en)
 const wordOptions = (item, pool) => shuffle([item, ...pick(pool.filter((w) => w.en !== item.en && w.emoji !== item.emoji), 3)])
 
 function buildQueue(level, mode = 'normal') {
@@ -78,6 +82,7 @@ export const storyQueue = (story) => [
   ...story.questions.map((q, i) => ({ kind: 'storyq', item: { story, q }, options: shuffle(q.options), key: `q${i}` })),
 ]
 
+const totalStars = (profile) => Object.values(profile?.stars ?? {}).reduce((a, b) => a + b, 0)
 // One challenge for a known word, sentence or grammar item (practice and reviews).
 function challengeFor(k, i) {
   const { type, item } = INDEX[k]
@@ -113,8 +118,9 @@ function buildMixed(profile) {
   const words = levels.flatMap((l) => l.pool)
   const sentences = levels.flatMap((l) => l.sentences ?? [])
   const gaps = levels.flatMap((l) => l.gaps ?? [])
-  const plan = ['listen', 'type', 'gap', 'sentence', 'listen', 'dictation', 'type']
+  const plan = ['listen', 'type', 'gap', 'sentence', 'build', 'dictation', 'type']
   return plan.map((kind, i) => {
+    if (kind === 'build') return { ...grammarRound(totalStars(profile), 1)[0], key: `${i}` }
     if ((kind === 'sentence' || kind === 'dictation') && sentences.length) return { kind, item: sample(sentences), key: `${i}` }
     if (kind === 'gap' && gaps.length) return { kind, item: sample(gaps), key: `${i}` }
     const item = sample(words)
@@ -123,7 +129,7 @@ function buildMixed(profile) {
   })
 }
 
-export default function Level({ level, initialQueue, mode = 'normal', onExit, onFinish }) {
+export default function Level({ level, initialQueue, mode = 'normal', onExit, onFinish, onAnswer }) {
   const [queue, setQueue] = useState(() => initialQueue ?? buildQueue(level, mode))
   const [idx, setIdx] = useState(0)
   const [errors, setErrors] = useState(0)
@@ -141,6 +147,7 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
         return
       }
       setFeedback({ ok, answer, text: ok ? sample(PRAISE) : sample(TRY) })
+      onAnswer?.(queue[idx].kind, keyOf(queue[idx]), ok) // parents' weekly report
       const mini = MINI.includes(queue[idx].kind)
       if (mini) {
         setFeedback({ ok: true, mini: true, text: ok ? sample(PRAISE) : 'Jogo completo!' })
@@ -156,7 +163,7 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
         setQueue((q) => (q[idx].retry ? q : [...q, { ...q[idx], retry: true, key: `${q[idx].key}r` }]))
       }
     },
-    [idx, queue, errors, missed, hits, onFinish]
+    [idx, queue, errors, missed, hits, onFinish, onAnswer]
   )
 
   const next = useCallback(() => {
@@ -176,7 +183,7 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
   }, [feedback, next])
 
   const Comp = useMemo(
-    () => ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword, storyread: StoryRead, storyq: StoryQuestion, phonics: Phonics, say: SayWord })[current.kind],
+    () => ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword, storyread: StoryRead, storyq: StoryQuestion, phonics: Phonics, say: SayWord, dialogue: DialogueListen, dialogueq: DialogueQuestion, build: SentenceBuild, spellbee: SpellingBee, rush: TimeRush })[current.kind],
     [current.kind]
   )
 
@@ -210,7 +217,7 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
         >
           {current.retry && <div className="retry-tag">🔁 Vamos tentar de novo</div>}
           {current.review && !current.retry && <div className="retry-tag">🧠 Revisão: você aprendeu esta antes</div>}
-          <Comp item={current.item} items={current.items} options={current.options} onResult={onResult} />
+          <Comp item={current.item} items={current.items} options={current.options} extra={current.extra} onResult={onResult} />
         </motion.div>
       </AnimatePresence>
 

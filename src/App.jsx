@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import ProfileSelect from './components/ProfileSelect'
 import ParentArea from './components/ParentArea'
@@ -6,9 +6,11 @@ import WorldMap, { worldUnlocked, TopBar, TabBar } from './components/WorldMap'
 import Journey from './components/Journey'
 import { STORIES } from './data/stories'
 import { ALL_PHONICS } from './data/phonics'
-import { pick } from './lib/util'
+import { pick, sample } from './lib/util'
 import { homeMission } from './data/home'
 import Level, { buildPractice, buildMission, miniQueue, MINI, gameItems, dueCount, storyQueue } from './components/Level'
+import { dialogueQueue, grammarQueue } from './lib/rounds'
+import { DIALOGUES } from './data/dialogues'
 import { review, difficulty } from './lib/srs'
 import { INDEX } from './data/worlds'
 import GamesRoom from './components/GamesRoom'
@@ -21,9 +23,13 @@ import { earnedMedals } from './data/medals'
 import { loadState, saveState, newProfile, starsFor, today, streak } from './lib/storage'
 import { track } from './lib/sync'
 import useCloudSync from './lib/useCloudSync'
+import { recordAnswer, recordDone, recordTime } from './lib/activity'
 import { RULES, DEFAULT_REWARDS, DEFAULT_FAMILY, addExtra } from './data/points'
 import { PIECES, puzzleState } from './data/puzzles'
 import { setMuted } from './lib/sfx'
+
+// 3D rooms load only when opened (three.js is big)
+const Explore3D = lazy(() => import('./explore3d/Explore3D'))
 
 const PRACTICE = { id: 'practice', title: 'Treino dos erros', icon: '💪', practice: true }
 const MISSION = { id: 'mission', title: 'Missão do dia', icon: '⭐', mission: true }
@@ -71,10 +77,24 @@ export default function App() {
   // Free play in the games room, with the words of the current world
   const gameWorld = profile && worldUnlocked(WORLDS, profile, worldIdx) ? world : WORLDS[lastOpenWorld(profile)]
   const playGame = (g) => {
+    if (g.kind === 'explore3d') {
+      setBack('games')
+      setSpecial({ level: { id: 'explore3d', title: g.title, icon: g.icon, free: true, game: g }, queue: [] })
+      setScreen('explore3d')
+      return
+    }
     const pool = gameWorld.levels.flatMap((l) => l.pool)
     const lvl = { id: 'games', title: g.title, icon: g.icon, free: true, game: g }
     setBack('games')
-    const queue = g.kind === 'phonics'
+    // arcade games keep their best scores on the profile (profile.records, synced)
+    const extra = { records: profile.records ?? {}, save: (key, best) => updateProfile((p) => ({ ...p, records: { ...(p.records ?? {}), [key]: { best, at: new Date().toISOString() } } })) }
+    const queue = g.kind === 'spellbee' || g.kind === 'rush'
+      ? [{ kind: g.kind, items: [], key: '0', extra }]
+      : g.kind === 'dialogue'
+      ? dialogueQueue(sample(DIALOGUES))
+      : g.kind === 'build'
+      ? grammarQueue(profile)
+      : g.kind === 'phonics'
       ? pick(ALL_PHONICS, 8).map((item, i) => ({ kind: 'phonics', item, key: `${i}` }))
       : MINI.includes(g.kind)
       ? [miniQueue(g.kind, pool)]
@@ -93,6 +113,38 @@ export default function App() {
       const earned = earnedMedals(np)
       return { ...np, medals: [...np.medals, ...earned.filter((m) => !np.medals.includes(m))] }
     })
+
+  // Weekly report: each answer, and the minutes actually played (see src/lib/activity.js).
+  const onAnswer = useCallback((kind, word, ok) => setState((s) => ({ ...s, profiles: s.profiles.map((x) => (x.id === s.activeId ? recordAnswer(x, kind, word, ok) : x)) })), [])
+  const playing = Boolean(state.activeId) && screen !== 'profiles' && screen !== 'parents'
+  useEffect(() => {
+    if (!playing) return
+    let acc = 0
+    let last = Date.now()
+    const touch = () => (last = Date.now())
+    const flush = () => {
+      if (acc < 1000) return
+      const ms = acc
+      acc = 0
+      setState((s) => ({ ...s, profiles: s.profiles.map((x) => (x.id === s.activeId ? recordTime(x, ms) : x)) }))
+    }
+    const tick = setInterval(() => {
+      // counts only while the app is on screen and someone touched it in the last minute
+      if (document.visibilityState === 'visible' && Date.now() - last < 60000) acc += 5000
+      if (acc >= 60000) flush()
+    }, 5000)
+    const hide = () => document.visibilityState === 'hidden' && flush()
+    window.addEventListener('pointerdown', touch)
+    window.addEventListener('keydown', touch)
+    document.addEventListener('visibilitychange', hide)
+    return () => {
+      clearInterval(tick)
+      window.removeEventListener('pointerdown', touch)
+      window.removeEventListener('keydown', touch)
+      document.removeEventListener('visibilitychange', hide)
+      flush()
+    }
+  }, [playing])
 
   const updateProfile = (fn) => setState((s) => ({ ...s, profiles: s.profiles.map((x) => (x.id === s.activeId ? fn(x) : x)) }))
   const placePiece = (worldId, piece) =>
@@ -172,7 +224,8 @@ export default function App() {
     const earned = earnedMedals(p)
     const newMedals = earned.filter((m) => !p.medals.includes(m))
     p.medals = [...p.medals, ...newMedals]
-    setState((s) => ({ ...s, profiles: s.profiles.map((x) => (x.id === p.id ? p : x)) }))
+    // keep the activity recorded during the round (it lives in the newest state), plus one round done
+    setState((s) => ({ ...s, profiles: s.profiles.map((x) => (x.id === p.id ? recordDone({ ...p, activity: x.activity }) : x)) }))
     setResult({ stars, errors, missed, newMedals, pieces, points: pts, pointsNote: note })
     setScreen('results')
   }
@@ -215,7 +268,8 @@ export default function App() {
     const top = (
       <TopBar profile={profile} sound={state.settings.sound}
         onToggleSound={() => setState((s) => ({ ...s, settings: { ...s.settings, sound: !s.settings.sound } }))}
-        onSwitch={toProfiles} onMedals={() => setShowMedals(true)} onPrizes={() => setScreen('prizes')} />
+        onSwitch={toProfiles} onMedals={() => setShowMedals(true)} onPrizes={() => setScreen('prizes')}
+        onSaveAvatar={(avatar) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === s.activeId ? { ...p, avatar } : p)) }))} />
     )
     const tabs = (
       <TabBar active={screen} profile={profile} missionDone={missionDone} reviews={dueCount(profile)}
@@ -255,8 +309,14 @@ export default function App() {
           onBack={() => setScreen('games')}
         />
       )
+    if (screen === 'explore3d')
+      return (
+        <Suspense fallback={<p className="x3d-loading">Carregando o lugar em 3D…</p>}>
+          <Explore3D onBack={() => setScreen('games')} onFinish={finish} />
+        </Suspense>
+      )
     if (screen === 'level')
-      return <Level key={run} level={level} initialQueue={special?.queue} mode={difficulty(profile.recent)} onExit={() => setScreen(special?.level.free ? back : 'map')} onFinish={finish} />
+      return <Level key={run} level={level} initialQueue={special?.queue} mode={difficulty(profile.recent)} onExit={() => setScreen(special?.level.free ? back : 'map')} onFinish={finish} onAnswer={onAnswer} />
     const next = nextTarget()
     return (
       <Results

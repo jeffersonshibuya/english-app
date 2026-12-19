@@ -1,8 +1,19 @@
-// An avatar is an emoji, or a small picture the family chose (saved as a data URL).
+import { isLook, lookSvg } from '../lib/avatarLook'
+
+// An avatar is an emoji, a small picture the family chose (saved as a data URL),
+// or a look built in "Monte seu avatar" ('av1:...', drawn as SVG from our own parts).
 export const isImage = (a) => typeof a === 'string' && a.startsWith('data:image/')
 
 export default function Avatar({ value, className = '' }) {
   if (isImage(value)) return <img src={value} alt="" className={`avatar-img ${className}`} />
+  if (isLook(value)) {
+    return (
+      <span className={`avatar-look ${className}`}>
+        {/* lookSvg only uses our own part definitions; unknown ids in the saved string are dropped */}
+        <svg viewBox="0 0 100 100" role="img" aria-label="Avatar" dangerouslySetInnerHTML={{ __html: lookSvg(value) }} />
+      </span>
+    )
+  }
   return <span className={className}>{value}</span>
 }
 

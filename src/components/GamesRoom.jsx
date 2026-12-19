@@ -5,6 +5,9 @@ import { RULES } from '../data/points'
 import { canListen } from '../challenges/SayWord'
 
 export const GAMES = [
+  { kind: 'explore3d', icon: '🏠', title: 'Explorar em 3D', desc: 'Entre no quarto, na cozinha e na escola e dê nome às coisas' },
+  { kind: 'rush', icon: '⏱️', title: 'Corrida contra o tempo', desc: 'Arraste e toque rápido: 60 segundos!' },
+  { kind: 'spellbee', icon: '🐝', title: 'Soletração', desc: 'Ouça, escreva e suba os degraus' },
   { kind: 'memory', icon: '🧠', title: 'Jogo da memória', desc: 'Ache os pares e veja como se escreve' },
   { kind: 'wordsearch', icon: '🔎', title: 'Caça-palavras', desc: 'Encontre as palavras escondidas' },
   { kind: 'crossword', icon: '✏️', title: 'Cruzadinha', desc: 'Escreva as palavras que se cruzam' },
@@ -12,6 +15,8 @@ export const GAMES = [
   { kind: 'complete', icon: '🧩', title: 'Complete a palavra', desc: 'Coloque as letras que faltam' },
   { kind: 'phonics', icon: '🔤', title: 'Sons das letras', desc: 'sh, ch, th, ee, oo: ouça e complete' },
   { kind: 'say', icon: '🎤', title: 'Fale em inglês', desc: 'Fale a palavra no microfone', needsMic: true },
+  { kind: 'dialogue', icon: '🎧', title: 'Diálogos para ouvir', desc: 'Ouça uma conversa e responda' },
+  { kind: 'build', icon: '🧱', title: 'Montar frases', desc: 'Arraste as palavras e escolha o verbo certo' },
 ]
 
 // Free play with the words of the chosen world.
