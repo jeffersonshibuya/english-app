@@ -141,26 +141,6 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
           <motion.form className="create-form" onSubmit={submit} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }}>
             <div className="edit-preview"><Avatar value={avatar} className="edit-avatar" /> {name || '...'}</div>
             <input className="type-input" placeholder="Seu nome" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} maxLength={16} autoFocus />
-            <div className="avatar-pick">
-              {AVATARS.map((a) => (
-                <motion.button type="button" key={a} className={`avatar-opt ${a === avatar ? 'on' : ''}`} whileTap={{ scale: 0.85 }} onClick={() => setAvatar(a)}>
-                  {a}
-                </motion.button>
-              ))}
-              <label className={`avatar-opt avatar-upload ${isImage(avatar) ? 'on' : ''}`} title="Usar uma imagem">
-                {isImage(avatar) ? <Avatar value={avatar} /> : '📷'}
-                <input
-                  type="file"
-                  accept="image/*"
-                  hidden
-                  onChange={async (e) => {
-                    const f = e.target.files?.[0]
-                    if (f) setAvatar(await imageToAvatar(f).catch(() => avatar))
-                  }}
-                />
-              </label>
-            </div>
-            <small className="upload-tip">📷 = usar uma imagem do aparelho (por exemplo, o personagem favorito)</small>
 
             <div className="pass-box">
               <b>{editing ? '🔑 Trocar senha (se quiser)' : '🔑 Sua senha'}</b>
@@ -171,10 +151,34 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
               <input className="type-input pass-input" type={show ? 'text' : 'password'} placeholder="Repita a senha" value={pass2} onChange={(e) => { setPass2(e.target.value); setErr('') }} autoComplete="new-password" />
               <small>Crie uma senha que só você sabe. Se esquecer, peça para o papai ou a mamãe.</small>
             </div>
+            <div className="avatar-section">
+              <b>🎨 Escolha seu avatar</b>
+              <div className="avatar-pick">
+                <label className={`avatar-opt avatar-upload ${isImage(avatar) ? 'on' : ''}`} title="Usar uma imagem">
+                  {isImage(avatar) ? <Avatar value={avatar} /> : '📷'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0]
+                      if (f) setAvatar(await imageToAvatar(f).catch(() => avatar))
+                    }}
+                  />
+                </label>
+                {AVATARS.map((a) => (
+                  <motion.button type="button" key={a} className={`avatar-opt ${a === avatar ? 'on' : ''}`} whileTap={{ scale: 0.85 }} onClick={() => setAvatar(a)}>
+                    {a}
+                  </motion.button>
+                ))}
+              </div>
+              <small className="upload-tip">📷 = usar uma imagem do aparelho (por exemplo, o personagem favorito)</small>
+            </div>
+
             {err && <p className="pass-err" role="alert">{err}</p>}
 
             <div className="row">
-              <button type="button" className="btn btn-ghost" onClick={close}>Voltar</button>
+              <button type="button" className="btn btn-ghost dark-ghost" onClick={close}>Voltar</button>
               <button className="btn btn-primary" disabled={!name.trim() || busy}>
                 {busy ? '...' : editId ? 'Salvar ✓' : 'Começar! 🚀'}
               </button>
