@@ -5,7 +5,7 @@ const standalone = () => window.matchMedia?.('(display-mode: standalone)').match
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
 // "Install the app" button: uses the browser's own prompt where there is one, otherwise shows the steps.
-export default function InstallButton() {
+export default function InstallButton({ fallback = null }) {
   const [ready, setReady] = useState(() => !!window.__installPrompt)
   const [help, setHelp] = useState(false)
   useEffect(() => {
@@ -13,7 +13,7 @@ export default function InstallButton() {
     window.addEventListener('eq-install-ready', on)
     return () => window.removeEventListener('eq-install-ready', on)
   }, [])
-  if (standalone() || window.top !== window.self) return null
+  if (standalone() || window.top !== window.self) return fallback
 
   const install = async () => {
     const p = window.__installPrompt

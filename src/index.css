@@ -257,8 +257,6 @@ button:disabled { cursor: default; }
 .practice-btn .count { background: var(--primary); }
 .piece-reward { background: #fff; color: var(--ink); border-radius: 18px; padding: 8px 16px; display: flex; gap: 10px; align-items: center; box-shadow: 0 6px 0 var(--primary-2); font-weight: 800; }
 .piece-reward span { font-size: 2rem; }
-textarea.backup { width: 100%; min-height: 110px; font: 14px/1.4 monospace; border-radius: 14px; border: 3px solid #e0d7ff; padding: 10px; color: var(--ink); background: #fff; word-break: break-all; }
-.backup-msg { font-weight: 700; margin: 6px 0 0; }
 .btn.dark-ghost { color: var(--ink); border-color: #d6ccff; background: #f4f1fb; }
 .puzzle svg { overflow: hidden; }
 /* typed / total counter */
@@ -534,3 +532,15 @@ img.edit-avatar { width: 64px; height: 64px; }
 .avatar-section .avatar-pick { max-height: 196px; overflow-y: auto; padding: 6px; border-radius: 18px; background: #f7f4ff; box-shadow: inset 0 2px 6px #0001; overscroll-behavior: contain; }
 .create-form { position: relative; }
 .form-back { position: absolute; top: 14px; left: 14px; background: #f4f1fb; color: var(--ink); font-weight: 800; padding: 8px 14px; border-radius: 999px; border: 2px solid #d6ccff; min-height: 40px; }
+
+/* Home screen: players + settings, with a bottom bar */
+.profiles { min-height: 100dvh; padding-bottom: 0; }
+.home-tabbar { width: calc(100% + 32px); margin-top: auto; }
+.home-settings { width: min(520px, 100%); display: flex; flex-direction: column; gap: 14px; }
+.home-settings section { background: #fff; color: var(--ink); border-radius: 22px; padding: 16px 18px; box-shadow: 0 6px 0 #0002; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.home-settings h3 { margin: 0; font-size: 1.15rem; }
+.home-settings p { margin: 0; color: #5b5384; font-size: .95rem; }
+.home-settings .link-btn, .home-settings .install-btn { margin-top: 4px; }
+.home-settings .link-btn.cloud-btn { background: #f4f1fb; box-shadow: 0 4px 0 #d6ccff; }
+.home-settings .link-btn.cloud-btn.on { background: #e8fff1; }
+.home-ok { color: #1e9e55; font-weight: 800; }

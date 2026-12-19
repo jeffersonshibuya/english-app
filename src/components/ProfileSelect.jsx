@@ -4,7 +4,6 @@ import Mascot from './Mascot'
 import Avatar, { isImage, imageToAvatar } from './Avatar'
 import InstallButton from './InstallButton'
 import FamilyCloud from './FamilyCloud'
-import { exportCode, importCode } from '../lib/storage'
 import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
 
 const AVATARS = ['🦊', '🐯', '🐼', '🦄', '🐲', '🐨', '🦖', '🐙', '🦈', '🐧', '🦁', '🐸', '🐵', '🦉', '🐱', '🐶', '🦋', '🐢', '🚀', '⚽', '🎮', '🦸', '🧙', '👸',
@@ -12,7 +11,7 @@ const AVATARS = ['🦊', '🐯', '🐼', '🦄', '🐲', '🐨', '🦖', '🐙',
   '🦔', '🕷️', '🕸️', '🏴‍☠️', '👒', '👾', '👹', '👻', '🧌', '🌀', '⚡', '🥷', '🤖', '🐉', '🦹', '🏎️']
 const totalStars = (p) => Object.values(p.stars).reduce((a, b) => a + b, 0)
 
-export default function ProfileSelect({ profiles, fullState, onPick, onCreate, onUpdate, onSetCred, onRestore, onParents, cloud }) {
+export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, onSetCred, onParents, cloud }) {
   const [creating, setCreating] = useState(false) // create or edit form open
   const [name, setName] = useState('')
   const [avatar, setAvatar] = useState(AVATARS[0])
@@ -21,7 +20,7 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
   const [show, setShow] = useState(false)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-  const [backup, setBackup] = useState(false)
+  const [tab, setTab] = useState('players') // players | settings (bottom bar)
   const [editId, setEditId] = useState(null) // profile being edited
   const [login, setLogin] = useState(null) // { profile, then: 'play' | 'edit' }
 
@@ -77,18 +76,18 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
         English <span>Quest</span>
       </motion.h1>
       <Mascot
-        say={editId ? 'Escolha seu novo nome e avatar!' : creating ? 'Olá! Qual é o seu nome?' : profiles.length ? 'Quem vai jogar hoje?' : 'Vamos criar o primeiro jogador?'}
+        say={!creating && tab === 'settings' ? 'Ajustes do jogo' : editId ? 'Escolha seu novo nome e avatar!' : creating ? 'Olá! Qual é o seu nome?' : profiles.length ? 'Quem vai jogar hoje?' : 'Vamos criar o primeiro jogador?'}
         size={80}
       />
 
-      {!creating && profiles.length === 0 && cloud && (
+      {!creating && tab === 'players' && profiles.length === 0 && cloud && (
         <div className="first-cloud">
           <span>Já joga em outro aparelho?</span>
           <FamilyCloud cloud={cloud} />
         </div>
       )}
 
-      {!creating && (
+      {!creating && tab === 'players' && (
         <div className="profile-list">
           {profiles.map((p, i) => (
             <motion.div key={p.id} className="profile-wrap" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: i * 0.1, type: 'spring' }}>
@@ -110,15 +109,42 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
           )}
         </div>
       )}
-      {!creating && (
-        <div className="row profile-actions">
-          <button className="link-btn" onClick={() => setBackup(true)}>💾 Backup do progresso</button>
-          <button className="link-btn" onClick={onParents}>👨‍👩‍👧 Área dos pais</button>
-        </div>
+      {!creating && tab === 'settings' && (
+        <motion.div className="home-settings" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
+          <section>
+            <h3>☁️ Nuvem da família</h3>
+            <p>Guarda o progresso de todos na nuvem e leva para os outros aparelhos da família.</p>
+            {cloud && <FamilyCloud cloud={cloud} />}
+          </section>
+          <section>
+            <h3>📲 Aplicativo</h3>
+            <p>Coloque o English Quest na tela inicial do celular ou do computador. Funciona até sem internet.</p>
+            <InstallButton fallback={<span className="home-ok">✓ O app já está instalado neste aparelho.</span>} />
+          </section>
+          <section>
+            <h3>👨‍👩‍👧 Área dos pais</h3>
+            <p>Progresso das crianças, pontos, prêmios, senhas e responsáveis da família.</p>
+            <button className="btn btn-primary" onClick={onParents}>Abrir Área dos pais</button>
+          </section>
+        </motion.div>
       )}
-      {!creating && profiles.length > 0 && cloud && <div className="cloud-row"><FamilyCloud cloud={cloud} /></div>}
-      {!creating && <InstallButton />}
-      <AnimatePresence>{backup && <Backup state={fullState} onRestore={onRestore} onClose={() => setBackup(false)} />}</AnimatePresence>
+      {!creating && (
+        <nav className="tabbar home-tabbar" aria-label="Menu">
+          <button className={`tab ${tab === 'players' ? 'active' : ''}`} onClick={() => setTab('players')}>
+            <span className="tab-ico">👥</span>
+            <span className="tab-label">Jogadores</span>
+          </button>
+          <button className={`tab ${tab === 'settings' ? 'active' : ''}`} onClick={() => setTab('settings')}>
+            <span className="tab-ico">⚙️</span>
+            <span className="tab-label">Ajustes</span>
+            {cloud && !cloud.on && <span className="tab-badge" title="Nuvem desligada">!</span>}
+          </button>
+          <button className="tab" onClick={onParents}>
+            <span className="tab-ico">👨‍👩‍👧</span>
+            <span className="tab-label">Pais</span>
+          </button>
+        </nav>
+      )}
       <AnimatePresence>
         {login && (
           <Login
@@ -272,50 +298,6 @@ function Login({ profile, onOk, onClose, onSetCred }) {
         </div>
         {!isNew && <p className="modal-sub pass-hint">Esqueceu a senha? Peça para o papai ou a mamãe trocar na Área dos pais.</p>}
       </motion.form>
-    </motion.div>
-  )
-}
-
-// Copy the progress as a code, or paste a code to bring progress from another device.
-function Backup({ state, onRestore, onClose }) {
-  const code = exportCode(state)
-  const [paste, setPaste] = useState('')
-  const [msg, setMsg] = useState('')
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code)
-      setMsg('Código copiado! Guarde num lugar seguro (por exemplo, numa mensagem para você mesmo).')
-    } catch {
-      setMsg('Não deu para copiar sozinho: selecione o texto acima e copie.')
-    }
-  }
-  const restore = () => {
-    try {
-      onRestore(importCode(paste))
-      onClose()
-    } catch {
-      setMsg('Esse código não funcionou. Confira se colou ele inteiro.')
-    }
-  }
-  return (
-    <motion.div className="modal-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <motion.div className="modal" initial={{ scale: 0.8 }} animate={{ scale: 1 }} exit={{ scale: 0.8 }} onClick={(e) => e.stopPropagation()}>
-        <div className="modal-head">
-          <h2>💾 Backup do progresso</h2>
-          <button className="icon-btn dark" onClick={onClose} aria-label="Fechar">✕</button>
-        </div>
-        <p className="modal-sub">Este código guarda os jogadores, estrelas, medalhas e quebra-cabeças deste aparelho.</p>
-        <textarea className="backup" readOnly value={code} onFocus={(e) => e.target.select()} />
-        <div className="row" style={{ marginTop: 8 }}>
-          <button className="btn btn-primary" onClick={copy}>Copiar código</button>
-        </div>
-        <p className="modal-sub" style={{ marginTop: 18 }}>Para trazer o progresso de outro aparelho, cole o código aqui. Isso substitui o progresso deste aparelho.</p>
-        <textarea id="backup-paste" className="backup" value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="EQ1:..." />
-        <div className="row" style={{ marginTop: 8 }}>
-          <button className="btn btn-ghost dark-ghost" disabled={!paste.trim()} onClick={restore}>Restaurar</button>
-        </div>
-        {msg && <p className="backup-msg">{msg}</p>}
-      </motion.div>
     </motion.div>
   )
 }

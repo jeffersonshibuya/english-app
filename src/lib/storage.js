@@ -58,13 +58,3 @@ export function streak(days) {
   }
   return n
 }
-
-// Backup: the whole save as a text code to copy and paste on another device.
-export const exportCode = (state) => 'EQ1:' + btoa(unescape(encodeURIComponent(JSON.stringify(state))))
-
-export function importCode(code) {
-  const raw = code.trim().replace(/^EQ1:/, '')
-  const s = JSON.parse(decodeURIComponent(escape(atob(raw))))
-  if (!s || !Array.isArray(s.profiles)) throw new Error('invalid')
-  return { ...empty(), ...s, settings: { ...empty().settings, ...s.settings }, profiles: s.profiles.map(upgrade) }
-}

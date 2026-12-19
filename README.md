@@ -54,7 +54,7 @@ Arquivos: `public/manifest.webmanifest`, `public/sw.js` (cache offline) e `publi
   - Trocar um prêmio pede uma conta de multiplicação (os pais confirmam). "Pais: editar prêmios" deixa mudar nome, emoji e pontos, ou criar prêmios novos. Vale para todos os jogadores do aparelho.
 - **Quebra-cabeça:** fica na Sala de jogos. Cada mundo tem uma figura de 9 peças; cada estrela ganha no mundo vale 1 peça, e a Missão do dia dá 1 peça bônus. Cada peça traz uma palavra em inglês e cada lugar mostra uma figura.
 - **Missão do dia:** 7 desafios misturados do que a criança já jogou. Uma vez por dia dá peça bônus.
-- **Backup:** na tela de jogadores, "Backup do progresso" mostra um código para copiar e colar em outro aparelho.
+- **Nuvem:** o progresso fica guardado na conta da família (Ajustes → Nuvem da família).
 
 ## Áudio (gratuito)
 

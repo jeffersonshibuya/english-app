@@ -206,15 +206,10 @@ export default function App() {
             setWorldIdx(0)
             setScreen('journey')
           }}
-          fullState={state}
           cloud={cloud}
           onUpdate={(id, name, avatar, cred) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === id ? { ...p, name, avatar, ...(cred ? { cred } : {}) } : p)) }))}
           onSetCred={(id, cred) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === id ? { ...p, cred } : p)) }))}
           onParents={() => setScreen('parents')}
-          onRestore={(ns) => {
-            setState({ ...ns, activeId: null })
-            setScreen('profiles')
-          }}
         />
       )
     const top = (
