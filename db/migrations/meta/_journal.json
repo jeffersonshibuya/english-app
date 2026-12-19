@@ -8,6 +8,20 @@
       "when": 1797674613181,
       "tag": "0000_inicial",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797679062988,
+      "tag": "0001_acesso_por_familia",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797679063617,
+      "tag": "0002_permissoes_data_api",
+      "breakpoints": true
     }
   ]
 }

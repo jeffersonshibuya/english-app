@@ -19,6 +19,7 @@ import { WORLDS } from './data/worlds'
 import { earnedMedals } from './data/medals'
 import { loadState, saveState, newProfile, starsFor, today, streak } from './lib/storage'
 import { track } from './lib/sync'
+import useCloudSync from './lib/useCloudSync'
 import { RULES, DEFAULT_REWARDS, DEFAULT_FAMILY, addExtra } from './data/points'
 import { PIECES, puzzleState } from './data/puzzles'
 import { setMuted } from './lib/sfx'
@@ -38,6 +39,7 @@ export default function App() {
   const [result, setResult] = useState(null)
   const [showMedals, setShowMedals] = useState(false)
   const [back, setBack] = useState('map') // where a free round (game, story) returns to
+  const cloud = useCloudSync(state, setState)
 
   useEffect(() => {
     saveState(state)
@@ -197,6 +199,7 @@ export default function App() {
             setScreen('journey')
           }}
           fullState={state}
+          cloud={cloud}
           onUpdate={(id, name, avatar) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === id ? { ...p, name, avatar } : p)) }))}
           onRestore={(ns) => {
             setState(ns)

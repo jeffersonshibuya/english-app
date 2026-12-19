@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Mascot from './Mascot'
 import Avatar, { isImage, imageToAvatar } from './Avatar'
 import InstallButton from './InstallButton'
+import FamilyCloud from './FamilyCloud'
 import { exportCode, importCode } from '../lib/storage'
 
 const AVATARS = ['🦊', '🐯', '🐼', '🦄', '🐲', '🐨', '🦖', '🐙', '🦈', '🐧', '🦁', '🐸', '🐵', '🦉', '🐱', '🐶', '🦋', '🐢', '🚀', '⚽', '🎮', '🦸', '🧙', '👸',
@@ -10,7 +11,7 @@ const AVATARS = ['🦊', '🐯', '🐼', '🦄', '🐲', '🐨', '🦖', '🐙',
   '🦔', '🕷️', '🕸️', '🏴‍☠️', '👒', '👾', '👹', '👻', '🧌', '🌀', '⚡', '🥷', '🤖', '🐉', '🦹', '🏎️']
 const totalStars = (p) => Object.values(p.stars).reduce((a, b) => a + b, 0)
 
-export default function ProfileSelect({ profiles, fullState, onPick, onCreate, onUpdate, onDelete, onRestore }) {
+export default function ProfileSelect({ profiles, fullState, onPick, onCreate, onUpdate, onDelete, onRestore, cloud }) {
   const [creating, setCreating] = useState(profiles.length === 0)
   const [name, setName] = useState('')
   const [avatar, setAvatar] = useState(AVATARS[0])
@@ -87,6 +88,7 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
             </button>
           )}
           <button className="link-btn" onClick={() => setBackup(true)}>💾 Backup do progresso</button>
+          {cloud && <FamilyCloud cloud={cloud} />}
         </div>
       )}
       {!creating && <InstallButton />}

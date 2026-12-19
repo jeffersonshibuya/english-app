@@ -190,27 +190,84 @@ export function applyEvents(state, events, lww = {}) {
   return { ...state, profiles, settings }
 }
 
-// Send the outbox and fetch what other devices sent. config: { api, token } from the login.
-// Returns the merged save, or null when nothing came back. Safe to call any time: offline it just fails quietly.
-export async function syncNow(state, config) {
-  if (!config?.api || !config?.token || !navigator.onLine) return null
-  const headers = { 'content-type': 'application/json', authorization: `Bearer ${config.token}` }
-  const sending = meta.outbox.slice(0, 500)
-  if (sending.length) {
-    const res = await fetch(`${config.api}/events`, { method: 'POST', headers, body: JSON.stringify({ device: meta.deviceId, events: sending }) })
-    if (!res.ok) throw new Error(`sync send ${res.status}`)
-    const sent = new Set(sending.map((e) => e.id))
-    meta.outbox = meta.outbox.filter((e) => !sent.has(e.id))
-    writeMeta()
-  }
-  const res = await fetch(`${config.api}/events?after=${meta.cursor}&device=${encodeURIComponent(meta.deviceId)}`, { headers })
-  if (!res.ok) throw new Error(`sync fetch ${res.status}`)
-  const { events = [], cursor } = await res.json()
-  if (cursor != null) meta.cursor = cursor
-  writeMeta()
-  if (!events.length) return null
+// Merge records that came from other devices; they are not sent back.
+export function applyRemote(state, events) {
   const merged = applyEvents(state, events, meta.lww)
-  seen = merged // changes that came from other devices are not sent back
+  seen = merged
   writeMeta()
   return merged
+}
+
+// --- Data API (Neon). api: base URL, getToken: async () => JWT of the signed-in parent ---
+async function call(api, jwt, path, { method = 'GET', body, prefer } = {}) {
+  const headers = { authorization: `Bearer ${jwt}`, accept: 'application/json' }
+  if (body) headers['content-type'] = 'application/json'
+  if (prefer) headers.prefer = prefer
+  const res = await fetch(`${api}/${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined })
+  if (!res.ok) throw new Error(`sync ${method} ${path.split('?')[0]}: ${res.status}`)
+  return res.status === 204 || res.headers.get('content-length') === '0' ? null : res.json().catch(() => null)
+}
+
+// The family of the signed-in parent; created on the first sync.
+async function familyId(api, jwt) {
+  if (meta.family) return meta.family
+  let rows = await call(api, jwt, 'families?select=id')
+  if (!rows?.length) {
+    // another device may create it at the same moment: then just read it again
+    rows = await call(api, jwt, 'families?select=id', { method: 'POST', body: {}, prefer: 'return=representation' }).catch(() => call(api, jwt, 'families?select=id'))
+  }
+  meta.family = rows[0].id
+  writeMeta()
+  return meta.family
+}
+
+let running = null
+// Send the outbox and fetch what other devices sent. Returns the records to merge (may be empty).
+// Offline, or with nobody signed in, it does nothing. Two calls at once share one run.
+export function syncNow(api, getToken) {
+  running ??= (async () => {
+    try {
+      if (!navigator.onLine) return []
+      const jwt = await getToken()
+      if (!jwt) return []
+      const fam = await familyId(api, jwt)
+      await call(api, jwt, 'devices?on_conflict=id', { method: 'POST', body: { id: meta.deviceId, family_id: fam, label: navigator.platform || null }, prefer: 'resolution=ignore-duplicates,return=minimal' })
+      while (meta.outbox.length) {
+        const batch = meta.outbox.slice(0, 200)
+        const rows = batch.map((e) => ({ id: e.id, family_id: fam, device_id: meta.deviceId, profile_id: e.profile ?? null, kind: e.kind, data: e.data, client_at: e.at }))
+        await call(api, jwt, 'events?on_conflict=id', { method: 'POST', body: rows, prefer: 'resolution=ignore-duplicates,return=minimal' })
+        const sent = new Set(batch.map((e) => e.id))
+        meta.outbox = meta.outbox.filter((e) => !sent.has(e.id))
+        writeMeta()
+      }
+      const got = []
+      for (;;) {
+        const page = await call(api, jwt, `events?select=seq,id,profile_id,kind,data,client_at&family_id=eq.${fam}&device_id=neq.${encodeURIComponent(meta.deviceId)}&seq=gt.${meta.cursor}&order=seq.asc&limit=500`)
+        if (!page?.length) break
+        got.push(...page.map((r) => ({ id: r.id, kind: r.kind, profile: r.profile_id, data: r.data, at: r.client_at })))
+        meta.cursor = page[page.length - 1].seq
+        writeMeta()
+        if (page.length < 500) break
+      }
+      meta.lastSync = new Date().toISOString()
+      writeMeta()
+      return got
+    } finally {
+      running = null
+    }
+  })()
+  return running
+}
+
+export const lastSync = () => meta.lastSync ?? null
+
+// Signing out forgets the family on this device (progress stays on the device).
+export function forgetFamily() {
+  delete meta.family
+  meta.cursor = 0
+  meta.bootstrapped = false
+  meta.outbox = []
+  meta.lww = {}
+  seen = null
+  writeMeta()
 }

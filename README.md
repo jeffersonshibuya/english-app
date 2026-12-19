@@ -75,17 +75,20 @@ npm run build
 
 Não precisa ter todos: o que não tiver arquivo usa a voz do navegador. Use MP3, que funciona também no iPad e no iPhone.
 
-## Sincronizar entre aparelhos (em construção)
+## Sincronizar entre aparelhos (conta da família)
 
-O jogo continua funcionando offline. Com a sincronização ligada (depois do login da família), cada mudança vira um registro numa fila no aparelho. Quando há internet, a fila vai para o servidor e os registros dos outros aparelhos voltam. Regras: pontos = soma do que foi ganho menos os prêmios trocados; estrelas = a maior; dias, medalhas e missões = todos; revisão, erros, nomes e configurações = a mudança mais recente. A lógica está em `src/lib/sync.js` e é testada por `npm run test:sync`.
+O jogo continua funcionando offline. Na tela de perfis, **☁️ Salvar na nuvem** (área dos pais) liga o aparelho à conta Google dos pais (Neon Auth). Depois disso, cada mudança vira um registro numa fila no aparelho; com internet, a fila vai para o banco pela Data API do Neon e os registros dos outros aparelhos voltam. Regras: pontos = soma do que foi ganho menos os prêmios trocados; estrelas = a maior; dias, medalhas e missões = todos; revisão, erros, nomes e configurações = a mudança mais recente. Código: `src/lib/sync.js`, `src/lib/auth.js`, `src/lib/useCloudSync.js`. Testes: `npm run test:sync`.
+
+Cada família só vê os próprios dados: as regras de acesso (RLS) estão em `db/schema.js` e são aplicadas pelo próprio Postgres.
 
 Banco (Neon Postgres, versões com Drizzle):
 
-1. Copie `.env.example` para `.env` e cole a connection string do Neon em `DATABASE_URL` (o `.env` não vai para o git).
-2. `npm run db:migrate` aplica as versões de `db/migrations` no banco.
-3. Para mudar o banco: edite `db/schema.js`, rode `npm run db:generate` (cria a nova versão) e depois `npm run db:migrate`.
+1. No Neon, ative a **Data API** com **Use Neon Auth** (ela cria o papel `authenticated` e a função `auth.user_id()`, que as migrações usam).
+2. Copie `.env.example` para `.env` e cole a connection string do Neon em `DATABASE_URL` (o `.env` não vai para o git).
+3. `npm run db:migrate` aplica as versões de `db/migrations`. Use sempre `migrate` (não `drizzle-kit push`).
+4. Para mudar o banco: edite `db/schema.js`, rode `npm run db:generate` e depois `npm run db:migrate`.
 
-Falta: login da família e a API que recebe e devolve os registros (o app nunca fala direto com o banco).
+Num aparelho novo, entre na conta antes de criar jogadores: os jogadores que já existem aparecem sozinhos.
 
 ## Estrutura
 
