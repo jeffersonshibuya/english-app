@@ -20,6 +20,14 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
   const [backup, setBackup] = useState(false)
   const [editId, setEditId] = useState(null) // profile being edited
 
+  // First run: if players arrive from the family cloud while the empty "new player" form is open, show them instead.
+  const count = profiles.length
+  const [prevCount, setPrevCount] = useState(count)
+  if (count !== prevCount) {
+    setPrevCount(count)
+    if (prevCount === 0 && count > 0 && creating && !editId && !name.trim()) setCreating(false)
+  }
+
   const create = (e) => {
     e.preventDefault()
     if (!name.trim()) return
@@ -94,6 +102,12 @@ export default function ProfileSelect({ profiles, fullState, onPick, onCreate, o
       {!creating && <InstallButton />}
       <AnimatePresence>{backup && <Backup state={fullState} onRestore={onRestore} onClose={() => setBackup(false)} />}</AnimatePresence>
 
+      {creating && profiles.length === 0 && cloud && (
+        <div className="first-cloud">
+          <span>Já joga em outro aparelho?</span>
+          <FamilyCloud cloud={cloud} />
+        </div>
+      )}
       <AnimatePresence>
         {creating && (
           <motion.form className="create-form" onSubmit={create} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }}>

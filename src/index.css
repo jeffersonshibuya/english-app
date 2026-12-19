@@ -503,3 +503,7 @@ img.edit-avatar { width: 64px; height: 64px; }
 .cloud-btn.on { color: #7CFFB2; }
 .cloud-box p { line-height: 1.45; }
 .cloud-box .row { flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+
+/* First run: sign in to the family cloud before creating a player */
+.first-cloud { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.first-cloud .link-btn { margin-top: 0; }
