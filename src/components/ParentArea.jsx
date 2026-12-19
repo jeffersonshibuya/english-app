@@ -539,7 +539,7 @@ function Family({ cloud, info, onSaveInfo }) {
     setBusy(true)
     setMsg('')
     try {
-      setInvite(await cloud.createInvite(email.trim() || undefined))
+      setInvite(await cloud.createInvite(email.trim()))
       setEmail('')
       setRound((n) => n + 1)
     } catch (e) {
@@ -573,7 +573,7 @@ function Family({ cloud, info, onSaveInfo }) {
             <form className="pa-invite-form" onSubmit={(e) => { e.preventDefault(); makeInvite() }}>
               <label htmlFor="pa-invite-email">E-mail Google do outro responsável</label>
               <input id="pa-invite-email" className="type-input" type="email" inputMode="email" autoComplete="off" placeholder="nome@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-              <button className="btn btn-primary" disabled={busy}>{busy ? 'Criando…' : '💌 Convidar'}</button>
+              <button className="btn btn-primary" disabled={busy || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())}>{busy ? 'Criando…' : '💌 Convidar'}</button>
               <small className="pa-sub">Quando essa pessoa entrar com esse Google no English Quest, ela já entra na família. Você também recebe um link para mandar.</small>
             </form>
           )}
@@ -593,7 +593,7 @@ function InvitesList({ cloud, round, familyName }) {
     let alive = true
     cloud
       .invites()
-      .then((l) => alive && setList(l))
+      .then((l) => alive && setList(l.filter((i) => i.email))) // old code-only invites are not shown
       .catch((e) => alive && setList({ error: apiHelp(e) }))
     return () => {
       alive = false
@@ -617,7 +617,7 @@ function InvitesList({ cloud, round, familyName }) {
           const canResend = st.cls === 'wait'
           return (
             <div key={i.code} className={`pa-inv-item ${st.cls}`}>
-              <Row icon={st.icon} label={i.email ?? `Link (código ${i.code})`} value={st.text} onClick={canResend ? () => setOpen(open === i.code ? null : i.code) : undefined} open={open === i.code} />
+              <Row icon={st.icon} label={i.email} value={st.text} onClick={canResend ? () => setOpen(open === i.code ? null : i.code) : undefined} open={open === i.code} />
               {open === i.code && (
                 <div className="pa-inline">
                   <InviteSent invite={i} familyName={familyName} onNew={() => setOpen(null)} newLabel="Fechar" />
@@ -659,7 +659,7 @@ function InviteSent({ invite, familyName, onNew, newLabel = 'Convidar outra pess
       {invite.email ? (
         <p>Quando <b>{invite.email}</b> entrar com o Google no English Quest, já entra na família. Vale até {fmtWhen(invite.expiresAt)}.</p>
       ) : (
-        <p>Mande o link para o outro responsável. Vale até {fmtWhen(invite.expiresAt)}, uma vez só.</p>
+        <p>Mande o link para o outro responsável. Vale até {fmtWhen(invite.expiresAt)}.</p>
       )}
       <div className="pa-invite-actions">
         <a className="btn btn-primary pa-whats" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
@@ -667,7 +667,6 @@ function InviteSent({ invite, familyName, onNew, newLabel = 'Convidar outra pess
         {typeof navigator.share === 'function' && <button type="button" className="btn btn-light" onClick={share}>📤 Compartilhar</button>}
         <button type="button" className="btn btn-light" onClick={copy}>{copied ? '✓ Link copiado' : '📋 Copiar link'}</button>
       </div>
-      <small className="pa-sub">Código do convite: <b>{invite.code}</b></small>
       <button type="button" className="link-btn pa-link" onClick={onNew}>{newLabel}</button>
     </div>
   )
