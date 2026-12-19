@@ -75,6 +75,18 @@ npm run build
 
 Não precisa ter todos: o que não tiver arquivo usa a voz do navegador. Use MP3, que funciona também no iPad e no iPhone.
 
+## Sincronizar entre aparelhos (em construção)
+
+O jogo continua funcionando offline. Com a sincronização ligada (depois do login da família), cada mudança vira um registro numa fila no aparelho. Quando há internet, a fila vai para o servidor e os registros dos outros aparelhos voltam. Regras: pontos = soma do que foi ganho menos os prêmios trocados; estrelas = a maior; dias, medalhas e missões = todos; revisão, erros, nomes e configurações = a mudança mais recente. A lógica está em `src/lib/sync.js` e é testada por `npm run test:sync`.
+
+Banco (Neon Postgres, versões com Drizzle):
+
+1. Copie `.env.example` para `.env` e cole a connection string do Neon em `DATABASE_URL` (o `.env` não vai para o git).
+2. `npm run db:migrate` aplica as versões de `db/migrations` no banco.
+3. Para mudar o banco: edite `db/schema.js`, rode `npm run db:generate` (cria a nova versão) e depois `npm run db:migrate`.
+
+Falta: login da família e a API que recebe e devolve os registros (o app nunca fala direto com o banco).
+
 ## Estrutura
 
 - `src/data/world1.js` e `src/data/worlds.js`: todo o conteúdo (palavras, verbos, frases, lacunas e o plano de cada fase).

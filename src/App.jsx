@@ -18,6 +18,7 @@ import Medals from './components/Medals'
 import { WORLDS } from './data/worlds'
 import { earnedMedals } from './data/medals'
 import { loadState, saveState, newProfile, starsFor, today, streak } from './lib/storage'
+import { track } from './lib/sync'
 import { RULES, DEFAULT_REWARDS, DEFAULT_FAMILY, addExtra } from './data/points'
 import { PIECES, puzzleState } from './data/puzzles'
 import { setMuted } from './lib/sfx'
@@ -40,6 +41,8 @@ export default function App() {
 
   useEffect(() => {
     saveState(state)
+    // With sync on (after the family login), each change also goes to the offline outbox.
+    if (state.settings.sync) track(state)
   }, [state])
   useEffect(() => {
     setMuted(!state.settings.sound)
@@ -83,7 +86,7 @@ export default function App() {
   const rewards = state.settings.rewards ?? DEFAULT_REWARDS
   const redeem = (r) =>
     updateProfile((p) => {
-      const np = { ...p, points: (p.points ?? 0) - r.cost, redeemed: [...(p.redeemed ?? []), { id: r.id, emoji: r.emoji, name: r.name, cost: r.cost, date: new Date().toISOString() }] }
+      const np = { ...p, points: (p.points ?? 0) - r.cost, redeemed: [...(p.redeemed ?? []), { uid: crypto.randomUUID?.() ?? `${r.id}-${Date.now()}`, id: r.id, emoji: r.emoji, name: r.name, cost: r.cost, date: new Date().toISOString() }] }
       const earned = earnedMedals(np)
       return { ...np, medals: [...np.medals, ...earned.filter((m) => !np.medals.includes(m))] }
     })
