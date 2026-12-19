@@ -3,6 +3,9 @@ import { PhotoFace } from './PhotoFace'
 import { FIT_ERRORS, fitPhoto, loadLandmarker } from './faceFit'
 import { hasPhoto, setPhoto } from './photoFlag'
 import { deletePhoto, getPhoto, savePhoto } from './photoStore'
+import { cleanAdjust } from './anchors'
+import { PHOTO_FILTERS } from './realParts'
+import { photoLook } from '../lib/avatarLook'
 import './photo.css'
 
 // "Usar minha foto": take a photo (front camera) or pick one, find the face, crop on it
@@ -52,7 +55,7 @@ export default function PhotoStudio({ profileId, look, onDone, onClose, saveNow 
     setError('')
     try {
       const r = await fitPhoto(source)
-      setRecord({ ...r, createdAt: new Date().toISOString() })
+      setRecord((prev) => ({ ...r, filter: prev?.filter ?? 'none', createdAt: new Date().toISOString() }))
       setMode('preview')
     } catch (e) {
       setError(FIT_ERRORS[e.message] ?? FIT_ERRORS.load)
@@ -89,6 +92,23 @@ export default function PhotoStudio({ profileId, look, onDone, onClose, saveNow 
       setError('Não consegui abrir essa imagem. Tente outra.')
     }
     img.src = url
+  }
+
+  // "Filtros e ajustes" on the photo already saved on this device
+  async function editSaved() {
+    const r = profileId ? await getPhoto(profileId) : null
+    if (!r?.image) return
+    setRecord(r)
+    setMode('preview')
+  }
+  const hasHat = photoLook(look).hat !== 'none'
+  const setFilter = (id) => setRecord((r) => ({ ...r, filter: id }))
+  function nudge(dx, dy, ds) {
+    setRecord((r) => {
+      if (dx == null) return { ...r, adjust: null }
+      const a = cleanAdjust(r.adjust)
+      return { ...r, adjust: cleanAdjust({ x: a.x + dx, y: a.y + dy, s: a.s * ds }) }
+    })
   }
 
   async function useIt() {
@@ -139,7 +159,41 @@ export default function PhotoStudio({ profileId, look, onDone, onClose, saveNow 
         </div>
 
         {mode === 'camera' && <p className="ps-hint">Coloque o rosto dentro do oval e olhe para a câmera.</p>}
-        {mode === 'preview' && <p className="ps-hint">Ficou legal? Os acessórios que você escolheu já estão no seu rosto!</p>}
+        {mode === 'preview' && record && (
+          <div className="ps-tools">
+            <p className="ps-label">✨ Filtro</p>
+            <div className="ps-filters" role="radiogroup" aria-label="Filtro da foto">
+              {PHOTO_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={(record.filter ?? 'none') === f.id}
+                  className={`ps-filter ${(record.filter ?? 'none') === f.id ? 'on' : ''}`}
+                  onClick={() => setFilter(f.id)}
+                >
+                  <span aria-hidden="true">{f.icon}</span>
+                  {f.name}
+                </button>
+              ))}
+            </div>
+            {hasHat && (
+              <>
+                <p className="ps-label">🎩 Arrumar o chapéu</p>
+                <div className="ps-nudge">
+                  <button type="button" onClick={() => nudge(0, -3, 1)} aria-label="Subir o chapéu">⬆️</button>
+                  <button type="button" onClick={() => nudge(0, 3, 1)} aria-label="Descer o chapéu">⬇️</button>
+                  <button type="button" onClick={() => nudge(-3, 0, 1)} aria-label="Chapéu para a esquerda">⬅️</button>
+                  <button type="button" onClick={() => nudge(3, 0, 1)} aria-label="Chapéu para a direita">➡️</button>
+                  <button type="button" onClick={() => nudge(0, 0, 1 / 1.06)} aria-label="Diminuir o chapéu">➖</button>
+                  <button type="button" onClick={() => nudge(0, 0, 1.06)} aria-label="Aumentar o chapéu">➕</button>
+                  <button type="button" onClick={() => nudge()} aria-label="Voltar o chapéu ao lugar automático">↺</button>
+                </div>
+              </>
+            )}
+            <p className="ps-hint">Ficou legal? Os acessórios que você escolheu já estão no seu rosto!</p>
+          </div>
+        )}
         {error && (
           <p className="ps-error" role="alert">
             {error}
@@ -155,6 +209,11 @@ export default function PhotoStudio({ profileId, look, onDone, onClose, saveNow 
           {mode === 'preview' && (
             <button type="button" className="btn ps-main" onClick={useIt}>
               ✅ Usar esta foto
+            </button>
+          )}
+          {mode === 'start' && hasSaved && hasPhoto(look) && (
+            <button type="button" className="btn ps-main" onClick={editSaved}>
+              ✨ Filtros e ajustes
             </button>
           )}
           {(mode === 'start' || mode === 'preview') && (

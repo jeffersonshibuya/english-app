@@ -88,6 +88,14 @@ export function accessoryLayers(lookOrValue) {
   }
 }
 
+// For the photo avatar's realistic parts (src/photo/realParts.js): the chosen hat / accessory ids
+// (already checked against our lists) and the colors, plus the drawn pet for the corner.
+export function photoLook(lookOrValue) {
+  const L = asLook(lookOrValue)
+  const c = colorsOf(L)
+  return { hat: L.hat, acc: L.acc, colors: c, pet: parts(c)(PETS, L.pet, 'front') }
+}
+
 // Expressions for game reactions. 'idle' = the kid's own face.
 export const EXPRESSIONS = ['idle', 'happy', 'sad', 'wow']
 

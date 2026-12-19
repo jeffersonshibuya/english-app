@@ -19,3 +19,12 @@
 .ps-file input { display: none; }
 .ps-remove { background: #fff; color: #b3123a; border: 2px solid #ffc2cf; }
 .ps-close { background: transparent; color: var(--ink); opacity: .75; }
+.ps-tools { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.ps-label { margin: 2px 0 0; font-weight: 800; font-size: .95rem; }
+.ps-filters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x mandatory; }
+.ps-filter { flex: 0 0 auto; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 62px; padding: 6px 8px; border-radius: 14px; border: 2px solid #e2dbff; background: #f7f5ff; color: var(--ink); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.ps-filter span { font-size: 1.3rem; line-height: 1; }
+.ps-filter.on { border-color: var(--primary); background: #ece6ff; box-shadow: 0 3px 0 #b9aee6; }
+.ps-nudge { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.ps-nudge button { font-size: 1.15rem; padding: 8px 0; border-radius: 12px; border: 2px solid #e2dbff; background: #fff; cursor: pointer; }
+.ps-nudge button:active { transform: translateY(1px); background: #f1edff; }

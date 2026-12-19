@@ -1,6 +1,7 @@
 // Players' face photos, kept ONLY on this device (IndexedDB, or localStorage as a fallback).
 // Nothing here is part of the saved game state, so it is never synced or sent anywhere.
-// Record: { image: JPEG data URL (square face crop, ~320 px), landmarks: { leftEye, rightEye, noseTip, chin, forehead, faceWidth } in 0..1 of the crop, or null, createdAt }
+// Record: { image: JPEG data URL (square face crop, ~320 px), landmarks: { leftEye, rightEye, noseTip, chin, forehead, faceWidth } in 0..1 of the crop, or null,
+//   adjust: { x, y, s } hat nudge or null, filter: color filter id, createdAt }
 const DB = 'englishQuest.photos'
 const STORE = 'photos'
 const LS = (id) => `englishQuest.photo.${id}`
@@ -54,7 +55,13 @@ export async function getPhoto(id) {
 }
 
 export async function savePhoto(id, rec) {
-  const value = { image: rec.image, landmarks: rec.landmarks ?? null, createdAt: rec.createdAt ?? new Date().toISOString() }
+  const value = {
+    image: rec.image,
+    landmarks: rec.landmarks ?? null,
+    adjust: rec.adjust ?? null, // hat nudge { x, y, s } (see anchors.js)
+    filter: rec.filter ?? 'none', // photo color filter id (see realParts.js PHOTO_FILTERS)
+    createdAt: rec.createdAt ?? new Date().toISOString(),
+  }
   try {
     await idb('readwrite', (s) => s.put(value, id))
   } catch {
