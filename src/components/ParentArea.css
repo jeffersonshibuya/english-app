@@ -84,3 +84,12 @@
 
 /* bottom tab bar (reuses the app's .tabbar/.tab look) */
 .tabbar.pa-tabbar { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(560px, 100%); margin: 0; z-index: 20; }
+
+/* Family name and symbol */
+.pa-family-id .type-input { width: 100%; font-size: 1.1rem; }
+.pa-family-badge { display: flex; align-items: center; gap: 10px; background: #f1ecff; padding: 8px 16px; border-radius: 999px; color: var(--ink); }
+.pa-family-badge span { font-size: 1.8rem; }
+.pa-emoji-pick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.pa-emoji-pick button { font-size: 1.5rem; width: 44px; height: 44px; border-radius: 12px; background: #f4f1fb; }
+.pa-emoji-pick button.on { background: var(--sun); box-shadow: 0 0 0 3px #ffb300; }
+.pa-ok { color: #1e9e55; font-weight: 800; margin: 0; }

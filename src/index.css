@@ -544,3 +544,4 @@ img.edit-avatar { width: 64px; height: 64px; }
 .home-settings .link-btn.cloud-btn { background: #f4f1fb; box-shadow: 0 4px 0 #d6ccff; }
 .home-settings .link-btn.cloud-btn.on { background: #e8fff1; }
 .home-ok { color: #1e9e55; font-weight: 800; }
+.family-badge { margin-top: -8px; background: #ffffff26; color: #fff; font-weight: 800; padding: 6px 16px; border-radius: 999px; border: 2px solid #ffffff55; text-shadow: 0 1px 2px #0004; }

@@ -25,7 +25,7 @@ export default function FamilyCloud({ cloud }) {
           <ParentGate title="☁️ Conta da família" gate={false} onClose={() => setOpen(false)}>
             {cloud.on ? (
               <div className="cloud-box">
-                <p>Este aparelho está ligado à conta <b>{cloud.email}</b>. O progresso de todos os jogadores vai para a nuvem e aparece nos outros aparelhos da família.</p>
+                <p>{cloud.familyInfo?.name && <>Família <b>{cloud.familyInfo.emoji} {cloud.familyInfo.name}</b>. </>}Este aparelho está ligado à conta <b>{cloud.email}</b>. O progresso de todos os jogadores vai para a nuvem e aparece nos outros aparelhos da família.</p>
                 <p className="modal-sub">
                   {cloud.status === 'offline' ? 'Sem internet agora: o jogo continua e envia tudo quando a conexão voltar.' : cloud.pending ? `${cloud.pending} mudanças esperando para enviar.` : 'Tudo enviado.'}
                   {when && ` Última sincronização: ${when}.`}

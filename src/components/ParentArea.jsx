@@ -225,7 +225,7 @@ function Dashboard({ state, setState, cloud }) {
           ) : (
             <KidsTab kids={kids} onOpen={(id) => { setKidId(id); window.scrollTo?.({ top: 0 }) }} />
           ))}
-        {tab === 'family' && <Family cloud={cloud} />}
+        {tab === 'family' && <Family cloud={cloud} info={state.settings.familyInfo} onSaveInfo={(familyInfo) => setState((s) => ({ ...s, settings: { ...s.settings, familyInfo } }))} />}
         {tab === 'settings' && <Settings state={state} setState={setState} cloud={cloud} />}
       </div>
       <nav className="tabbar pa-tabbar" aria-label="Seções da área dos pais">
@@ -481,7 +481,39 @@ function Settings({ state, setState, cloud }) {
   )
 }
 
-function Family({ cloud }) {
+const FAMILY_EMOJIS = ['🏠', '🦁', '🐼', '🦊', '🐉', '🌟', '🚀', '🌈', '⚽', '🎮', '🌻', '🏖️', '🎸', '🍕']
+
+// Why a Data API call failed, in words a parent can act on.
+function apiHelp(e) {
+  const status = Number(/: (\d{3})$/.exec(e?.message ?? '')?.[1])
+  if (!navigator.onLine) return 'Sem internet agora. Tente quando a conexão voltar.'
+  if (status === 404) return 'O banco ainda não tem as tabelas novas. Rode npm run db:migrate e, no Neon, em Data API, toque em "Refresh schema cache".'
+  if (status === 401 || status === 403) return 'O banco recusou o acesso. Saia e entre de novo com o Google; se continuar, rode npm run db:migrate e atualize o cache da Data API no Neon.'
+  return `Não deu para falar com o banco agora (${status || 'erro'}). Tente de novo.`
+}
+
+function FamilyIdentity({ info, onSave }) {
+  const [name, setName] = useState(info?.name ?? '')
+  const [emoji, setEmoji] = useState(info?.emoji ?? '🏠')
+  const [saved, setSaved] = useState(false)
+  const changed = name.trim() !== (info?.name ?? '') || emoji !== (info?.emoji ?? '🏠')
+  return (
+    <Section title="🏷️ Nossa família" note="Aparece na tela inicial e para quem entrar na família.">
+      <div className="pa-inline pa-family-id">
+        <div className="pa-family-badge"><span>{emoji}</span><b>{name.trim() || 'Nome da família'}</b></div>
+        <input className="type-input" placeholder="Ex.: Família Shibuya" value={name} maxLength={30} onChange={(e) => { setName(e.target.value); setSaved(false) }} />
+        <div className="pa-emoji-pick">
+          {FAMILY_EMOJIS.map((x) => (
+            <button type="button" key={x} className={x === emoji ? 'on' : ''} onClick={() => { setEmoji(x); setSaved(false) }} aria-label={`Símbolo ${x}`}>{x}</button>
+          ))}
+        </div>
+        {saved ? <p className="pa-ok">Salvo ✓</p> : <button className="btn btn-primary" disabled={!name.trim() || !changed} onClick={() => { onSave({ name: name.trim(), emoji }); setSaved(true) }}>Salvar</button>}
+      </div>
+    </Section>
+  )
+}
+
+function Family({ cloud, info, onSaveInfo }) {
   const canList = typeof cloud.members === 'function'
   const canInvite = typeof cloud.createInvite === 'function'
   const [members, setMembers] = useState(null)
@@ -495,7 +527,7 @@ function Family({ cloud }) {
     cloud
       .members()
       .then((m) => alive && setMembers(m))
-      .catch(() => alive && setMembers('error'))
+      .catch((e) => alive && setMembers({ error: apiHelp(e) }))
     return () => {
       alive = false
     }
@@ -506,14 +538,15 @@ function Family({ cloud }) {
     setMsg('')
     try {
       setInvite(await cloud.createInvite())
-    } catch {
-      setMsg(navigator.onLine ? 'Não deu para criar o convite agora. Tente de novo.' : 'Sem internet agora. Tente quando a conexão voltar.')
+    } catch (e) {
+      setMsg(apiHelp(e))
     }
     setBusy(false)
   }
 
   return (
     <>
+      <FamilyIdentity info={info} onSave={onSaveInfo} />
       <Section title="☁️ Conta">
         <Row icon="👤" label="Entrou como" value={cloud.email ?? '—'} />
       </Section>
@@ -522,8 +555,8 @@ function Family({ cloud }) {
           <p className="pa-empty">Lista de responsáveis: em breve.</p>
         ) : members === null ? (
           <p className="pa-empty">Carregando…</p>
-        ) : members === 'error' ? (
-          <p className="pa-empty">Não deu para carregar agora (precisa de internet).</p>
+        ) : members.error ? (
+          <p className="pa-empty">{members.error}</p>
         ) : (
           members.map((m) => <Row key={m.email ?? m.joinedAt} icon={m.isMe ? '⭐' : '👤'} label={`${m.email ?? 'Responsável'}${m.isMe ? ' (você)' : ''}`} value={`desde ${fmtDay(m.joinedAt)}`} />)
         )}

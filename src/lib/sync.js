@@ -13,7 +13,7 @@ const LISTS = { days: 60, medals: 0, missions: 120, stories: 0, homeDays: 60 } /
 const MAPS = ['srs', 'mistakes', 'puzzles']
 const SETS = ['lastPlayed', 'extras', 'recent', 'cred'] // cred: player's password hash (src/lib/password.js)
 const COUNTERS = ['played', 'practiced']
-const SETTINGS = ['rewards', 'family', 'parentPin'] // parentPin: hash of the parents' PIN
+const SETTINGS = ['rewards', 'family', 'parentPin', 'familyInfo'] // parentPin: hash of the parents' PIN
 
 const uid = () =>
   globalThis.crypto?.randomUUID?.() ??

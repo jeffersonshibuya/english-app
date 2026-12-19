@@ -90,5 +90,5 @@ export default function useCloudSync(state, setState) {
     await run()
   }
 
-  return { members, createInvite: invite, joinFamily: join, on, email: state.settings.sync?.email ?? null, status, pending: pendingCount(), lastSync: lastSync(), signIn: async () => (await auth()).signInWithGoogle(), signOut: leave, syncNow: run }
+  return { members, createInvite: invite, joinFamily: join, on, email: state.settings.sync?.email ?? null, familyInfo: state.settings.familyInfo ?? null, status, pending: pendingCount(), lastSync: lastSync(), signIn: async () => (await auth()).signInWithGoogle(), signOut: leave, syncNow: run }
 }

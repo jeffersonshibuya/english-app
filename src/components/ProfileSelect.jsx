@@ -75,6 +75,7 @@ export default function ProfileSelect({ profiles, onPick, onCreate, onUpdate, on
       <motion.h1 className="logo" initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
         English <span>Quest</span>
       </motion.h1>
+      {cloud?.familyInfo?.name && <div className="family-badge">{cloud.familyInfo.emoji ?? '🏠'} {cloud.familyInfo.name}</div>}
       <Mascot
         say={!creating && tab === 'settings' ? 'Ajustes do jogo' : editId ? 'Escolha seu novo nome e avatar!' : creating ? 'Olá! Qual é o seu nome?' : profiles.length ? 'Quem vai jogar hoje?' : 'Vamos criar o primeiro jogador?'}
         size={80}
