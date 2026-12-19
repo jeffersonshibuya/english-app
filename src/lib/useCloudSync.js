@@ -1,7 +1,7 @@
 // Keeps this device in sync with the family account (when a parent signed in on it).
 // The game never waits for it: everything keeps working offline and catches up later.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { bootstrap, syncNow, applyRemote, pendingCount, forgetFamily, lastSync, listMembers, listInvites, createInvite, joinFamily } from './sync'
+import { bootstrap, syncNow, applyRemote, pendingCount, forgetFamily, lastSync, listMembers, listInvites, cancelInvite, createInvite, joinFamily } from './sync'
 
 // The login code is loaded only when needed, so the game opens fast (and offline).
 const auth = () => import('./auth')
@@ -103,6 +103,10 @@ export default function useCloudSync(state, setState) {
     const { DATA_API_URL, token } = await auth()
     return listInvites(DATA_API_URL, token)
   }
+  const cancel = async (code) => {
+    const { DATA_API_URL, token } = await auth()
+    return cancelInvite(DATA_API_URL, token, code)
+  }
   const invite = async (email) => {
     const { DATA_API_URL, token } = await auth()
     return createInvite(DATA_API_URL, token, email)
@@ -138,5 +142,5 @@ export default function useCloudSync(state, setState) {
     }
   }, [on, invited]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  return { invited: Boolean(invited), inviteMsg, clearInviteMsg: () => setInviteMsg(null), members, invites, createInvite: invite, joinFamily: join, on, email: state.settings.sync?.email ?? null, familyInfo: state.settings.familyInfo ?? null, status, pending: pendingCount(), lastSync: lastSync(), signIn: async () => (await auth()).signInWithGoogle(), signOut: leave, syncNow: run }
+  return { invited: Boolean(invited), inviteMsg, clearInviteMsg: () => setInviteMsg(null), members, invites, cancelInvite: cancel, createInvite: invite, joinFamily: join, on, email: state.settings.sync?.email ?? null, familyInfo: state.settings.familyInfo ?? null, status, pending: pendingCount(), lastSync: lastSync(), signIn: async () => (await auth()).signInWithGoogle(), signOut: leave, syncNow: run }
 }

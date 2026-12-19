@@ -57,6 +57,13 @@
       "when": 1797682580934,
       "tag": "0007_convite_por_email_regras",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797685066910,
+      "tag": "0008_cancelar_convite",
+      "breakpoints": true
     }
   ]
 }

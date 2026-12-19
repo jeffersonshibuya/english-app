@@ -264,6 +264,12 @@ export async function listInvites(api, getToken) {
   return (rows ?? []).map((r) => ({ code: r.code, email: r.email ?? null, expiresAt: r.expires_at, usedAt: r.used_at ?? null, byMe: r.created_by === me }))
 }
 
+// Cancel an invite that was not used yet (e.g. a wrong e-mail). Used invites stay as history.
+export async function cancelInvite(api, getToken, code) {
+  const jwt = await signedIn(api, getToken)
+  await call(api, jwt, `invites?code=eq.${encodeURIComponent(code)}`, { method: 'DELETE', prefer: 'return=minimal' })
+}
+
 // A one-time code (valid 48 hours) for another parent to join this family: { code, expiresAt }
 // With an e-mail, that Google account joins by itself the first time it signs in (valid 7 days).
 export async function createInvite(api, getToken, email) {

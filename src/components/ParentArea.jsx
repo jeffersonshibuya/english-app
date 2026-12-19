@@ -589,6 +589,20 @@ function Family({ cloud, info, onSaveInfo }) {
 function InvitesList({ cloud, round, familyName }) {
   const [list, setList] = useState(null)
   const [open, setOpen] = useState(null) // code shown with the send buttons
+  const [sure, setSure] = useState(null) // code waiting for "Cancelar convite" confirmation
+  const [err, setErr] = useState('')
+  const [reload, setReload] = useState(0)
+  const remove = async (code) => {
+    setErr('')
+    try {
+      await cloud.cancelInvite(code)
+      setOpen(null)
+      setSure(null)
+      setReload((n) => n + 1)
+    } catch (e) {
+      setErr(apiHelp(e))
+    }
+  }
   useEffect(() => {
     let alive = true
     cloud
@@ -598,7 +612,7 @@ function InvitesList({ cloud, round, familyName }) {
     return () => {
       alive = false
     }
-  }, [cloud, round])
+  }, [cloud, round, reload])
   const status = (i) =>
     i.usedAt ? { icon: '✅', text: `Aceito em ${fmtDay(i.usedAt)}`, cls: 'ok' }
     : new Date(i.expiresAt) < new Date() ? { icon: '🚫', text: 'Venceu', cls: 'old' }
@@ -614,13 +628,26 @@ function InvitesList({ cloud, round, familyName }) {
       ) : (
         list.map((i) => {
           const st = status(i)
-          const canResend = st.cls === 'wait'
+          const canOpen = st.cls !== 'ok' // accepted invites are history
+          const toggle = () => { setOpen(open === i.code ? null : i.code); setSure(null) }
           return (
             <div key={i.code} className={`pa-inv-item ${st.cls}`}>
-              <Row icon={st.icon} label={i.email} value={st.text} onClick={canResend ? () => setOpen(open === i.code ? null : i.code) : undefined} open={open === i.code} />
+              <Row icon={st.icon} label={i.email} value={st.text} onClick={canOpen && typeof cloud.cancelInvite === 'function' ? toggle : undefined} open={open === i.code} />
               {open === i.code && (
                 <div className="pa-inline">
-                  <InviteSent invite={i} familyName={familyName} onNew={() => setOpen(null)} newLabel="Fechar" />
+                  {st.cls === 'wait' && <InviteSent invite={i} familyName={familyName} onNew={toggle} newLabel="Fechar" />}
+                  {sure === i.code ? (
+                    <div className="pa-confirm">
+                      <p>{st.cls === 'wait' ? `Cancelar o convite para ${i.email}? O link para de funcionar.` : 'Tirar este convite da lista?'}</p>
+                      <div className="pa-inline-btns">
+                        <button type="button" className="btn btn-ghost dark-ghost" onClick={() => setSure(null)}>Voltar</button>
+                        <button type="button" className="btn pa-del-btn" onClick={() => remove(i.code)}>{st.cls === 'wait' ? 'Cancelar convite' : 'Remover'}</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button type="button" className="link-btn pa-cancel-link" onClick={() => setSure(i.code)}>🗑️ {st.cls === 'wait' ? 'Cancelar convite (e-mail errado?)' : 'Remover da lista'}</button>
+                  )}
+                  {err && <p className="pa-warn">{err}</p>}
                 </div>
               )}
             </div>

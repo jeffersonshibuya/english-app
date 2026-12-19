@@ -110,3 +110,6 @@
 .pa-inv-item .pa-row { flex-wrap: wrap; row-gap: 2px; }
 .pa-inv-item .pa-row-label { min-width: 0; overflow-wrap: anywhere; }
 .pa-inv-item .pa-row-value { order: 3; flex-basis: 100%; padding-left: 42px; text-align: left; }
+.pa-cancel-link { color: #c62850; margin-top: 2px; font-size: .95rem; }
+.pa-confirm { width: 100%; text-align: center; }
+.pa-confirm p { margin: 0 0 8px; color: #c62850; font-weight: 700; }

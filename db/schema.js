@@ -68,6 +68,8 @@ export const invites = pgTable(
   () => [
     pgPolicy('invites_family_select', { for: 'select', to: authenticatedRole, using: myFamily }),
     pgPolicy('invites_family_insert', { for: 'insert', to: authenticatedRole, withCheck: sql`${myFamily} and created_by = ${me}` }),
+    // a parent can cancel an invite of the family that was not used yet (e.g. a wrong e-mail)
+    pgPolicy('invites_family_delete', { for: 'delete', to: authenticatedRole, using: sql`${myFamily} and used_by is null` }),
   ]
 )
 
