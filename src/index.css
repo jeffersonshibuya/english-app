@@ -622,7 +622,7 @@ img.edit-avatar { width: 64px; height: 64px; }
 .ab-sec-title { margin: 0 0 6px 4px; font-size: .85rem; font-weight: 900; color: #5b5384; }
 .ab-section .ab-swatches { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; justify-content: flex-start; }
 .ab-color { display: grid; place-items: center; font-size: 1.1rem; font-weight: 900; color: #fff; text-shadow: 0 1px 2px #0006; }
-.ab-color.rainbow { background: conic-gradient(#ef4b5f, #ffc107, #3fcf7a, #2f80ed, #7c4dff, #ef4b5f); }
+.ab-color.custom { background: #fff; border: 2px dashed #b9aee6; }
 .ab-custom { cursor: pointer; }
 .ab-custom input[type='color'] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
 .ab-studio { display: contents; }

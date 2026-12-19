@@ -57,14 +57,14 @@ export default function AvatarBuilder({ value, profile, title = '✨ Monte seu a
     if (customLock) {
       return (
         <button type="button" className="ab-tile swatch locked ab-custom" onClick={() => lockHint(CUSTOM_COLOR, customLock)} aria-label="Cor livre (bloqueado)" title="Cor livre">
-          <span className="ab-color rainbow">🎨</span>
+          <span className="ab-color custom">🎨</span>
           <span className="ab-lock">🔒 {customLock.need} {UNIT[customLock.kind]}</span>
         </button>
       )
     }
     return (
       <label className={`ab-tile swatch ab-custom ${isHex(v) ? 'on' : ''}`} title="Cor livre">
-        <span className="ab-color rainbow" style={isHex(v) ? { background: v } : undefined}>🎨</span>
+        <span className="ab-color custom" style={isHex(v) ? { background: v } : undefined}>🎨</span>
         <input type="color" value={hex} aria-label="Escolher qualquer cor"
           onChange={(e) => { if (isHex(e.target.value)) { setHint(''); setLook((l) => ({ ...l, [k]: e.target.value.toLowerCase() })) } }} />
       </label>
