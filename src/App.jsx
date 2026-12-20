@@ -320,7 +320,7 @@ export default function App() {
         onSaveAvatar={(avatar) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === s.activeId ? { ...p, avatar } : p)) }))} />
     )
     const tabs = (
-      <TabBar active={screen} profile={profile} missionDone={missionDone} reviews={dueCount(profile)}
+      <TabBar active={screen === 'map' || screen === 'levels' ? 'journey' : screen} profile={profile} missionDone={missionDone} reviews={dueCount(profile)}
         onJourney={() => setScreen('journey')} onMission={mission} onGames={() => setScreen('games')}
         onPrizes={() => setScreen('prizes')} onPractice={practice} />
     )
