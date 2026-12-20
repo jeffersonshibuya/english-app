@@ -4,6 +4,7 @@ import { HOW_TO_EARN, DEFAULT_REWARDS } from '../data/points'
 import { sfx } from '../lib/sfx'
 import { wishList, wishRewards, MAX_PENDING } from '../lib/wishes'
 import { askList, reserved, pendingTrade } from '../lib/asks'
+import EmojiPicker from './EmojiPicker'
 
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
 
@@ -137,6 +138,7 @@ export default function Prizes({ profile, rewards, onRedeem, onWish, onBack, pro
 export function RewardEditor({ rewards, family, onSave }) {
   const [rows, setRows] = useState(rewards)
   const [fam, setFam] = useState(family)
+  const [picking, setPicking] = useState(null) // row index, or 'fam'
   const set = (i, k, v) => setRows(rows.map((r, j) => (j === i ? { ...r, [k]: v } : r)))
   const valid = rows.filter((r) => r.name.trim() && Number(r.cost) > 0)
   return (
@@ -144,20 +146,22 @@ export function RewardEditor({ rewards, family, onSave }) {
       <p className="modal-sub">Vale para todos os jogadores da família. Dica: com estudo todo dia, uma criança junta uns 40 a 60 pontos por dia.</p>
       {rows.map((r, i) => (
         <div key={r.id} className="reward-row">
-          <input className="emoji-in" value={r.emoji} maxLength={4} onChange={(e) => set(i, 'emoji', e.target.value)} aria-label="Emoji" />
+          <button type="button" className={`emoji-in ${picking === i ? 'on' : ''}`} onClick={() => setPicking(picking === i ? null : i)} aria-label={`Trocar figura de ${r.name || 'prêmio'}`}>{r.emoji}</button>
           <input className="name-in" value={r.name} maxLength={40} onChange={(e) => set(i, 'name', e.target.value)} aria-label="Prêmio" placeholder="Prêmio" />
           <input className="cost-in" value={r.cost} inputMode="numeric" onChange={(e) => set(i, 'cost', e.target.value.replace(/\D/g, ''))} aria-label="Pontos" />
-          <button type="button" className="icon-btn dark" onClick={() => setRows(rows.filter((_, j) => j !== i))} aria-label="Remover">🗑️</button>
+          <button type="button" className="icon-btn dark" onClick={() => { setRows(rows.filter((_, j) => j !== i)); setPicking(null) }} aria-label="Remover">🗑️</button>
+          {picking === i && <EmojiPicker value={r.emoji} onPick={(e) => { set(i, 'emoji', e); setPicking(null) }} />}
         </div>
       ))}
       <p className="modal-sub"><b>Meta da família</b> (os pontos dos irmãos somam juntos; mudar a meta recomeça a contagem):</p>
       <div className="reward-row">
-        <input className="emoji-in" value={fam.emoji} maxLength={4} onChange={(e) => setFam({ ...fam, emoji: e.target.value })} aria-label="Emoji da meta" />
+        <button type="button" className={`emoji-in ${picking === 'fam' ? 'on' : ''}`} onClick={() => setPicking(picking === 'fam' ? null : 'fam')} aria-label="Trocar figura da meta">{fam.emoji}</button>
         <input className="name-in" value={fam.name} maxLength={40} onChange={(e) => setFam({ ...fam, name: e.target.value })} aria-label="Meta da família" />
         <input className="cost-in" value={fam.cost} inputMode="numeric" onChange={(e) => setFam({ ...fam, cost: e.target.value.replace(/\D/g, '') })} aria-label="Pontos da meta" />
+        {picking === 'fam' && <EmojiPicker value={fam.emoji} onPick={(e) => { setFam({ ...fam, emoji: e }); setPicking(null) }} />}
       </div>
       <div className="editor-actions">
-        <button type="button" className="btn dark-ghost" onClick={() => setRows([...rows, { id: `r${Date.now()}`, emoji: '🎁', name: '', cost: 300 }])}>+ Novo prêmio</button>
+        <button type="button" className="btn dark-ghost" onClick={() => { setRows([...rows, { id: `r${Date.now()}`, emoji: '🎁', name: '', cost: 300 }]); setPicking(rows.length) }}>+ Novo prêmio</button>
         <button type="button" className="btn dark-ghost" onClick={() => setRows(DEFAULT_REWARDS)}>Voltar ao padrão</button>
         <button className="btn btn-primary">Salvar</button>
       </div>
@@ -165,7 +169,6 @@ export function RewardEditor({ rewards, family, onSave }) {
   )
 }
 
-const WISH_EMOJIS = ['🎁', '🧸', '🎮', '⚽', '🚲', '🍦', '🍕', '🍫', '🎬', '📚', '🎨', '🛝', '🏖️', '🎢', '🐶', '✨']
 
 // The child writes what they want; it goes to the parents' area ("Pedidos") to be approved.
 function WishForm({ name, onClose, onSend }) {
@@ -179,11 +182,7 @@ function WishForm({ name, onClose, onSend }) {
         onSubmit={(e) => { e.preventDefault(); if (ok) onSend({ emoji, name: what, why }) }}>
         <h2>🌟 Pedir um prêmio</h2>
         <p className="modal-sub">{name}, o que você quer ganhar? Os pais vão ver o pedido.</p>
-        <div className="wish-emojis" role="radiogroup" aria-label="Figura do prêmio">
-          {WISH_EMOJIS.map((e) => (
-            <button type="button" key={e} role="radio" aria-checked={emoji === e} className={emoji === e ? 'on' : ''} onClick={() => setEmoji(e)}>{e}</button>
-          ))}
-        </div>
+        <EmojiPicker value={emoji} onPick={setEmoji} label="Figura do prêmio" />
         <input className="type-input wish-input" value={what} maxLength={40} onChange={(e) => setWhat(e.target.value)} placeholder="Ex.: Ir ao parque de trampolim" autoFocus aria-label="O que você quer" />
         <input className="type-input wish-input" value={why} maxLength={80} onChange={(e) => setWhy(e.target.value)} placeholder="Por quê? (opcional)" aria-label="Por quê" />
         <div className="editor-actions">

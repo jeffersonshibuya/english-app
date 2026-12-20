@@ -424,7 +424,10 @@ img.edit-avatar { width: 64px; height: 64px; }
 .how-earn small { opacity: .65; }
 .prizes .link-btn { align-self: center; margin-top: 4px; }
 .reward-editor { display: flex; flex-direction: column; gap: 8px; }
-.reward-row { display: flex; gap: 6px; align-items: center; }
+.reward-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.reward-row button.emoji-in { font-size: 1.4rem; padding: 4px 0; height: 44px; border: 2px solid #e0d7ff; border-radius: 12px; background: #fff; cursor: pointer; }
+.reward-row button.emoji-in.on { border-color: var(--primary); background: #ece6ff; }
+.reward-row .emoji-picker { flex: 1 1 100%; min-width: 0; }
 .reward-row input { font: inherit; font-size: 1rem; padding: 8px 10px; border: 2px solid #e0d7ff; border-radius: 12px; background: #fff; color: var(--ink); color-scheme: light; min-width: 0; }
 .reward-row .emoji-in { width: 52px; text-align: center; flex: none; }
 .reward-row .name-in { flex: 1; }
@@ -1010,9 +1013,12 @@ img.edit-avatar { width: 64px; height: 64px; }
 .wish-form { display: flex; flex-direction: column; gap: 10px; width: min(460px, 100%); }
 .wish-form h2 { margin: 0; }
 .wish-form .modal-sub { margin: 0; }
-.wish-emojis { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
-.wish-emojis button { aspect-ratio: 1; border-radius: 12px; background: #f4f1fb; font-size: 1.4rem; border: 2px solid transparent; }
-.wish-emojis button.on { border-color: var(--primary); background: #ece6ff; }
 .wish-form .wish-input { font-size: 1.05rem; padding: 12px 14px; text-align: left; letter-spacing: 0; }
-@media (max-width: 420px) { .wish-emojis { gap: 4px; } .wish-emojis button { font-size: 1.15rem; border-radius: 10px; } }
 .prizes-note { text-align: center; font-weight: 700; opacity: .85; margin: 4px 0 0; font-size: .9rem; }
+.emoji-picker { min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 8px; background: #f8f6ff; border-radius: 16px; padding: 8px; }
+.emoji-groups { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.emoji-groups button { flex: none; padding: 6px 10px; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 800; border: 2px solid #e6dfff; cursor: pointer; white-space: nowrap; }
+.emoji-groups button.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.emoji-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; max-height: 188px; overflow-y: auto; }
+.emoji-grid button { aspect-ratio: 1; border-radius: 10px; background: #fff; font-size: 1.35rem; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.emoji-grid button.on { border-color: var(--primary); background: #ece6ff; }
