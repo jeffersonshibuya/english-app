@@ -1031,3 +1031,17 @@ img.edit-avatar { width: 64px; height: 64px; }
 .emoji-grid button { aspect-ratio: 1; border-radius: 10px; background: #fff; font-size: 1.35rem; border: 2px solid transparent; cursor: pointer; padding: 0; }
 .emoji-grid button.on { border-color: var(--primary); background: #ece6ff; }
 @media (max-width: 520px) { .phonics-options { grid-template-columns: repeat(2, 1fr); } }
+/* Phones: the bottom bar is fixed to the bottom edge, full width (covers the home-indicator area);
+   screens with a bar get room at the bottom so nothing hides behind it. */
+@media (max-width: 640px) {
+  .tabbar, .tabbar.pa-tabbar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; transform: none; width: auto; margin: 0; z-index: 20;
+    padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    border-radius: 22px 22px 0 0; box-shadow: 0 -4px 18px #2a1b5e2e; }
+  .screen:has(.tabbar) { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .parents.with-tabs { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}
+/* Wider screens: same idea, the bar sits on the bottom edge (centered column, rounded top) */
+@media (min-width: 641px) {
+  .tabbar { bottom: 0; border-radius: 22px 22px 0 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 18px #2a1b5e2e; }
+  .screen:has(.tabbar) { padding-bottom: 0; }
+}

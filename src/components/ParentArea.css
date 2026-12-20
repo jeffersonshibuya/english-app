@@ -171,3 +171,10 @@
 .pa-more { margin: 6px auto 2px; display: block; padding: 8px 16px; border-radius: 999px; border: 2px solid #e0d7ff; background: #f4f0ff; color: var(--primary); font: inherit; font-weight: 800; cursor: pointer; }
 .pa-bulk { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; margin-bottom: 8px; border-radius: 16px; background: #e8fff1; font-weight: 800; }
 .pa-bulk .btn { padding: 8px 14px; font-size: .95rem; }
+@media (max-width: 640px) {
+  .tabbar.pa-tabbar { left: 0; right: 0; bottom: 0; transform: none; width: auto; border-radius: 22px 22px 0 0;
+    padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+}
+@media (min-width: 641px) {
+  .tabbar.pa-tabbar { bottom: 0; border-radius: 22px 22px 0 0; }
+}
