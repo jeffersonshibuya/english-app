@@ -25,6 +25,7 @@ import { isLook } from '../lib/avatarLook'
 import { pick, sample, shuffle } from '../lib/util'
 import { INDEX, ALL_WORDS, WORLDS, gapFull } from '../data/worlds'
 import { dueKeys } from '../lib/srs'
+import { speak } from '../lib/speech'
 
 const PRAISE = ['Muito bem!', 'Incrível!', 'Mandou bem!', 'Perfeito!', 'Uhuul!', 'Great job!', 'Awesome!']
 const TRY = ['Quase!', 'Tudo bem, vamos de novo depois!', 'Não desista!']
@@ -192,10 +193,10 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
   return (
     <div className="level">
       <div className="level-top">
-        <button className="icon-btn" onClick={onExit} aria-label="Sair">
+        <button className="lesson-close" onClick={onExit} aria-label="Sair da lição">
           ✕
         </button>
-        <div className="progress">
+        <div className="progress" role="progressbar" aria-label="Progresso da lição" aria-valuenow={Math.round((idx / total) * 100)} aria-valuemin={0} aria-valuemax={100}>
           <motion.div className="progress-fill" animate={{ width: `${(idx / total) * 100}%` }} transition={{ type: 'spring', stiffness: 80 }} />
         </div>
         <span className="level-name">
@@ -232,17 +233,24 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
             exit={{ y: 200 }}
             transition={{ type: 'spring', stiffness: 160, damping: 20 }}
           >
-            <Mascot mood={feedback.ok ? 'happy' : 'sad'} size={48} />
-            {isLook(avatar) && <Avatar value={avatar} expression={feedback.ok ? 'happy' : 'sad'} animated className="fb-avatar" />}
-            <div className="feedback-text">
-              <strong>{feedback.text}</strong>
-              {!feedback.ok && (
-                <span>
-                  Resposta: <b>{feedback.answer}</b>
-                </span>
+            <div className="fb-row">
+              <span className="fb-icon" aria-hidden="true">
+                {isLook(avatar) ? <Avatar value={avatar} expression={feedback.ok ? 'happy' : 'sad'} animated className="fb-avatar" /> : <Mascot mood={feedback.ok ? 'happy' : 'sad'} size={40} />}
+                <i>{feedback.ok ? '✓' : '✕'}</i>
+              </span>
+              <div className="feedback-text">
+                <strong>{feedback.text}</strong>
+                {feedback.answer && !feedback.mini && (
+                  <span>
+                    {feedback.ok ? 'Você acertou:' : 'Resposta certa:'} <b>{feedback.answer}</b>
+                  </span>
+                )}
+              </div>
+              {feedback.answer && !feedback.mini && (
+                <button className="fb-say" onClick={() => speak(feedback.answer)} aria-label="Ouvir a resposta">🔊</button>
               )}
             </div>
-            <motion.button className="btn btn-light" whileTap={{ scale: 0.92 }} onClick={next} autoFocus>
+            <motion.button className="fb-next" whileTap={{ scale: 0.97 }} onClick={next} autoFocus>
               Continuar ➜
             </motion.button>
           </motion.div>
