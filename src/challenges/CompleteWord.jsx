@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import Pic from '../components/Pic'
-import Mascot from '../components/Mascot'
 import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
+import AskCard, { AskWork } from '../components/AskCard'
 
 const ABC = 'abcdefghijklmnopqrstuvwxyz'
 
@@ -56,15 +55,8 @@ export default function CompleteWord({ item, onResult }) {
   return (
     <div className="challenge lesson spell">
       <h2 className="prompt left">Complete a palavra</h2>
-      <motion.div className="spell-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <Pic value={item.emoji} className="spell-pic" />
-        <div className="spell-info">
-          <small>Em português</small>
-          <b>{item.pt}</b>
-          <button className="spell-listen" onClick={() => speak(word)} aria-label="Ouvir em inglês">🔊 Ouvir</button>
-        </div>
-        <span className="spell-owl" aria-hidden="true"><Mascot size={48} /></span>
-      </motion.div>
+      <AskCard pic={item.emoji} label="Em português" title={item.pt} say={word} autoPlay={false} />
+      <AskWork label="Complete as letras">
 
       <motion.div className="spell-slots" role="group" aria-label="A palavra" style={{ '--n': word.length }}
         animate={checked && !allOk ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
@@ -98,6 +90,7 @@ export default function CompleteWord({ item, onResult }) {
         })}
       </div>
       <button className="spell-erase" onClick={erase} disabled={checked}>⌫ Apagar</button>
+      </AskWork>
 
       <AnimatePresence>
         {!checked && (

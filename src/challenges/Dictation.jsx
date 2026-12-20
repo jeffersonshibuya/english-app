@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import SpeakButtons from '../components/SpeakButtons'
+import AskCard, { AskWork } from '../components/AskCard'
 import { sfx } from '../lib/sfx'
 import LetterCounter, { wordCount } from '../components/LetterCounter'
 
@@ -30,11 +30,10 @@ export default function Dictation({ item, onResult }) {
 
   return (
     <div className="challenge">
-      <h2 className="prompt">Ditado: ouça e escreva a frase</h2>
-      <SpeakButtons text={target} big />
-      <p className="hint">
-        {item.words.length} palavras · “{item.pt}”
-      </p>
+      <h2 className="prompt left">Ditado: ouça e escreva a frase</h2>
+      <AskCard media={<span className="ask-pic ask-emoji" aria-hidden="true">🎧</span>} label="Em português" title={`“${item.pt}”`} titleClass="ask-sentence"
+        sub={`${item.words.length} palavras em inglês`} say={target} />
+      <AskWork>
       <LetterCounter typed={wordCount(value)} total={item.words.length} unit="palavras" />
       <motion.form onSubmit={submit} className="type-form" animate={result && !result.every((m) => m.ok) ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
         <input
@@ -64,6 +63,7 @@ export default function Dictation({ item, onResult }) {
           ))}
         </div>
       )}
+      </AskWork>
     </div>
   )
 }

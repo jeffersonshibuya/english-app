@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import SpeakButtons from '../components/SpeakButtons'
+import AskCard, { AskWork } from '../components/AskCard'
 import { sfx } from '../lib/sfx'
-import Pic from '../components/Pic'
 import LetterCounter, { letters } from '../components/LetterCounter'
 
 // Hear the word, see the picture, type it. First letter is shown as a hint.
@@ -25,14 +24,10 @@ export default function SpellType({ item, onResult }) {
 
   return (
     <div className="challenge">
-      <h2 className="prompt">Ouça e escreva a palavra</h2>
-      <motion.div className="big-pic" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring' }}>
-        <Pic value={item.emoji} className="big-pic-inner" />
-      </motion.div>
-      <SpeakButtons text={word} />
-      <p className="hint">
-        Começa com <b>{word[0]}</b> e tem {letters(word)} letras
-      </p>
+      <h2 className="prompt left">Ouça e escreva a palavra</h2>
+      <AskCard pic={item.emoji} label="Em português" title={item.pt} say={word}
+        sub={<>Começa com <b>{word[0]}</b> · {letters(word)} letras</>} />
+      <AskWork>
       <LetterCounter typed={letters(value)} total={letters(word)} />
       <motion.form onSubmit={submit} className="type-form" animate={result === 'wrong' ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
         <input
@@ -53,6 +48,7 @@ export default function SpellType({ item, onResult }) {
           </div>
         )}
       </motion.form>
+      </AskWork>
     </div>
   )
 }

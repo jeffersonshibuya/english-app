@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import SpeakButtons from '../components/SpeakButtons'
-import Pic from '../components/Pic'
+import AskCard, { AskWork } from '../components/AskCard'
 import { sfx } from '../lib/sfx'
 
 const SR = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null
@@ -52,10 +51,9 @@ export default function SayWord({ item, onResult }) {
 
   return (
     <div className="challenge">
-      <h2 className="prompt">Fale em inglês!</h2>
-      <Pic value={item.emoji} className="pic big-pic" />
-      <div className="say-word">{item.en}</div>
-      <SpeakButtons text={item.en} />
+      <h2 className="prompt left">Fale em inglês!</h2>
+      <AskCard pic={item.emoji} label="Fale em voz alta" title={item.en} sub={item.pt} say={item.en} />
+      <AskWork label="Sua vez de falar">
       <motion.button className={`mic-btn ${state}`} whileTap={{ scale: 0.9 }} onClick={listen} animate={state === 'listening' ? { scale: [1, 1.12, 1] } : {}} transition={{ repeat: state === 'listening' ? Infinity : 0, duration: 1 }}>
         {state === 'ok' ? '✅' : '🎤'}
       </motion.button>
@@ -65,6 +63,7 @@ export default function SayWord({ item, onResult }) {
       {tries >= 2 && state !== 'ok' && (
         <button className="btn btn-ghost" onClick={() => onResult(true, item.en, { silent: true })}>Pular ➜</button>
       )}
+      </AskWork>
     </div>
   )
 }

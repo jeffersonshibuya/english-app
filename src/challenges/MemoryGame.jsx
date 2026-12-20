@@ -4,6 +4,7 @@ import Pic from '../components/Pic'
 import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
+import AskCard, { AskWork } from '../components/AskCard'
 
 // Classic memory: find the pairs. Every card shows the picture AND the English name.
 export default function MemoryGame({ items, onResult }) {
@@ -39,8 +40,9 @@ export default function MemoryGame({ items, onResult }) {
 
   return (
     <div className="challenge">
-      <h2 className="prompt">Jogo da memória 🧠</h2>
-      <p className="hint">Ache os pares. Jogadas: {moves} · Pares: {found.length}/{items.length}</p>
+      <h2 className="prompt left">Jogo da memória 🧠</h2>
+      <AskCard media={<span className="ask-pic ask-emoji" aria-hidden="true">🃏</span>} label="Ache os pares" title={`Pares: ${found.length}/${items.length}`} sub={`Jogadas: ${moves} · figura + palavra`} />
+      <AskWork label="">
       <div className={`memory-grid n${cards.length}`}>
         {cards.map((c) => {
           const up = open.includes(c.id) || found.includes(c.pair)
@@ -60,6 +62,7 @@ export default function MemoryGame({ items, onResult }) {
           )
         })}
       </div>
+      </AskWork>
     </div>
   )
 }

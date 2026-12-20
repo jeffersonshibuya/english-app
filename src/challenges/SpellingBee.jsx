@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
-import SpeakButtons from '../components/SpeakButtons'
-import Pic from '../components/Pic'
+import AskCard, { AskWork } from '../components/AskCard'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { sample } from '../lib/util'
@@ -110,7 +109,7 @@ export default function SpellingBee({ onResult, extra }) {
 
   return (
     <div className="challenge arcade">
-      <h2 className="prompt">🐝 Soletração</h2>
+      <h2 className="prompt left">🐝 Soletração</h2>
       <div className="bee-top">
         <span className="bee-lives" aria-label={`${lives} vidas`}>
           {Array.from({ length: LIVES }, (_, i) => (
@@ -131,17 +130,10 @@ export default function SpellingBee({ onResult, extra }) {
         ))}
         <div className={`bee-step trophy ${top ? 'done' : ''}`}>🏆</div>
       </div>
-      <p className="bee-level">
-        <b>Degrau {Math.min(step + 1, BEE_STEPS.length)}: {level.title}</b>
-        {level.tip && <small>{level.tip}</small>}
-      </p>
+      <AskCard pic={word.emoji} label={`Degrau ${Math.min(step + 1, BEE_STEPS.length)} · ${level.title}`} title={word.pt} say={word.en}
+        sub={level.tip} />
 
-      <div className="bee-word">
-        <Pic value={word.emoji} className="bee-pic" />
-        <small>{word.pt}</small>
-      </div>
-      <SpeakButtons text={word.en} />
-
+      <AskWork label="Escreva o que ouviu">
       <motion.form onSubmit={submit} className="type-form" animate={check && !check.ok ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
         <input
           ref={input}
@@ -180,6 +172,7 @@ export default function SpellingBee({ onResult, extra }) {
           </motion.div>
         )}
       </AnimatePresence>
+      </AskWork>
     </div>
   )
 }

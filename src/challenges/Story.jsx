@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import SpeakButtons from '../components/SpeakButtons'
 import Pic from '../components/Pic'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
+import AskCard, { AskWork, AskEmoji } from '../components/AskCard'
 import { storyText } from '../data/stories'
 
 // Read the story panel by panel, with audio. Then the questions come.
@@ -14,16 +14,14 @@ export function StoryRead({ item: story, onResult }) {
   const last = i === story.panels.length - 1
   return (
     <div className="challenge story">
-      <h2 className="prompt">📖 {story.title}</h2>
+      <h2 className="prompt left">📖 {story.title}</h2>
       <div className="story-dots">
         {story.panels.map((_, k) => <span key={k} className={k <= i ? 'on' : ''} />)}
       </div>
       <AnimatePresence mode="wait">
-        <motion.div key={i} className="story-panel" initial={{ x: 80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -80, opacity: 0 }}>
-          <div className="story-scene">{p.emoji}</div>
-          <p className="story-line">{p.en}</p>
-          {showPt && <p className="story-pt">{p.pt}</p>}
-          <SpeakButtons text={p.en} />
+        <motion.div key={i} initial={{ x: 80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -80, opacity: 0 }}>
+          <AskCard media={<AskEmoji value={p.emoji} />} label={`Parte ${i + 1} de ${story.panels.length}`}
+            title={p.en} titleClass="ask-sentence" sub={showPt ? p.pt : null} say={p.en} />
         </motion.div>
       </AnimatePresence>
       <div className="story-actions">
@@ -52,13 +50,11 @@ export function StoryQuestion({ item, options, onResult }) {
   }
   return (
     <div className="challenge story">
-      <div className="story-strip" title={story.title}>
-        {story.panels.map((p, k) => <span key={k}>{p.emoji}</span>)}
-        <button className="link-btn ink" onClick={() => speak(storyText(story))}>🔊 Ouvir a história</button>
-      </div>
-      <h2 className="prompt">{q.q}</h2>
-      <SpeakButtons text={q.q} />
-      <p className="story-pt">{q.pt}</p>
+      <h2 className="prompt left">📖 {story.title}</h2>
+      <AskCard media={<AskEmoji value={story.panels[0].emoji} />}
+        label="Pergunta" title={q.q} titleClass="ask-sentence" sub={q.pt} say={q.q}
+        actions={<button className="ask-link" onClick={() => speak(storyText(story))}>📖 História</button>} />
+      <AskWork label="Escolha a resposta">
       <div className="grid-cards story-options">
         {options.map((o) => {
           const state = !done ? '' : o.en === q.answer ? 'right' : o.en === chosen ? 'wrong' : 'dim'
@@ -71,6 +67,7 @@ export function StoryQuestion({ item, options, onResult }) {
           )
         })}
       </div>
+      </AskWork>
     </div>
   )
 }

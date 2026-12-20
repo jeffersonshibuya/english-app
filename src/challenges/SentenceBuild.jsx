@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { motion, LayoutGroup } from 'framer-motion'
 import VerbScene from '../components/VerbScene'
+import AskCard, { AskWork, AskEmoji } from '../components/AskCard'
 import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
@@ -86,10 +87,11 @@ export default function SentenceBuild({ item, onResult }) {
 
   return (
     <div className="challenge">
-      <h2 className="prompt">Monte a frase</h2>
-      {item.stepTitle && <span className="grammar-step">{item.stepTitle}</span>}
-      {item.anim ? <VerbScene emoji={item.emoji} anim={item.anim} prop={item.prop} size={80} /> : <div className="big-pic gap-pic">{item.emoji}</div>}
-      <p className="hint">“{item.pt}”</p>
+      <h2 className="prompt left">Monte a frase</h2>
+      <AskCard
+        media={item.anim ? <div className="ask-scene"><VerbScene emoji={item.emoji} anim={item.anim} prop={item.prop} size={64} /></div> : <AskEmoji value={item.emoji} />}
+        label={item.stepTitle ?? 'Em português'} title={`“${item.pt}”`} titleClass="ask-sentence" sub={`${blocks.length} palavras em inglês`} />
+      <AskWork label="Arraste ou toque nas palavras">
       <LayoutGroup>
         <motion.div ref={lineRef} className={`sentence-line ${result ?? ''} ${over ? 'over' : ''}`} animate={result === 'wrong' ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
           {line.length === 0 && <span className="placeholder">arraste ou toque nas palavras</span>}
@@ -110,6 +112,7 @@ export default function SentenceBuild({ item, onResult }) {
             ))}
         </div>
       </LayoutGroup>
+      </AskWork>
       {!result && (
         <div className="check-bar">
           <button className="check-btn" disabled={line.length !== blocks.length} onClick={check}>Verificar</button>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import VerbScene from '../components/VerbScene'
+import AskCard, { AskWork } from '../components/AskCard'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 
@@ -21,8 +22,9 @@ export default function VerbPick({ item, options, onResult }) {
 
   return (
     <div className="challenge">
-      <h2 className="prompt">O que ele está fazendo?</h2>
-      <VerbScene emoji={item.emoji} anim={item.anim} prop={item.prop} />
+      <h2 className="prompt left">O que ele está fazendo?</h2>
+      <AskCard media={<div className="ask-scene"><VerbScene emoji={item.emoji} anim={item.anim} prop={item.prop} size={64} /></div>} label="Olhe a cena" title="Qual é a ação?" sub="Escolha o verbo em inglês" />
+      <AskWork label="Escolha o verbo">
       <div className="grid-words">
         {options.map((opt, i) => {
           const state = !done ? '' : opt.en === item.en ? 'right' : opt.en === chosen ? 'wrong' : 'dim'
@@ -42,6 +44,7 @@ export default function VerbPick({ item, options, onResult }) {
           )
         })}
       </div>
+      </AskWork>
     </div>
   )
 }

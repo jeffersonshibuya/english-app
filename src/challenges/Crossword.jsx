@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import Pic from '../components/Pic'
-import LetterCounter, { letters } from '../components/LetterCounter'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
+import AskCard, { AskWork } from '../components/AskCard'
 
 // Builds a small crossword: each new word must cross a word already placed.
 export function layout(words) {
@@ -109,8 +109,14 @@ export default function Crossword({ items, onResult }) {
 
   return (
     <div className="challenge">
-      <h2 className="prompt">Cruzadinha ✏️</h2>
-      <div className="cw-layout">
+      <h2 className="prompt left">Cruzadinha ✏️</h2>
+      {current && !solved.includes(current.w) ? (
+        <AskCard pic={byWord[current.w].emoji} label={`Pista ${current.num} ${current.dir === 'across' ? '→' : '↓'} · em inglês`} title={byWord[current.w].pt} sub={`${current.w.length} letras`} />
+      ) : (
+        <AskCard media={<span className="ask-pic ask-emoji" aria-hidden="true">✏️</span>} label="Cruzadinha" title="Toque numa pista" sub={`${solved.length}/${data.entries.length} palavras`} />
+      )}
+      <AskWork label="">
+      <div className="cw-layout" style={{ '--rows': data.rows }}>
         <div className="cw-grid" style={{ gridTemplateColumns: `repeat(${data.cols}, var(--cw))`, gridTemplateRows: `repeat(${data.rows}, var(--cw))` }}>
           {Array.from({ length: data.rows * data.cols }, (_, i) => {
             const r = Math.floor(i / data.cols), c = i % data.cols
@@ -137,14 +143,14 @@ export default function Crossword({ items, onResult }) {
       </div>
       {current && !solved.includes(current.w) && (
         <>
-          <LetterCounter typed={letters(value)} total={current.w.length} />
-          <motion.form key={shake} onSubmit={submit} className="type-form" animate={shake ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
+          <motion.form key={shake} onSubmit={submit} className="type-form cw-form" animate={shake ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
             <input ref={input} className="type-input" value={value} onChange={(e) => setValue(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={14}
               placeholder={`${current.num} ${current.dir === 'across' ? '→' : '↓'} em inglês`} />
             <motion.button className="check-btn inline" whileTap={{ scale: 0.96 }} disabled={!value.trim()}>Verificar</motion.button>
           </motion.form>
         </>
       )}
+      </AskWork>
     </div>
   )
 }

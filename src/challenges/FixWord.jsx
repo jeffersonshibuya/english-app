@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import Pic from '../components/Pic'
+import AskCard, { AskWork } from '../components/AskCard'
 import LetterCounter, { letters } from '../components/LetterCounter'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
@@ -59,14 +59,9 @@ export default function FixWord({ item, onResult }) {
 
   return (
     <div className="challenge">
-      <h2 className="prompt">Ache o erro! 🔍</h2>
-      <motion.div className="big-pic" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring' }}>
-        <Pic value={item.emoji} className="big-pic-inner" />
-      </motion.div>
-      <motion.div className="wrong-word" initial={{ rotate: -3 }} animate={{ rotate: [-3, 3, -3] }} transition={{ repeat: Infinity, duration: 2 }}>
-        {wrong}
-      </motion.div>
-      <p className="hint">Essa palavra está escrita errado. Escreva do jeito certo:</p>
+      <h2 className="prompt left">Ache o erro! 🔍</h2>
+      <AskCard pic={item.emoji} label="Está escrito errado" title={wrong} titleClass="ask-wrong" sub={`Em português: ${item.pt}`} />
+      <AskWork label="Escreva do jeito certo">
       <LetterCounter typed={letters(value)} total={letters(word)} />
       <motion.form onSubmit={submit} className="type-form" animate={result === 'wrong' ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
         <input
@@ -87,6 +82,7 @@ export default function FixWord({ item, onResult }) {
           </div>
         )}
       </motion.form>
+      </AskWork>
     </div>
   )
 }

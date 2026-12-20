@@ -4,6 +4,7 @@ import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { gapFull } from '../data/worlds'
+import AskCard, { AskWork, AskEmoji } from '../components/AskCard'
 
 // Pick the missing word. After answering, the full sentence is spoken.
 export default function GapPick({ item, onResult }) {
@@ -24,16 +25,15 @@ export default function GapPick({ item, onResult }) {
 
   return (
     <div className="challenge">
-      <h2 className="prompt">Complete a frase</h2>
-      <motion.div className="big-pic gap-pic" initial={{ scale: 0 }} animate={{ scale: 1, y: [0, -8, 0] }} transition={{ type: 'spring' }}>
-        {item.emoji}
-      </motion.div>
+      <h2 className="prompt left">Complete a frase</h2>
+      <AskCard media={<AskEmoji value={item.emoji} />} label="Em português" title={`“${item.pt}”`} titleClass="ask-sentence">
       <motion.div className="gap-sentence" animate={done && chosen !== item.answer ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
         {before}
         <span className={`gap-blank ${done ? (chosen === item.answer ? 'right' : 'wrong') : ''}`}>{done ? item.answer : '?'}</span>
         {after}
       </motion.div>
-      <p className="hint">“{item.pt}”</p>
+      </AskCard>
+      <AskWork label="Escolha a palavra">
       <div className="gap-options">
         {options.map((opt, i) => {
           const state = !done ? '' : opt === item.answer ? 'right' : opt === chosen ? 'wrong' : 'dim'
@@ -53,6 +53,7 @@ export default function GapPick({ item, onResult }) {
           )
         })}
       </div>
+      </AskWork>
     </div>
   )
 }

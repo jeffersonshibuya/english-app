@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Pic from '../components/Pic'
 import { speakDialogue } from '../lib/speech'
 import { sfx } from '../lib/sfx'
+import AskCard, { AskWork } from '../components/AskCard'
 
 const withVoice = (d) => d.lines.map((l) => ({ ...l, voice: (l.s === 'a' ? d.a : d.b).voice }))
 
@@ -53,8 +54,9 @@ export function DialogueListen({ item: d, onResult }) {
   const ready = canGo || plays > 0
   return (
     <div className="challenge dialogue">
-      <h2 className="prompt">🎧 {d.title}</h2>
-      <p className="hint">Ouça a conversa com atenção. Depois vêm as perguntas!</p>
+      <h2 className="prompt left">🎧 {d.title}</h2>
+      <AskCard media={<span className="ask-pic ask-emoji" aria-hidden="true">🎧</span>} label={d.place} title="Ouça a conversa com atenção" titleClass="ask-sentence" sub="Depois vêm as perguntas!" />
+      <AskWork label="">
       <div className="dlg-stage">
         <Speaker p={d.a} side="left" talking={speaking === 'a'} />
         <span className="dlg-place">{d.place}</span>
@@ -95,6 +97,7 @@ export function DialogueListen({ item: d, onResult }) {
           </motion.button>
         </div>
       )}
+      </AskWork>
     </div>
   )
 }
@@ -116,14 +119,10 @@ export function DialogueQuestion({ item, options, onResult }) {
   }
   return (
     <div className="challenge dialogue">
-      <div className="dlg-mini">
-        <span className={speaking === 'a' ? 'talking' : ''}>{d.a.emoji}</span>
-        <span>{d.place}</span>
-        <span className={speaking === 'b' ? 'talking' : ''}>{d.b.emoji}</span>
-        <button className="link-btn ink" onClick={() => play()}>🔊 Ouvir a conversa</button>
-      </div>
-      <h2 className="prompt">{q.q}</h2>
-      <p className="story-pt">{q.pt}</p>
+      <h2 className="prompt left">🎧 {d.title}</h2>
+      <AskCard media={<span className="ask-pic ask-duo" aria-hidden="true"><span className={speaking === 'a' ? 'talking' : ''}>{d.a.emoji}</span><span className={speaking === 'b' ? 'talking' : ''}>{d.b.emoji}</span></span>}
+        label={`Pergunta · ${d.place}`} title={q.q} titleClass="ask-sentence" sub={q.pt} onListen={() => play()} listenLabel="Ouvir a conversa" />
+      <AskWork label="Escolha a resposta">
       <div className="grid-cards story-options">
         {options.map((o) => {
           const state = !done ? '' : o.en === q.answer ? 'right' : o.en === chosen ? 'wrong' : 'dim'
@@ -135,6 +134,7 @@ export function DialogueQuestion({ item, options, onResult }) {
           )
         })}
       </div>
+      </AskWork>
     </div>
   )
 }

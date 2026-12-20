@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti'
 import Pic from '../components/Pic'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
+import AskCard, { AskWork } from '../components/AskCard'
 import { sample, shuffle } from '../lib/util'
 import { CATEGORIES, RUSH_WORDS, RUSH_MODES, RUSH_SECONDS } from '../data/arcade'
 import './arcade.css'
@@ -109,8 +110,9 @@ export default function TimeRush({ onResult, extra }) {
   if (phase === 'menu') {
     return (
       <div className="challenge arcade">
-        <h2 className="prompt">⏱️ Corrida contra o tempo</h2>
-        <p className="hint">{RUSH_SECONDS} segundos. Acertos seguidos multiplicam os pontos!</p>
+        <h2 className="prompt left">⏱️ Corrida contra o tempo</h2>
+        <AskCard media={<span className="ask-pic ask-emoji" aria-hidden="true">⏱️</span>} label="Corrida" title={`${RUSH_SECONDS} segundos`} sub="Acertos seguidos multiplicam os pontos!" />
+        <AskWork label="Escolha o modo">
         <div className="rush-modes">
           {RUSH_MODES.map((m, i) => (
             <motion.button key={m.id} className="rush-mode" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.08 }} whileTap={{ scale: 0.95 }} onClick={() => start(m.id)}>
@@ -123,6 +125,7 @@ export default function TimeRush({ onResult, extra }) {
             </motion.button>
           ))}
         </div>
+        </AskWork>
       </div>
     )
   }

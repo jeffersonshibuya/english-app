@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import SpeakButtons from '../components/SpeakButtons'
-import Pic from '../components/Pic'
+import AskCard, { AskWork } from '../components/AskCard'
 import { PATTERNS } from '../data/phonics'
 import { sfx } from '../lib/sfx'
 import { shuffle } from '../lib/util'
@@ -24,14 +23,15 @@ export default function Phonics({ item, onResult }) {
   }
   return (
     <div className="challenge">
-      <h2 className="prompt">Que letras fazem o som que falta?</h2>
-      <Pic value={item.emoji} className="pic big-pic" />
-      <SpeakButtons text={item.en} />
+      <h2 className="prompt left">Que letras fazem o som que falta?</h2>
+      <AskCard pic={item.emoji} label="Ouça a palavra" say={item.en}>
       <div className="phonics-word">
         {before}
         <span className={`phonics-gap ${done ? (chosen === item.pat ? 'right' : 'wrong') : ''}`}>{done ? item.pat : '\u00a0\u00a0\u00a0'}</span>
         {after}
       </div>
+      </AskCard>
+      <AskWork label="Escolha o som">
       <div className="phonics-options">
         {options.map((o) => (
           <motion.button key={o} className={`card phonics-opt ${done ? (o === item.pat ? 'right' : o === chosen ? 'wrong' : 'dim') : ''}`} whileTap={!done ? { scale: 0.9 } : {}} onClick={() => choose(o)}>
@@ -40,6 +40,7 @@ export default function Phonics({ item, onResult }) {
           </motion.button>
         ))}
       </div>
+      </AskWork>
     </div>
   )
 }
