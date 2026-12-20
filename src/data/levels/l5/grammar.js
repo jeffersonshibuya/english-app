@@ -1,0 +1,120 @@
+// Level 5 "Montar frases" ladder: plans and predictions, superlatives, advice and rules,
+// object pronouns, and if... will / opinions with because.
+import { B, C } from '../kit.js'
+
+export const GRAMMAR = [
+  {
+    id: 'l5g1',
+    title: 'Going to (planos)',
+    icon: '🗓️',
+    build: [
+      B('Next year I am going to visit my grandma.', 'Ano que vem eu vou visitar a minha avó.', '👵'),
+      B('We are going to clean the beach on Saturday.', 'Nós vamos limpar a praia no sábado.', '🏖️'),
+      B('She is going to learn Japanese.', 'Ela vai aprender japonês.', '🇯🇵'),
+      B('Are you going to play soccer after school?', 'Você vai jogar futebol depois da escola?', '⚽'),
+      B("I'm not going to watch TV tonight.", 'Eu não vou assistir TV hoje à noite.', '📺'),
+      B('What are you going to do this weekend?', 'O que você vai fazer neste fim de semana?', '🤔'),
+    ],
+    choose: [
+      C('They are ___ to travel to Canada.', 'going', ['going', 'go', 'gonna'], 'Eles vão viajar para o Canadá.', '🇨🇦'),
+      C('My brother ___ going to cook dinner.', 'is', ['is', 'are', 'am'], 'Meu irmão vai fazer o jantar.', '🍳'),
+      C('I am going ___ read a new book.', 'to', ['to', 'for', 'at'], 'Eu vou ler um livro novo.', '📖'),
+      C('___ you going to visit the museum?', 'Are', ['Are', 'Do', 'Is'], 'Você vai visitar o museu?', '🏛️'),
+    ],
+  },
+  {
+    id: 'l5g2',
+    title: "Will / Won't (previsões e promessas)",
+    icon: '🔮',
+    build: [
+      B('I think it will be sunny tomorrow.', 'Eu acho que vai fazer sol amanhã.', '☀️'),
+      B('Robots will help us at home.', 'Os robôs vão nos ajudar em casa.', '🤖'),
+      B("Don't worry. I will help you.", 'Não se preocupe. Eu vou te ajudar.', '🤝'),
+      B("It won't rain today.", 'Não vai chover hoje.', '🌂'),
+      B('Will people live on the moon?', 'As pessoas vão morar na Lua?', '🌙'),
+      B('I promise I will clean my room.', 'Eu prometo que vou arrumar o meu quarto.', '🧹'),
+    ],
+    choose: [
+      C('I think you ___ love this movie.', 'will', ['will', 'are', 'do'], 'Eu acho que você vai adorar este filme.', '🎬'),
+      C('She will ___ a great doctor one day.', 'be', ['be', 'is', 'being'], 'Ela vai ser uma ótima médica um dia.', '🩺'),
+      C("Don't run! You ___ fall.", 'will', ['will', 'are', 'do'], 'Não corra! Você vai cair.', '🏃'),
+      C('The bag is heavy. I ___ carry it for you.', "'ll", ["'ll", "'m", "'re"], 'A sacola está pesada. Eu carrego para você.', '🛍️'),
+    ],
+  },
+  {
+    id: 'l5g3',
+    title: 'The biggest · the most beautiful',
+    icon: '🏆',
+    build: [
+      B('The blue whale is the biggest animal in the world.', 'A baleia-azul é o maior animal do mundo.', '🐋'),
+      B('This is the most beautiful beach in Brazil.', 'Esta é a praia mais bonita do Brasil.', '🏝️'),
+      B('My grandpa is the oldest person in my family.', 'Meu avô é a pessoa mais velha da minha família.', '👴'),
+      B('Today is the best day of my life!', 'Hoje é o melhor dia da minha vida!', '🎉'),
+      B('Which is the hottest planet?', 'Qual é o planeta mais quente?', '🪐'),
+      B('That was the worst movie ever!', 'Aquele foi o pior filme de todos!', '🙈'),
+    ],
+    choose: [
+      C('A cheetah is the ___ animal on land.', 'fastest', ['fastest', 'faster', 'most fast'], 'O guepardo é o animal mais rápido em terra.', '🐆'),
+      C('This is the ___ interesting book in the library.', 'most', ['most', 'more', 'best'], 'Este é o livro mais interessante da biblioteca.', '📚'),
+      C('My mom makes the ___ cake in the world.', 'best', ['best', 'goodest', 'most good'], 'Minha mãe faz o melhor bolo do mundo.', '🍰'),
+      C('An elephant is ___ than a horse.', 'bigger', ['bigger', 'biggest', 'more big'], 'Um elefante é maior que um cavalo.', '🐘'),
+    ],
+  },
+  {
+    id: 'l5g4',
+    title: 'Should · must · have to',
+    icon: '📏',
+    build: [
+      B('You should drink more water.', 'Você deveria beber mais água.', '💧'),
+      B("You shouldn't eat too much candy.", 'Você não deveria comer doce demais.', '🍬'),
+      B('We must wear a helmet on a bike.', 'Nós precisamos usar capacete na bicicleta.', '⛑️'),
+      B("You mustn't swim alone in the sea.", 'Você não pode nadar sozinho no mar.', '🌊'),
+      B('I have to finish my homework first.', 'Eu tenho que terminar a minha lição primeiro.', '📝'),
+      B("We don't have to go to school on Sunday.", 'Nós não precisamos ir à escola no domingo.', '🛌'),
+    ],
+    choose: [
+      C('You ___ go to bed early. You look tired.', 'should', ['should', 'should to', 'shoulds'], 'Você deveria ir dormir cedo. Você parece cansado.', '😴'),
+      C('Students ___ run in the halls. It is a rule.', "mustn't", ["mustn't", "don't must", "haven't"], 'Os alunos não podem correr nos corredores. É uma regra.', '🚫'),
+      C('My sister ___ to wear glasses to read.', 'has', ['has', 'have', 'must'], 'Minha irmã tem que usar óculos para ler.', '👓'),
+      C('You ___ bring food. We have a lot!', "don't have to", ["don't have to", "mustn't", "doesn't have to"], 'Você não precisa trazer comida. Temos bastante!', '🧺'),
+    ],
+  },
+  {
+    id: 'l5g5',
+    title: 'Me, him, her, us, them',
+    icon: '👉',
+    build: [
+      B('Can you help me, please?', 'Você pode me ajudar, por favor?', '🙋'),
+      B('I see Ben every day. I like him.', 'Eu vejo o Ben todo dia. Eu gosto dele.', '👦'),
+      B('Lily is here. Let\'s call her.', 'A Lily está aqui. Vamos chamar ela.', '👧'),
+      B('Grandma visits us on Sundays.', 'A vovó visita a gente aos domingos.', '👵'),
+      B('These cookies are great. I love them!', 'Estes biscoitos são ótimos. Eu adoro eles!', '🍪'),
+      B('Our teacher gave us a big smile.', 'Nossa professora deu um grande sorriso para nós.', '😊'),
+    ],
+    choose: [
+      C('Where is Dad? I can\'t see ___.', 'him', ['him', 'he', 'his'], 'Onde está o papai? Não consigo ver ele.', '👨'),
+      C('My friends are coming. Let\'s wait for ___.', 'them', ['them', 'they', 'their'], 'Meus amigos estão vindo. Vamos esperar por eles.', '👫'),
+      C('Mom made a cake for ___. Thanks, Mom!', 'us', ['us', 'we', 'our'], 'A mamãe fez um bolo para nós. Obrigado, mamãe!', '🎂'),
+      C('That is my aunt. Do you know ___?', 'her', ['her', 'she', 'hers'], 'Aquela é a minha tia. Você conhece ela?', '👩'),
+    ],
+  },
+  {
+    id: 'l5g6',
+    title: 'If... will · I think... because',
+    icon: '💭',
+    build: [
+      B('If it rains, we will stay home.', 'Se chover, nós vamos ficar em casa.', '🌧️'),
+      B('If you study, you will pass the test.', 'Se você estudar, você vai passar na prova.', '📚'),
+      B('I will be happy if you come to my party.', 'Eu vou ficar feliz se você vier à minha festa.', '🎈'),
+      B('I think summer is the best season.', 'Eu acho que o verão é a melhor estação.', '☀️'),
+      B('I like dogs because they are friendly.', 'Eu gosto de cachorros porque eles são amigáveis.', '🐶'),
+      B("I don't think it will snow in Brazil.", 'Eu não acho que vai nevar no Brasil.', '❄️'),
+    ],
+    choose: [
+      C('If it is sunny, we ___ go to the beach.', 'will', ['will', 'are', 'did'], 'Se fizer sol, nós vamos à praia.', '🏖️'),
+      C('If you ___ late, you will miss the bus.', 'are', ['are', 'will be', 'be'], 'Se você se atrasar, você vai perder o ônibus.', '🚌'),
+      C('I love math ___ it is like a puzzle.', 'because', ['because', 'but', 'or'], 'Eu amo matemática porque é como um quebra-cabeça.', '🧩'),
+      C('What do you ___ about this song? I love it!', 'think', ['think', 'thinks', 'thinking'], 'O que você acha desta música? Eu adoro!', '🎵'),
+    ],
+  },
+]

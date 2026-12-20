@@ -76,7 +76,8 @@ export function sixLessons({ id, words1, words2, gaps, sentences, review, titles
   const all = [...words1, ...words2]
   const t = { w1: 'Palavras 1', w2: 'Palavras 2', gr: 'Gramática', sp: 'Soletrando', fr: 'Frases', ch: 'Desafio', ...titles }
   const ic = { w1: '📗', w2: '📘', gr: '🧩', sp: '✏️', fr: '💬', ch: '🏆', ...icons }
-  const wordPlan = (first) => (verbs && words1.some((x) => x.anim)
+  // verbs: lesson 1 (words1, with anim) uses the "watch the animation" plan
+  const wordPlan = (first) => (first && verbs && words1.some((x) => x.anim)
     ? ['verb', 'listen', 'verb', 'tiles', 'verb', 'complete', 'fix', 'verb']
     : first
     ? ['listen', 'listen', 'tiles', 'memory', 'complete', 'listen', 'tiles', 'fix']

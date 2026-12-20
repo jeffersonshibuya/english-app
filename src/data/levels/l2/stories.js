@@ -1,0 +1,151 @@
+// Level 2 stories: one per place (story.world = place id), 5-6 panels, 3 questions.
+import { P, Q, O } from '../kit.js'
+
+export const STORIES = [
+  {
+    id: 'l2-s-park', world: 'l2-park', emoji: '🏁', title: 'The Big Race', pt: 'A Grande Corrida',
+    panels: [
+      P('🌳🏃‍♀️', 'Lily runs in the park every morning.', 'A Lily corre no parque toda manhã.'),
+      P('📅🏁', 'On Saturday, there is a big race.', 'No sábado, tem uma corrida grande.'),
+      P('👧👦', 'Her friend Ben runs in the race too.', 'O amigo dela, o Ben, também corre na corrida.'),
+      P('💧🤝', 'Ben drops his water bottle. Lily stops and helps him.', 'O Ben deixa cair a garrafa de água. A Lily para e ajuda ele.'),
+      P('🏁👏', 'They finish the race together. Everybody claps!', 'Eles terminam a corrida juntos. Todo mundo aplaude!'),
+    ],
+    questions: [
+      Q('When does Lily run in the park?', 'Quando a Lily corre no parque?', 'every morning',
+        [O('every morning', '🌅'), O('every night', '🌙'), O('never', '🚫')]),
+      Q('When is the big race?', 'Quando é a corrida grande?', 'on Saturday',
+        [O('on Saturday', '📅'), O('on Monday', '🗓️'), O('on Wednesday', '📆')]),
+      Q('What does Lily do when Ben drops his bottle?', 'O que a Lily faz quando o Ben deixa cair a garrafa?', 'she helps him',
+        [O('she helps him', '🤝'), O('she runs away', '🏃‍♀️'), O('she sleeps', '😴')]),
+    ],
+  },
+  {
+    id: 'l2-s-library', world: 'l2-library', emoji: '🗺️', title: 'The Secret Map', pt: 'O Mapa Secreto',
+    panels: [
+      P('📚👦', 'Ben goes to the library every Friday.', 'O Ben vai à biblioteca toda sexta.'),
+      P('📘🗺️', 'Today he finds an old map in a big book.', 'Hoje ele encontra um mapa antigo num livro grande.'),
+      P('🗺️❓', 'The map says: "Look behind the blue shelf."', 'O mapa diz: "Olhe atrás da estante azul."'),
+      P('🔍📦', 'Behind the shelf, there is a little box.', 'Atrás da estante, tem uma caixinha.'),
+      P('📦💥', 'Inside the box, there is a funny comic.', 'Dentro da caixa, tem um gibi engraçado.'),
+      P('😂🏠', 'Ben borrows the comic and reads it at home.', 'O Ben pega o gibi emprestado e lê em casa.'),
+    ],
+    questions: [
+      Q('When does Ben go to the library?', 'Quando o Ben vai à biblioteca?', 'every Friday',
+        [O('every Friday', '📅'), O('every Sunday', '🌞'), O('never', '🚫')]),
+      Q('Where is the box?', 'Onde está a caixa?', 'behind the shelf',
+        [O('behind the shelf', '📚'), O('under the table', '🪑'), O('in the backpack', '🎒')]),
+      Q('What is in the box?', 'O que tem na caixa?', 'a comic',
+        [O('a comic', '💥'), O('a cake', '🍰'), O('a cat', '🐱')]),
+    ],
+  },
+  {
+    id: 'l2-s-restaurant', world: 'l2-restaurant', emoji: '🥞', title: 'Pancake Sunday', pt: 'Domingo de Panqueca',
+    panels: [
+      P('👨‍👩‍👧🍽️', "Lily's family eats at a restaurant on Sundays.", 'A família da Lily come num restaurante aos domingos.'),
+      P('📋🤔', "Lily reads the menu. She doesn't want soup.", 'A Lily lê o cardápio. Ela não quer sopa.'),
+      P('👨🍝', 'Her dad always orders pasta.', 'O pai dela sempre pede macarrão.'),
+      P('👩🥗', 'Her mom usually eats a big salad.', 'A mãe dela geralmente come uma salada grande.'),
+      P('👧🥞', 'Lily orders pancakes for lunch. Everybody laughs!', 'A Lily pede panquecas no almoço. Todo mundo ri!'),
+    ],
+    questions: [
+      Q('When does the family eat at the restaurant?', 'Quando a família come no restaurante?', 'on Sundays',
+        [O('on Sundays', '🌞'), O('on Mondays', '📅'), O('every day', '🔁')]),
+      Q('What does Dad always order?', 'O que o pai sempre pede?', 'pasta',
+        [O('pasta', '🍝'), O('soup', '🍲'), O('salad', '🥗')]),
+      Q('What does Lily order?', 'O que a Lily pede?', 'pancakes',
+        [O('pancakes', '🥞'), O('soup', '🍲'), O('chicken', '🍗')]),
+    ],
+  },
+  {
+    id: 'l2-s-hospital', world: 'l2-hospital', emoji: '👩‍⚕️', title: 'A Day with Nurse Ana', pt: 'Um Dia com a Enfermeira Ana',
+    panels: [
+      P('🏥👩‍⚕️', 'Ana is a nurse. She works at the hospital.', 'A Ana é enfermeira. Ela trabalha no hospital.'),
+      P('⏰🌅', "She starts work at seven o'clock.", 'Ela começa a trabalhar às sete horas.'),
+      P('👦🤧', 'A boy has a cold. He sneezes a lot.', 'Um menino está resfriado. Ele espirra muito.'),
+      P('💊💧', 'Ana gives him medicine and a cup of water.', 'A Ana dá para ele um remédio e um copo de água.'),
+      P('🧼✋', 'She always washes her hands.', 'Ela sempre lava as mãos.'),
+      P('🏠😊', 'At night, she goes home. She is tired but happy.', 'À noite, ela vai para casa. Ela está cansada, mas feliz.'),
+    ],
+    questions: [
+      Q('Where does Ana work?', 'Onde a Ana trabalha?', 'at the hospital',
+        [O('at the hospital', '🏥'), O('at school', '🏫'), O('on a farm', '🚜')]),
+      Q('What time does she start work?', 'Que horas ela começa a trabalhar?', "at seven o'clock",
+        [O("at seven o'clock", '🕖'), O("at nine o'clock", '🕘'), O('at noon', '🕛')]),
+      Q('What does the boy do a lot?', 'O que o menino faz muito?', 'sneeze',
+        [O('sneeze', '🤧'), O('sing', '🎤'), O('laugh', '😂')]),
+    ],
+  },
+  {
+    id: 'l2-s-farm', world: 'l2-farm', emoji: '🐐', title: 'Where Is Pepper?', pt: 'Cadê a Pepper?',
+    panels: [
+      P('🚜🧑‍🌾', 'Mr. Brown has a farm with many animals.', 'O Sr. Brown tem uma fazenda com muitos animais.'),
+      P('🛖❓', 'One morning, Pepper the goat is not in the barn.', 'Uma manhã, a cabra Pepper não está no celeiro.'),
+      P('🐷🔍', "Is she behind the pigs? No, she isn't.", 'Ela está atrás dos porcos? Não, não está.'),
+      P('🌽🔍', 'Is she between the corn plants? No!', 'Ela está entre os pés de milho? Não!'),
+      P('🚜🐐', 'Pepper is on the tractor! She loves the sun up there.', 'A Pepper está em cima do trator! Ela adora o sol lá em cima.'),
+    ],
+    questions: [
+      Q('Who is Pepper?', 'Quem é a Pepper?', 'a goat',
+        [O('a goat', '🐐'), O('a pig', '🐷'), O('a hen', '🐔')]),
+      Q('Where is Pepper at the end?', 'Onde a Pepper está no final?', 'on the tractor',
+        [O('on the tractor', '🚜'), O('in the barn', '🛖'), O('behind the pigs', '🐷')]),
+      Q('Who has the farm?', 'Quem tem a fazenda?', 'Mr. Brown',
+        [O('Mr. Brown', '🧑‍🌾'), O('Ben', '👦'), O('Lily', '👧')]),
+    ],
+  },
+  {
+    id: 'l2-s-beach', world: 'l2-beach', emoji: '🏖️', title: 'A Day at the Beach', pt: 'Um Dia na Praia',
+    panels: [
+      P('🚗🏖️', "Ben's family goes to the beach at eight o'clock.", 'A família do Ben vai à praia às oito horas.'),
+      P('🧴😎', 'Mom puts sunscreen on Ben and his sister.', 'A mãe passa protetor solar no Ben e na irmã dele.'),
+      P('🏰🪣', 'Ben and his sister build a big sand castle.', 'O Ben e a irmã dele constroem um castelo de areia grande.'),
+      P('🦀🏰', 'Now a little crab lives next to the castle!', 'Agora um caranguejinho mora ao lado do castelo!'),
+      P('🕟🚗', 'At half past four, they go home. What a great day!', 'Às quatro e meia, eles vão para casa. Que dia ótimo!'),
+    ],
+    questions: [
+      Q('What time do they go to the beach?', 'Que horas eles vão à praia?', "at eight o'clock",
+        [O("at eight o'clock", '🕗'), O("at ten o'clock", '🕙'), O('at half past four', '🕟')]),
+      Q('What do they build?', 'O que eles constroem?', 'a sand castle',
+        [O('a sand castle', '🏰'), O('a boat', '⛵'), O('a house', '🏠')]),
+      Q('Who lives next to the castle?', 'Quem mora ao lado do castelo?', 'a crab',
+        [O('a crab', '🦀'), O('a fish', '🐟'), O('an octopus', '🐙')]),
+    ],
+  },
+  {
+    id: 'l2-s-hobbies', world: 'l2-hobbies', emoji: '🎸', title: 'The Family Band', pt: 'A Banda da Família',
+    panels: [
+      P('👨‍👩‍👦🎶', 'The Garcia family loves music.', 'A família Garcia ama música.'),
+      P('👨🎸', 'Dad plays the guitar every night.', 'O pai toca violão toda noite.'),
+      P('👩🎹', 'Mom plays the piano. Her piano is very old.', 'A mãe toca piano. O piano dela é muito antigo.'),
+      P('👦🥁', "Leo doesn't play the guitar. He plays the drums!", 'O Leo não toca violão. Ele toca bateria!'),
+      P('👵🎤', 'On Sundays, they play for Grandma. She sings with them.', 'Aos domingos, eles tocam para a vovó. Ela canta com eles.'),
+    ],
+    questions: [
+      Q('What does Dad play?', 'O que o pai toca?', 'the guitar',
+        [O('the guitar', '🎸'), O('the piano', '🎹'), O('the drums', '🥁')]),
+      Q('What does Leo play?', 'O que o Leo toca?', 'the drums',
+        [O('the guitar', '🎸'), O('the piano', '🎹'), O('the drums', '🥁')]),
+      Q('When do they play for Grandma?', 'Quando eles tocam para a vovó?', 'on Sundays',
+        [O('on Sundays', '🌞'), O('on Fridays', '📅'), O('every morning', '🌅')]),
+    ],
+  },
+  {
+    id: 'l2-s-petshop', world: 'l2-petshop', emoji: '🐢', title: 'A New Friend', pt: 'Um Novo Amigo',
+    panels: [
+      P('🏪🐾', 'Lily and her dad go to the pet shop.', 'A Lily e o pai dela vão ao pet shop.'),
+      P('🐹🦜🐠', 'There are hamsters, parrots, and fish.', 'Tem hamsters, papagaios e peixes.'),
+      P('🐢👀', 'A small turtle looks at Lily. She loves it!', 'Uma tartaruguinha olha para a Lily. Ela adora!'),
+      P('🥬🐢', "Turtles eat vegetables. They don't eat candy.", 'Tartarugas comem verduras. Elas não comem doce.'),
+      P('🏠🐢', "Now the turtle lives in Lily's room. Its name is Speedy!", 'Agora a tartaruga mora no quarto da Lily. O nome dela é Speedy!'),
+    ],
+    questions: [
+      Q('Where do Lily and her dad go?', 'Aonde a Lily e o pai dela vão?', 'to the pet shop',
+        [O('to the pet shop', '🐾'), O('to the beach', '🏖️'), O('to the farm', '🚜')]),
+      Q('What pet does Lily get?', 'Que bicho de estimação a Lily ganha?', 'a turtle',
+        [O('a turtle', '🐢'), O('a parrot', '🦜'), O('a hamster', '🐹')]),
+      Q('What do turtles eat?', 'O que as tartarugas comem?', 'vegetables',
+        [O('vegetables', '🥬'), O('candy', '🍬'), O('pizza', '🍕')]),
+    ],
+  },
+]
