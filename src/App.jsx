@@ -6,6 +6,8 @@ import WorldMap, { worldUnlocked, TopBar, TabBar } from './components/WorldMap'
 import Journey from './components/Journey'
 import { INDEX, levelById } from './data/levels/index.js'
 import { currentLevel, examState, applyExam } from './lib/levels'
+import { addWish } from './lib/wishes'
+import { askTrade, askHome } from './lib/asks'
 import LevelsScreen from './components/LevelsScreen'
 import ExamEnd from './components/ExamEnd'
 import DifficultyProvider from './components/DifficultyProvider'
@@ -137,13 +139,6 @@ export default function App() {
   }
   const missionDone = profile?.missions?.includes(today())
   const rewards = state.settings.rewards ?? DEFAULT_REWARDS
-  const redeem = (r) =>
-    updateProfile((p) => {
-      const np = { ...p, points: (p.points ?? 0) - r.cost, redeemed: [...(p.redeemed ?? []), { uid: crypto.randomUUID?.() ?? `${r.id}-${Date.now()}`, id: r.id, emoji: r.emoji, name: r.name, cost: r.cost, date: new Date().toISOString() }] }
-      const earned = earnedMedals(np)
-      return { ...np, medals: [...np.medals, ...earned.filter((m) => !np.medals.includes(m))] }
-    })
-
   // Weekly report: each answer, and the minutes actually played (see src/lib/activity.js).
   const onAnswer = useCallback((kind, word, ok) => setState((s) => ({ ...s, profiles: s.profiles.map((x) => (x.id === s.activeId ? recordAnswer(x, kind, word, ok) : x)) })), [])
   const playing = Boolean(state.activeId) && screen !== 'profiles' && screen !== 'parents'
@@ -342,14 +337,13 @@ export default function App() {
           stories={lv.stories.filter((st) => { const wi = WORLDS.findIndex((w) => w.id === st.world); return wi >= 0 && (profile.stars[WORLDS[wi].levels[2].id] ?? 0) > 0 })}
           storiesDone={profile.stories ?? []} onStory={(st) => playStory(st, 'games')}
           home={homeMission(profile.id, today(), lv.homeMissions?.length ? lv.homeMissions : HOME_MISSIONS)} level={lv} homeDone={profile.homeDays?.includes(today())}
-          onHomeDone={() => updateProfile((p) => p.homeDays?.includes(today()) ? p : { ...p, homeDays: [...(p.homeDays ?? []), today()].slice(-60), points: (p.points ?? 0) + RULES.home, pointsTotal: (p.pointsTotal ?? 0) + RULES.home })}
+          homeAsk={profile.asks?.[`home-${today()}`]} onHomeAsk={(home) => updateProfile((p) => askHome(p, today(), home))}
           onPuzzle={() => setScreen('puzzle')} puzzleInfo={`${puzzleState(profile, gameWorld).placed.length}/${PIECES} peças`} />
       )
     if (screen === 'prizes')
       return (
-        <Prizes profile={profile} rewards={rewards} onRedeem={redeem} tabs={tabs} profiles={state.profiles} family={state.settings.family ?? DEFAULT_FAMILY}
-          onSaveFamily={(f) => setState((s) => ({ ...s, settings: { ...s.settings, family: f } }))} onBack={() => setScreen('journey')}
-          onSaveRewards={(l) => setState((s) => ({ ...s, settings: { ...s.settings, rewards: l } }))} />
+        <Prizes profile={profile} rewards={rewards} onRedeem={(r) => updateProfile((p) => askTrade(p, r))} onWish={(w) => updateProfile((p) => addWish(p, w))} tabs={tabs} profiles={state.profiles} family={state.settings.family ?? DEFAULT_FAMILY}
+          onBack={() => setScreen('journey')} />
       )
     if (screen === 'puzzle')
       return (

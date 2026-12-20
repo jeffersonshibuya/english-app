@@ -44,14 +44,15 @@ Arquivos: `public/manifest.webmanifest`, `public/sw.js` (cache offline) e `publi
 - **Dificuldade que se ajusta:** com as últimas 40 respostas, se a criança acerta menos de 60% as fases trocam digitação por letras e ditado por blocos ("Com ajuda"); acima de 90% fica mais difícil ("Desafio").
 - **Historinhas:** cada lugar tem uma história narrada em quadrinhos com 3 perguntas de compreensão (`src/data/stories.js`). Abre com estrelas na fase 3 do lugar; também ficam na Sala de jogos. Sem erros na primeira vez vale 10 pontos.
 - **Sons das letras e Fale em inglês:** na Sala de jogos. O jogo de falar usa o reconhecimento de voz do navegador (Chrome, Edge, Safari) e só aparece onde funciona; nunca conta como erro.
-- **Missão em casa:** uma tarefa por dia para usar o inglês na vida real (`src/data/home.js`). Os pais confirmam com a conta e a criança ganha 10 pontos.
+- **Missão em casa:** uma tarefa por dia para usar o inglês na vida real (`src/data/home.js`). A criança toca em "Fiz!", o pedido vai para Área dos pais > Prêmios e, quando os pais confirmam, ela ganha 10 pontos.
 - **Meta da família:** os pontos dos irmãos somam juntos para um prêmio da família (padrão: Cinema em família, 1500), sem diminuir o saldo de cada um. Os pais mudam a meta em "Pais: editar prêmios".
 - **Pontos e prêmios:** a criança ganha pontos estudando e troca por prêmios reais na tela "Prêmios" (botão 🎁 no rodapé). Regras em `src/data/points.js`:
   - 5 pontos por estrela nova numa fase (3 estrelas na primeira vez = 15).
   - 20 pontos na Missão do dia e 30 de bônus a cada 7 dias seguidos jogando.
   - Jogos (2), treino dos erros (5) e repetir fase já com 3 estrelas (1) somam no máximo 15 pontos por dia, para ninguém "farmar" pontos.
   - Prêmios padrão: sorvete 150, bicicleta no parque 200, açaí 250, escolher o jantar 300, brinquedo até R$ 10 400, até R$ 20 800, até R$ 50 1800. Estudando todo dia dá uns 40 a 60 pontos por dia: o sorvete sai em poucos dias e o brinquedo de R$ 50 em umas 5 a 6 semanas.
-  - Trocar um prêmio pede uma conta de multiplicação (os pais confirmam). "Pais: editar prêmios" deixa mudar nome, emoji e pontos, ou criar prêmios novos. Vale para todos os jogadores do aparelho.
+  - Trocar um prêmio envia um pedido; os pontos ficam guardados até os pais confirmarem em Área dos pais > Prêmios (protegida pelo PIN). Lá também se muda a lista de prêmios e a meta da família.
+  - A criança pode pedir um prêmio novo ("Quer um prêmio diferente?"). Os pais aprovam dizendo quantos pontos vale (o prêmio aparece só para ela) ou recusam com um motivo. Os pais também podem dar pontos extras em Crianças > criança > Dar pontos.
 - **Quebra-cabeça:** fica na Sala de jogos. Cada mundo tem uma figura de 9 peças; cada estrela ganha no mundo vale 1 peça, e a Missão do dia dá 1 peça bônus. Cada peça traz uma palavra em inglês e cada lugar mostra uma figura.
 - **Missão do dia:** 7 desafios misturados do que a criança já jogou. Uma vez por dia dá peça bônus.
 - **Nuvem:** o progresso fica guardado na conta da família (Ajustes → Nuvem da família).

@@ -556,6 +556,8 @@ img.edit-avatar { width: 64px; height: 64px; }
 .home-settings .link-btn.cloud-btn { background: #f4f1fb; box-shadow: 0 4px 0 #d6ccff; }
 .home-settings .link-btn.cloud-btn.on { background: #e8fff1; }
 .home-ok { color: #1e9e55; font-weight: 800; }
+.home-wait { color: #8a4b00; font-weight: 800; font-size: .85rem; text-align: center; max-width: 92px; line-height: 1.2; }
+.home-no { display: block; color: #b3261e; font-weight: 700; }
 .family-badge { margin-top: -8px; background: #ffffff26; color: #fff; font-weight: 800; padding: 6px 16px; border-radius: 999px; border: 2px solid #ffffff55; text-shadow: 0 1px 2px #0004; }
 .invite-banner { width: min(460px, 100%); background: #fff; color: var(--ink); border-radius: 22px; padding: 14px 18px; box-shadow: 0 6px 0 #0002; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .invite-banner.joined { background: #e8fff1; }
@@ -993,3 +995,24 @@ img.edit-avatar { width: 64px; height: 64px; }
 .ask-work .memory-grid { grid-template-columns: repeat(4, minmax(0, min(120px, calc((100dvh - 390px) / 3 * .85)))); }
 .ask-work .cw-layout { --cw: min(clamp(26px, 6.2vw, 42px), calc((100dvh - 430px) / 8)); }
 .ask-work .cw-layout { --cw: min(clamp(26px, 6.2vw, 42px), calc((100dvh - 450px) / var(--rows, 8) - 3px)); }
+
+/* Prize requests (the child asks, the parents approve) */
+.wish-box { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 5px 0 #3b198c33; }
+.wish-head { display: flex; align-items: center; gap: 12px; }
+.wish-head > div { flex: 1; display: flex; flex-direction: column; }
+.wish-head small { font-weight: 700; opacity: .7; }
+.wish-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 14px; background: #f6f2ff; }
+.wish-item.declined { background: #fdeeee; }
+.wish-emoji { font-size: 1.5rem; }
+.wish-name { display: flex; flex-direction: column; line-height: 1.2; }
+.wish-name small { font-weight: 700; opacity: .75; }
+.wish-tag { color: #8a4b00; font-weight: 900; }
+.wish-form { display: flex; flex-direction: column; gap: 10px; width: min(460px, 100%); }
+.wish-form h2 { margin: 0; }
+.wish-form .modal-sub { margin: 0; }
+.wish-emojis { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.wish-emojis button { aspect-ratio: 1; border-radius: 12px; background: #f4f1fb; font-size: 1.4rem; border: 2px solid transparent; }
+.wish-emojis button.on { border-color: var(--primary); background: #ece6ff; }
+.wish-form .wish-input { font-size: 1.05rem; padding: 12px 14px; text-align: left; letter-spacing: 0; }
+@media (max-width: 420px) { .wish-emojis { gap: 4px; } .wish-emojis button { font-size: 1.15rem; border-radius: 10px; } }
+.prizes-note { text-align: center; font-weight: 700; opacity: .85; margin: 4px 0 0; font-size: .9rem; }

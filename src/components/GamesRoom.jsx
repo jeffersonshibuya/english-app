@@ -1,6 +1,4 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import ParentGate from './ParentGate'
+import { motion } from 'framer-motion'
 import { RULES } from '../data/points'
 import { canListen } from '../challenges/SayWord'
 
@@ -20,8 +18,7 @@ export const GAMES = [
 ]
 
 // Free play with the words of the chosen world.
-export default function GamesRoom({ world, level, onPlay, onPuzzle, puzzleInfo, onBack, stories = [], storiesDone = [], onStory, home, homeDone, onHomeDone, tabs }) {
-  const [gate, setGate] = useState(false)
+export default function GamesRoom({ world, level, onPlay, onPuzzle, puzzleInfo, onBack, stories = [], storiesDone = [], onStory, home, homeDone, homeAsk, onHomeAsk, tabs }) {
   return (
     <div className="games-room">
       <div className="lhead games-head">
@@ -38,21 +35,13 @@ export default function GamesRoom({ world, level, onPlay, onPuzzle, puzzleInfo, 
           <div>
             <small>🏠 Missão em casa de hoje · {RULES.home} pontos</small>
             <b>{home[1]}</b>
+            {!homeDone && homeAsk?.status === 'declined' && <small className="home-no">🙅 Os pais ainda não confirmaram{homeAsk.note ? `: ${homeAsk.note}` : ''}</small>}
           </div>
-          {homeDone ? <span className="home-ok">✅ Feita!</span> : <button className="btn btn-primary" onClick={() => setGate(true)}>Fiz!</button>}
+          {homeDone ? <span className="home-ok">✅ Feita!</span>
+            : homeAsk?.status === 'pending' ? <span className="home-wait">⏳ Esperando os pais</span>
+            : <button className="btn btn-primary" onClick={() => onHomeAsk(home)}>Fiz!</button>}
         </motion.div>
       )}
-      <AnimatePresence>
-        {gate && (
-          <ParentGate title="🏠 Missão em casa" onClose={() => setGate(false)}>
-            <div className="gate">
-              <p>A criança fez a missão de hoje?</p>
-              <p className="modal-sub">{home[1]}</p>
-              <button className="btn btn-primary" onClick={() => { onHomeDone(); setGate(false) }}>Sim, confirmar (+{RULES.home} pontos)</button>
-            </div>
-          </ParentGate>
-        )}
-      </AnimatePresence>
       <div className="games-grid">
         {GAMES.filter((g) => !g.needsMic || canListen()).map((g, i) => (
           <motion.button key={g.kind} className="game-card" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.06 }}

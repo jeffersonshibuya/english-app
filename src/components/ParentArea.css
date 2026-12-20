@@ -141,3 +141,13 @@
 .pa-week-kid .pa-dot { width: 18px; height: 18px; font-size: .6rem; }
 .pa-avatar.small { width: 30px; height: 30px; font-size: 1.4rem; }
 .pa-level-btn { flex: 0 0 auto; font-size: .8rem; padding: 6px 10px; border-radius: 12px; background: #efeaff; color: #5b3fd9; border-color: #d9cfff; }
+/* prize requests */
+.pa-wish { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 16px; background: #f6f2ff; }
+.pa-wish + .pa-wish { margin-top: 8px; }
+.pa-wish-top { display: flex; align-items: center; gap: 10px; }
+.pa-wish-top > div { display: flex; flex-direction: column; line-height: 1.25; }
+.pa-wish-top small { color: #6b6290; }
+.pa-wish-emoji { font-size: 1.8rem; }
+.pa-editor { padding: 12px; }
+.pa-wish .pa-inline-btns { flex-wrap: nowrap; gap: 8px; }
+.pa-wish .pa-inline-btns .btn { flex: 1; min-width: 0; padding: 10px 12px; font-size: 1rem; }

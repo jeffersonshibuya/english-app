@@ -1,23 +1,30 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import confetti from 'canvas-confetti'
-import ParentGate from './ParentGate'
 import { HOW_TO_EARN, DEFAULT_REWARDS } from '../data/points'
 import { sfx } from '../lib/sfx'
+import { wishList, wishRewards, MAX_PENDING } from '../lib/wishes'
+import { askList, reserved, pendingTrade } from '../lib/asks'
 
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
 
-export default function Prizes({ profile, rewards, onRedeem, onSaveRewards, onBack, profiles = [], family, onSaveFamily, tabs }) {
-  const [famGate, setFamGate] = useState(false)
+export default function Prizes({ profile, rewards, onRedeem, onWish, onBack, profiles = [], family, tabs }) {
   // Family goal: points every child earns (after the goal was set) count together.
   const famPts = profiles.reduce((n, p) => n + Math.max(0, (p.pointsTotal ?? 0) - (family.base?.[p.id] ?? 0)), 0)
   const famDone = famPts >= family.cost
-  const restartFamily = (f) => ({ ...f, base: Object.fromEntries(profiles.map((p) => [p.id, p.pointsTotal ?? 0])) })
-  const [trade, setTrade] = useState(null) // reward being traded
-  const [edit, setEdit] = useState(false)
   const [done, setDone] = useState(null)
-  const points = profile.points ?? 0
-  const list = [...rewards].sort((a, b) => a.cost - b.cost)
+  // points held by trades the parents haven't answered yet can't be used twice
+  const held = reserved(profile)
+  const points = (profile.points ?? 0) - held
+  // the family's prizes plus the ones this child asked for and the parents approved
+  const list = [...rewards, ...wishRewards(profile)].sort((a, b) => a.cost - b.cost)
+  const [asking, setAsking] = useState(false)
+  // what this child is waiting for, and recent answers that were "no"
+  const [week] = useState(() => new Date(Date.now() - 7 * 864e5).toISOString())
+  const waiting = [
+    ...wishList(profile).filter((w) => w.status === 'pending' || (w.status === 'declined' && (w.decidedAt ?? w.at) > week)).map((w) => ({ ...w, label: w.status === 'pending' ? '⏳ Pedido de prêmio: esperando os pais' : `🙅 Os pais não aprovaram${w.note ? `: ${w.note}` : ''}` })),
+    ...askList(profile).filter((a) => a.kind === 'trade' && (a.status === 'pending' || (a.status === 'declined' && (a.decidedAt ?? a.at) > week))).map((a) => ({ ...a, label: a.status === 'pending' ? `⏳ Troca de ${a.cost} pontos: esperando os pais` : `🙅 Troca não confirmada${a.note ? `: ${a.note}` : ''}` })),
+  ].sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 5)
+  const pending = wishList(profile).filter((w) => w.status === 'pending').length
 
   return (
     <div className="prizes">
@@ -31,8 +38,26 @@ export default function Prizes({ profile, rewards, onRedeem, onSaveRewards, onBa
         <div>
           <small>{profile.name}, você tem</small>
           <b>{points} pontos</b>
+          {held > 0 && <small>+ {held} guardados em trocas esperando os pais</small>}
         </div>
       </motion.div>
+
+      <div className="wish-box">
+        <div className="wish-head">
+          <div>
+            <b>🌟 Quer um prêmio diferente?</b>
+            <small>Peça aqui. Os pais olham, aprovam e dizem quantos pontos vale.</small>
+          </div>
+          <button className="btn btn-primary reward-btn" disabled={pending >= MAX_PENDING} onClick={() => setAsking(true)}
+            title={pending >= MAX_PENDING ? `Você já tem ${MAX_PENDING} pedidos esperando` : undefined}>Pedir</button>
+        </div>
+        {waiting.map((w) => (
+          <div key={w.id} className={`wish-item ${w.status}`}>
+            <span className="wish-emoji">{w.emoji}</span>
+            <span className="wish-name"><b>{w.name}</b><small>{w.label}</small></span>
+          </div>
+        ))}
+      </div>
 
       <motion.div className={`family-goal ${famDone ? 'can' : ''}`} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
         <span className="reward-emoji">{family.emoji}</span>
@@ -40,9 +65,9 @@ export default function Prizes({ profile, rewards, onRedeem, onSaveRewards, onBa
           <small>👨‍👩‍👧‍👦 Meta da família: todos juntos</small>
           <b>{family.name}</b>
           <div className="reward-bar"><span style={{ width: `${Math.min(100, (famPts / family.cost) * 100)}%` }} /></div>
-          <small>{famDone ? 'Meta alcançada! 🎉' : `${famPts} de ${family.cost} pontos (os pontos de cada um não diminuem)`}</small>
+          <small>{famDone ? 'Meta alcançada! 🎉 Os pais confirmam na Área dos pais.' : `${famPts} de ${family.cost} pontos (os pontos de cada um não diminuem)`}</small>
         </div>
-        {famDone && <button className="btn btn-primary reward-btn" onClick={() => setFamGate(true)}>Ganhar</button>}
+
       </motion.div>
 
       <AnimatePresence>
@@ -50,26 +75,33 @@ export default function Prizes({ profile, rewards, onRedeem, onSaveRewards, onBa
           <motion.div className="prize-card" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
             <span className="prize-big">{done.emoji}</span>
             <b>{done.name}</b>
-            <span>Prêmio trocado! Aproveite! 🎉</span>
+            <span>Pedido enviado! Quando os pais confirmarem, o prêmio é seu. 🎉</span>
           </motion.div>
         )}
       </AnimatePresence>
 
       <div className="reward-list">
         {list.map((r, i) => {
-          const can = points >= r.cost
+          const wait = pendingTrade(profile, r.id)
+          const can = !wait && points >= r.cost
           const pct = Math.min(100, Math.round((points / r.cost) * 100))
           return (
             <motion.div key={r.id} className={`reward ${can ? 'can' : ''}`} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.05 }}>
               <span className="reward-emoji">{r.emoji}</span>
               <div className="reward-info">
+                {r.mine && <small className="wish-tag">✨ Seu pedido</small>}
                 <b>{r.name}</b>
                 <div className="reward-bar"><span style={{ width: `${pct}%` }} /></div>
-                <small>{can ? 'Você já pode trocar!' : `Faltam ${r.cost - points} pontos`}</small>
+                <small>{wait ? '⏳ Esperando os pais confirmarem' : can ? 'Você já pode trocar!' : `Faltam ${r.cost - points} pontos`}</small>
               </div>
               <div className="reward-side">
                 <span className="reward-cost">🪙 {r.cost}</span>
-                <button className="btn btn-primary reward-btn" disabled={!can} onClick={() => setTrade(r)}>Trocar</button>
+                <button className="btn btn-primary reward-btn" disabled={!can} onClick={() => {
+                  onRedeem(r)
+                  setDone(r)
+                  setTimeout(() => setDone(null), 2600)
+                  sfx.win()
+                }}>Trocar</button>
               </div>
             </motion.div>
           )
@@ -92,60 +124,24 @@ export default function Prizes({ profile, rewards, onRedeem, onSaveRewards, onBa
         </div>
       )}
 
-      <button className="link-btn dark" onClick={() => setEdit(true)}>🔒 Pais: editar prêmios</button>
+      <p className="prizes-note">🔒 Os pais confirmam as trocas e mudam os prêmios na Área dos pais.</p>
 
       <AnimatePresence>
-        {trade && (
-          <ParentGate title={`${trade.emoji} Trocar prêmio`} onClose={() => setTrade(null)}>
-            <div className="gate">
-              <p>Trocar {trade.cost} pontos de {profile.name} por <b>{trade.name}</b>?</p>
-              <button className="btn btn-primary" onClick={() => {
-                onRedeem(trade)
-                setDone(trade)
-                setTrade(null)
-                sfx.win()
-                confetti({ particleCount: 160, spread: 90, origin: { y: 0.6 } })
-              }}>Confirmar troca</button>
-            </div>
-          </ParentGate>
-        )}
-        {edit && (
-          <ParentGate title="🎁 Prêmios" onClose={() => setEdit(false)}>
-            <RewardEditor rewards={rewards} family={family} onSave={(l, f) => {
-              onSaveRewards(l)
-              const changed = f.name !== family.name || f.cost !== family.cost
-              onSaveFamily(changed || !family.base ? restartFamily(f) : { ...family, ...f })
-              setEdit(false)
-            }} />
-          </ParentGate>
-        )}
-        {famGate && (
-          <ParentGate title={`${family.emoji} Meta da família`} onClose={() => setFamGate(false)}>
-            <div className="gate">
-              <p>A família ganhou: <b>{family.name}</b>! Confirmar e começar uma nova meta?</p>
-              <button className="btn btn-primary" onClick={() => {
-                onSaveFamily(restartFamily({ ...family, done: [...(family.done ?? []), { name: family.name, date: new Date().toISOString() }] }))
-                setFamGate(false)
-                sfx.win()
-                confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } })
-              }}>Confirmar</button>
-            </div>
-          </ParentGate>
-        )}
+        {asking && <WishForm name={profile.name} onClose={() => setAsking(false)} onSend={(w) => { onWish(w); setAsking(false); sfx.win?.() }} />}
       </AnimatePresence>
       {tabs}
     </div>
   )
 }
 
-function RewardEditor({ rewards, family, onSave }) {
+export function RewardEditor({ rewards, family, onSave }) {
   const [rows, setRows] = useState(rewards)
   const [fam, setFam] = useState(family)
   const set = (i, k, v) => setRows(rows.map((r, j) => (j === i ? { ...r, [k]: v } : r)))
   const valid = rows.filter((r) => r.name.trim() && Number(r.cost) > 0)
   return (
     <form className="reward-editor" onSubmit={(e) => { e.preventDefault(); onSave(valid.map((r) => ({ ...r, name: r.name.trim(), cost: Math.round(Number(r.cost)) })), { emoji: fam.emoji, name: fam.name.trim() || family.name, cost: Math.max(1, Math.round(Number(fam.cost) || family.cost)) }) }}>
-      <p className="modal-sub">Vale para todos os jogadores deste aparelho. Dica: com estudo todo dia, uma criança junta uns 40 a 60 pontos por dia.</p>
+      <p className="modal-sub">Vale para todos os jogadores da família. Dica: com estudo todo dia, uma criança junta uns 40 a 60 pontos por dia.</p>
       {rows.map((r, i) => (
         <div key={r.id} className="reward-row">
           <input className="emoji-in" value={r.emoji} maxLength={4} onChange={(e) => set(i, 'emoji', e.target.value)} aria-label="Emoji" />
@@ -166,5 +162,35 @@ function RewardEditor({ rewards, family, onSave }) {
         <button className="btn btn-primary">Salvar</button>
       </div>
     </form>
+  )
+}
+
+const WISH_EMOJIS = ['🎁', '🧸', '🎮', '⚽', '🚲', '🍦', '🍕', '🍫', '🎬', '📚', '🎨', '🛝', '🏖️', '🎢', '🐶', '✨']
+
+// The child writes what they want; it goes to the parents' area ("Pedidos") to be approved.
+function WishForm({ name, onClose, onSend }) {
+  const [emoji, setEmoji] = useState('🎁')
+  const [what, setWhat] = useState('')
+  const [why, setWhy] = useState('')
+  const ok = what.trim().length >= 2
+  return (
+    <motion.div className="modal-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <motion.form className="modal wish-form" initial={{ scale: 0.9 }} animate={{ scale: 1 }} onClick={(e) => e.stopPropagation()}
+        onSubmit={(e) => { e.preventDefault(); if (ok) onSend({ emoji, name: what, why }) }}>
+        <h2>🌟 Pedir um prêmio</h2>
+        <p className="modal-sub">{name}, o que você quer ganhar? Os pais vão ver o pedido.</p>
+        <div className="wish-emojis" role="radiogroup" aria-label="Figura do prêmio">
+          {WISH_EMOJIS.map((e) => (
+            <button type="button" key={e} role="radio" aria-checked={emoji === e} className={emoji === e ? 'on' : ''} onClick={() => setEmoji(e)}>{e}</button>
+          ))}
+        </div>
+        <input className="type-input wish-input" value={what} maxLength={40} onChange={(e) => setWhat(e.target.value)} placeholder="Ex.: Ir ao parque de trampolim" autoFocus aria-label="O que você quer" />
+        <input className="type-input wish-input" value={why} maxLength={80} onChange={(e) => setWhy(e.target.value)} placeholder="Por quê? (opcional)" aria-label="Por quê" />
+        <div className="editor-actions">
+          <button type="button" className="btn dark-ghost" onClick={onClose}>Cancelar</button>
+          <button className="btn btn-primary" disabled={!ok}>Enviar pedido</button>
+        </div>
+      </motion.form>
+    </motion.div>
   )
 }

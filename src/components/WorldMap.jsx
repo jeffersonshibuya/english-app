@@ -69,27 +69,30 @@ const Icon = ({ name }) => (
   <svg className="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[name]}</svg>
 )
 
-// Bottom bar: a compact floating bar; the daily mission is a gold button that pops out of it.
-export function TabBar({ active, profile, missionDone, reviews = 0, onJourney, onMission, onGames, onPrizes, onPractice }) {
-  const toPractice = Object.values(profile.mistakes).filter((n) => n > 0).length
-  const Tab = ({ id, icon, label, onClick, badge, info }) => (
+function Tab({ id, icon, label, onClick, badge, info, active }) {
+  return (
     <motion.button className={`tab tab-${id} ${active === id ? 'active' : ''}`} whileTap={{ scale: 0.9 }} onClick={onClick} aria-current={active === id ? 'page' : undefined}>
       <span className="tab-ico"><Icon name={icon} /></span>
       <span className="tab-label">{label}</span>
       {badge != null && <span className={`tab-badge ${info ? 'info' : ''}`}>{badge}</span>}
     </motion.button>
   )
+}
+
+// Bottom bar: a compact floating bar; the tab being viewed pops out of it.
+export function TabBar({ active, profile, missionDone, reviews = 0, onJourney, onMission, onGames, onPrizes, onPractice }) {
+  const toPractice = Object.values(profile.mistakes).filter((n) => n > 0).length
   return (
     <nav className="tabbar" aria-label="Atalhos">
-      <Tab id="journey" icon="journey" label="Jornada" onClick={onJourney} />
+      <Tab active={active} id="journey" icon="journey" label="Jornada" onClick={onJourney} />
       <motion.button className={`tab mission ${missionDone ? 'done' : ''}`} whileTap={{ scale: 0.9 }} onClick={onMission}>
         <span className="tab-ico"><Icon name={missionDone ? 'check' : 'star'} /></span>
         <span className="tab-label">{missionDone ? 'Feita!' : 'Missão'}</span>
         {!missionDone && reviews > 0 && <span className="tab-badge" title="Palavras para revisar hoje">{reviews}</span>}
       </motion.button>
-      <Tab id="games" icon="games" label="Jogos" onClick={onGames} />
-      <Tab id="prizes" icon="prizes" label="Prêmios" onClick={onPrizes} badge={profile.points ?? 0} info />
-      {toPractice > 0 && <Tab id="practice" icon="practice" label="Erros" onClick={onPractice} badge={toPractice} />}
+      <Tab active={active} id="games" icon="games" label="Jogos" onClick={onGames} />
+      <Tab active={active} id="prizes" icon="prizes" label="Prêmios" onClick={onPrizes} badge={profile.points ?? 0} info />
+      {toPractice > 0 && <Tab active={active} id="practice" icon="practice" label="Erros" onClick={onPractice} badge={toPractice} />}
     </nav>
   )
 }

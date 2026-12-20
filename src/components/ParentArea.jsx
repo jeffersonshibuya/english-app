@@ -5,6 +5,10 @@ import { deletePhoto } from '../photo/photoStore'
 import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
 import { streak } from '../lib/storage'
 import { LEVELS, INDEX, levelById } from '../data/levels/index.js'
+import { wishList, decideWish } from '../lib/wishes'
+import { askList, approveAsk, declineAsk } from '../lib/asks'
+import { RewardEditor } from './Prizes'
+import { DEFAULT_REWARDS, DEFAULT_FAMILY, RULES } from '../data/points'
 import { levelUnlocked, levelReady, levelStars, lessonsOf, placesDone } from '../lib/levels'
 import { weekReport } from '../lib/activity'
 import './ParentArea.css'
@@ -197,6 +201,7 @@ function AskPin({ cred, onOk, cloud }) {
 
 const TABS = [
   { id: 'kids', icon: '👧', label: 'Crianças' },
+  { id: 'wishes', icon: '🎁', label: 'Prêmios' },
   { id: 'family', icon: '👨‍👩‍👧', label: 'Família' },
   { id: 'settings', icon: '⚙️', label: 'Ajustes' },
 ]
@@ -206,6 +211,12 @@ function Dashboard({ state, setState, cloud }) {
   const [kidId, setKidId] = useState(null) // kid shown in detail
   const kids = state.profiles
   const kid = kids.find((p) => p.id === kidId)
+  const family = state.settings.family ?? DEFAULT_FAMILY
+  const famPts = kids.reduce((n, p) => n + Math.max(0, (p.pointsTotal ?? 0) - (family.base?.[p.id] ?? 0)), 0)
+  const famDone = famPts >= family.cost
+  const pendingAll = kids.reduce((n, p) => n + wishList(p).filter((w) => w.status === 'pending').length + askList(p).filter((a) => a.status === 'pending').length, 0) + (famDone ? 1 : 0)
+  const saveFamily = (f) => setState((s) => ({ ...s, settings: { ...s.settings, family: f } }))
+  const restartFamily = (f) => ({ ...f, base: Object.fromEntries(kids.map((p) => [p.id, p.pointsTotal ?? 0])) })
 
   const editKid = (id, fn) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => (p.id === id ? fn(p) : p)) }))
   // Same as deleting a player on the players screen.
@@ -225,10 +236,24 @@ function Dashboard({ state, setState, cloud }) {
       <div className="pa-content">
         {tab === 'kids' &&
           (kid ? (
-            <KidDetail p={kid} onBack={() => setKidId(null)} onCred={(cred) => editKid(kid.id, (x) => ({ ...x, cred }))} onRemove={() => removeKid(kid.id)} onLevel={(level) => editKid(kid.id, (x) => ({ ...x, level }))} />
+            <KidDetail p={kid} onBack={() => setKidId(null)} onCred={(cred) => editKid(kid.id, (x) => ({ ...x, cred }))} onRemove={() => removeKid(kid.id)} onLevel={(level) => editKid(kid.id, (x) => ({ ...x, level }))}
+              onGive={(n) => editKid(kid.id, (x) => ({ ...x, points: (x.points ?? 0) + n, pointsTotal: (x.pointsTotal ?? 0) + n }))} />
           ) : (
             <KidsTab kids={kids} onOpen={(id) => { setKidId(id); window.scrollTo?.({ top: 0 }) }} />
           ))}
+        {tab === 'wishes' && (
+          <>
+            <Asks kids={kids} onApprove={(kidId, id) => editKid(kidId, (x) => approveAsk(x, id))} onDecline={(kidId, id, note) => editKid(kidId, (x) => declineAsk(x, id, note))}
+              family={family} famPts={famPts} famDone={famDone}
+              onFamilyDone={() => saveFamily(restartFamily({ ...family, done: [...(family.done ?? []), { name: family.name, date: new Date().toISOString() }] }))} />
+            <Wishes kids={kids} onDecide={(kidId, id, change) => editKid(kidId, (x) => decideWish(x, id, change))} />
+            <PrizeList rewards={state.settings.rewards ?? DEFAULT_REWARDS} family={family} onSave={(l, f) => {
+              setState((s) => ({ ...s, settings: { ...s.settings, rewards: l } }))
+              const changed = f.name !== family.name || f.cost !== family.cost
+              saveFamily(changed || !family.base ? restartFamily(f) : { ...family, ...f })
+            }} />
+          </>
+        )}
         {tab === 'family' && <Family cloud={cloud} info={state.settings.familyInfo} onSaveInfo={(familyInfo) => setState((s) => ({ ...s, settings: { ...s.settings, familyInfo } }))} />}
         {tab === 'settings' && <Settings state={state} setState={setState} cloud={cloud} />}
       </div>
@@ -237,6 +262,7 @@ function Dashboard({ state, setState, cloud }) {
           <motion.button key={t.id} className={`tab ${tab === t.id ? 'active' : ''}`} whileTap={{ scale: 0.9 }} onClick={() => go(t.id)} aria-current={tab === t.id ? 'page' : undefined}>
             <span className="tab-ico">{t.icon}</span>
             <span className="tab-label">{t.label}</span>
+            {t.id === 'wishes' && pendingAll > 0 && <span className="tab-badge">{pendingAll}</span>}
           </motion.button>
         ))}
       </nav>
@@ -298,7 +324,7 @@ function KidsTab({ kids, onOpen }) {
   )
 }
 
-function KidDetail({ p, onBack, onCred, onRemove, onLevel }) {
+function KidDetail({ p, onBack, onCred, onRemove, onLevel, onGive }) {
   const days = streak(p.days ?? [])
   const earned = p.pointsTotal ?? 0
   const spent = (p.redeemed ?? []).reduce((n, r) => n + (r.cost ?? 0), 0)
@@ -394,7 +420,7 @@ function KidDetail({ p, onBack, onCred, onRemove, onLevel }) {
         )}
       </Section>
 
-      <KidActions p={p} onCred={onCred} onRemove={onRemove} />
+      <KidActions p={p} onCred={onCred} onRemove={onRemove} onGive={onGive} />
     </motion.div>
   )
 }
@@ -494,8 +520,10 @@ function Info({ label, value }) {
   )
 }
 
-function KidActions({ p, onCred, onRemove }) {
-  const [mode, setMode] = useState(null) // null | 'pw' | 'del'
+function KidActions({ p, onCred, onRemove, onGive }) {
+  const [mode, setMode] = useState(null) // null | 'pw' | 'give' | 'del'
+  const [gift, setGift] = useState('')
+  const [given, setGiven] = useState(0)
   const [a, setA] = useState('')
   const [b, setB] = useState('')
   const [done, setDone] = useState(false)
@@ -533,6 +561,20 @@ function KidActions({ p, onCred, onRemove }) {
         </form>
       )}
       {done && <p className="pa-inline pa-ok">Senha trocada. Conte a nova senha para {p.name}.</p>}
+      {/* points for something done outside the game (a chore, a good grade): they count like any other points */}
+      <Row icon="🪙" label="Dar pontos" value={given ? `+${given} ✓` : undefined} onClick={() => { setGiven(0); setMode(mode === 'give' ? null : 'give') }} open={mode === 'give'} />
+      {mode === 'give' && (
+        <form className="pa-inline" onSubmit={(e) => { e.preventDefault(); const n = Number(gift); if (n > 0) { onGive(n); setGiven(n); setGift(''); setMode(null) } }}>
+          <div className="pa-inline-btns">
+            {[10, 20, 50].map((n) => <button type="button" key={n} className="btn btn-ghost pa-ghost" onClick={() => setGift(String(n))}>+{n}</button>)}
+          </div>
+          <input className="type-input" inputMode="numeric" placeholder="Quantos pontos?" value={gift} onChange={(e) => setGift(e.target.value.replace(/\D/g, '').slice(0, 4))} />
+          <div className="pa-inline-btns">
+            <button type="button" className="btn btn-ghost pa-ghost" onClick={() => setMode(null)}>Cancelar</button>
+            <button className="btn btn-primary" disabled={!(Number(gift) > 0)}>Dar {Number(gift) || ''} pontos</button>
+          </div>
+        </form>
+      )}
       <Row icon="🗑️" label="Apagar jogador" danger onClick={() => toggle('del')} open={mode === 'del'} />
       {mode === 'del' && (
         <div className="pa-inline">
@@ -824,5 +866,152 @@ function Stat({ icon, n, label }) {
       <b>{n}</b>
       <small>{label}</small>
     </div>
+  )
+}
+
+// Prize requests from the children: approve with a price in points, or decline with a short reason.
+function Wishes({ kids, onDecide }) {
+  const all = kids.flatMap((k) => wishList(k).map((w) => ({ ...w, kid: k })))
+  const pending = all.filter((w) => w.status === 'pending')
+  const decided = all.filter((w) => w.status !== 'pending').sort((a, b) => ((a.decidedAt ?? '') < (b.decidedAt ?? '') ? 1 : -1)).slice(0, 10)
+  return (
+    <>
+      <Section title="🌟 Pedidos de prêmio" note="As crianças pedem prêmios na tela de Prêmios. Aprovado, o prêmio aparece só para quem pediu, com os pontos que vocês definirem. Dica: com estudo todo dia, uma criança junta uns 40 a 60 pontos por dia.">
+        {pending.length === 0 && <p className="pa-empty">Nenhum pedido esperando.</p>}
+        {pending.map((w) => <WishCard key={w.id} w={w} onDecide={(change) => onDecide(w.kid.id, w.id, change)} />)}
+      </Section>
+      {decided.length > 0 && (
+        <Section title="Já respondidos">
+          {decided.map((w) => (
+            <Row key={w.id} icon={w.emoji} label={<>{w.name} <em>· {w.kid.name}</em></>}
+              value={w.status === 'declined' ? 'Recusado' : w.status === 'done' ? `Trocado · ${w.cost} pts` : `Aprovado · ${w.cost} pts`} />
+          ))}
+        </Section>
+      )}
+    </>
+  )
+}
+
+function WishCard({ w, onDecide }) {
+  const [cost, setCost] = useState('')
+  const [note, setNote] = useState('')
+  const [no, setNo] = useState(false)
+  return (
+    <div className="pa-wish">
+      <div className="pa-wish-top">
+        <span className="pa-wish-emoji">{w.emoji}</span>
+        <div>
+          <b>{w.name}</b>
+          <small>{w.kid.name} pediu em {new Date(w.at).toLocaleDateString('pt-BR')}{w.why ? ` · “${w.why}”` : ''}</small>
+        </div>
+      </div>
+      {!no ? (
+        <form className="pa-inline" onSubmit={(e) => { e.preventDefault(); const n = Number(cost); if (n > 0) onDecide({ status: 'approved', cost: n }) }}>
+          <div className="pa-inline-btns">
+            {[150, 300, 600, 1200].map((n) => <button type="button" key={n} className="btn btn-ghost pa-ghost" onClick={() => setCost(String(n))}>{n}</button>)}
+          </div>
+          <input className="type-input" inputMode="numeric" placeholder="Quantos pontos vale?" value={cost} onChange={(e) => setCost(e.target.value.replace(/\D/g, '').slice(0, 5))} />
+          <div className="pa-inline-btns">
+            <button type="button" className="btn btn-ghost pa-ghost" onClick={() => setNo(true)}>Recusar</button>
+            <button className="btn btn-primary" disabled={!(Number(cost) > 0)}>Aprovar{Number(cost) > 0 ? ` por ${cost} pontos` : ''}</button>
+          </div>
+        </form>
+      ) : (
+        <form className="pa-inline" onSubmit={(e) => { e.preventDefault(); onDecide({ status: 'declined', note: note.trim() }) }}>
+          <input className="type-input" maxLength={60} placeholder="Por quê? (a criança vai ver, opcional)" value={note} onChange={(e) => setNote(e.target.value)} />
+          <div className="pa-inline-btns">
+            <button type="button" className="btn btn-ghost pa-ghost" onClick={() => setNo(false)}>Voltar</button>
+            <button className="btn btn-primary">Recusar pedido</button>
+          </div>
+        </form>
+      )}
+    </div>
+  )
+}
+
+// What the children asked the parents to confirm: prize trades and today's home mission.
+// Before, a multiplication question on the child's screen did this; now it waits here, behind the PIN.
+function Asks({ kids, onApprove, onDecline, family, famPts, famDone, onFamilyDone }) {
+  const all = kids.flatMap((k) => askList(k).map((a) => ({ ...a, kid: k })))
+  const pending = all.filter((a) => a.status === 'pending')
+  const decided = all.filter((a) => a.status !== 'pending').sort((a, b) => ((a.decidedAt ?? '') < (b.decidedAt ?? '') ? 1 : -1)).slice(0, 8)
+  return (
+    <>
+      <Section title="✅ Para confirmar" note="Trocas de prêmio e a Missão em casa (o botão Fiz! na Sala de jogos) chegam aqui. Aprovar uma troca desconta os pontos; aprovar a Missão em casa dá os pontos.">
+        {pending.length === 0 && !famDone && <p className="pa-empty">Nada esperando confirmação.</p>}
+        {famDone && (
+          <div className="pa-wish">
+            <div className="pa-wish-top">
+              <span className="pa-wish-emoji">{family.emoji}</span>
+              <div>
+                <b>Meta da família: {family.name}</b>
+                <small>As crianças juntaram {famPts} de {family.cost} pontos. Os pontos de cada uma não diminuem.</small>
+              </div>
+            </div>
+            <div className="pa-inline-btns">
+              <button className="btn btn-primary" onClick={onFamilyDone}>Confirmar e começar nova meta</button>
+            </div>
+          </div>
+        )}
+        {pending.map((a) => <AskItem key={`${a.kid.id}-${a.id}`} a={a} onApprove={() => onApprove(a.kid.id, a.id)} onDecline={(note) => onDecline(a.kid.id, a.id, note)} />)}
+      </Section>
+      {decided.length > 0 && (
+        <Section title="Confirmações recentes">
+          {decided.map((a) => (
+            <Row key={`${a.kid.id}-${a.id}`} icon={a.emoji} label={<>{a.kind === 'home' ? 'Missão em casa' : a.name} <em>· {a.kid.name}</em></>}
+              value={a.status === 'declined' ? 'Recusado' : a.kind === 'home' ? `+${RULES.home} pts` : `Trocado · ${a.cost} pts`} />
+          ))}
+        </Section>
+      )}
+    </>
+  )
+}
+
+function AskItem({ a, onApprove, onDecline }) {
+  const [no, setNo] = useState(false)
+  const [note, setNote] = useState('')
+  const short = a.kind === 'trade' && (a.kid.points ?? 0) < a.cost
+  return (
+    <div className="pa-wish">
+      <div className="pa-wish-top">
+        <span className="pa-wish-emoji">{a.emoji}</span>
+        <div>
+          <b>{a.kind === 'home' ? `Missão em casa: ${a.name}` : `Trocar por: ${a.name}`}</b>
+          <small>{a.kid.name} · {new Date(a.at).toLocaleDateString('pt-BR')} · {a.kind === 'home' ? `vale ${RULES.home} pontos` : `${a.cost} pontos (tem ${a.kid.points ?? 0})`}</small>
+        </div>
+      </div>
+      {short && <p className="pa-warn">Pontos insuficientes para esta troca agora.</p>}
+      {!no ? (
+        <div className="pa-inline-btns">
+          <button className="btn btn-ghost pa-ghost" onClick={() => setNo(true)}>Recusar</button>
+          <button className="btn btn-primary" disabled={short} onClick={onApprove}>{a.kind === 'home' ? `Confirmar (+${RULES.home})` : 'Confirmar troca'}</button>
+        </div>
+      ) : (
+        <form className="pa-inline" onSubmit={(e) => { e.preventDefault(); onDecline(note) }}>
+          <input className="type-input" maxLength={60} placeholder="Por quê? (a criança vai ver, opcional)" value={note} onChange={(e) => setNote(e.target.value)} />
+          <div className="pa-inline-btns">
+            <button type="button" className="btn btn-ghost pa-ghost" onClick={() => setNo(false)}>Voltar</button>
+            <button className="btn btn-primary">Recusar</button>
+          </div>
+        </form>
+      )}
+    </div>
+  )
+}
+
+// The family's prize list and family goal (was "Pais: editar prêmios" on the child's screen).
+function PrizeList({ rewards, family, onSave }) {
+  const [open, setOpen] = useState(false)
+  const [saved, setSaved] = useState(false)
+  return (
+    <Section title="🛍️ Lista de prêmios" note="Vale para todas as crianças. Os pedidos aprovados aparecem só para quem pediu.">
+      <Row icon="✏️" label="Editar prêmios e meta da família" value={`${rewards.length} prêmios`} onClick={() => { setOpen(!open); setSaved(false) }} open={open} />
+      {saved && !open && <p className="pa-empty">✓ Prêmios salvos.</p>}
+      {open && (
+        <div className="pa-editor">
+          <RewardEditor rewards={rewards} family={family} onSave={(l, f) => { onSave(l, f); setOpen(false); setSaved(true) }} />
+        </div>
+      )}
+    </Section>
   )
 }

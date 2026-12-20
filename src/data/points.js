@@ -29,7 +29,7 @@ export const DEFAULT_FAMILY = { emoji: '🎬', name: 'Cinema em família', cost:
 export const HOW_TO_EARN = [
   ['⭐', `${RULES.perStar} pontos por estrela nova numa fase`],
   ['📅', `${RULES.mission} pontos na Missão do dia`],
-  ['🏠', `${RULES.home} pontos na Missão em casa (os pais confirmam)`],
+  ['🏠', `${RULES.home} pontos na Missão em casa (toque em Fiz! e os pais confirmam)`],
   ['📖', `${RULES.story} pontos por historinha sem erros (uma vez cada)`],
   ['🔥', `${RULES.streakBonus} pontos a cada 7 dias seguidos jogando`],
   ['🎮', `Jogos, treino dos erros e repetir fases: até ${RULES.extrasPerDay} pontos por dia`],

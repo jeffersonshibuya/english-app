@@ -10,7 +10,7 @@
 
 const KEY = 'englishQuest.sync'
 const LISTS = { days: 60, medals: 0, missions: 120, stories: 0, homeDays: 60, levelsPassed: 0 } // levelsPassed: levels whose test the child passed // 0 = no limit
-const MAPS = ['srs', 'mistakes', 'puzzles', 'activity', 'records', 'exams'] // exams: best result of each level test // activity: per day and device (src/lib/activity.js); records: best arcade scores
+const MAPS = ['srs', 'mistakes', 'puzzles', 'activity', 'records', 'exams', 'wishes', 'asks'] // asks: trades and home missions waiting for the parents (src/lib/asks.js) // exams: best result of each level test; wishes: prize requests (src/lib/wishes.js) // activity: per day and device (src/lib/activity.js); records: best arcade scores
 const SETS = ['lastPlayed', 'extras', 'recent', 'cred', 'level'] // level: the level the child is playing now // cred: player's password hash (src/lib/password.js)
 const COUNTERS = ['played', 'practiced']
 const SETTINGS = ['rewards', 'family', 'parentPin', 'familyInfo'] // parentPin: hash of the parents' PIN
