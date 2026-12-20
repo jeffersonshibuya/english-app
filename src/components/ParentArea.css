@@ -151,3 +151,17 @@
 .pa-editor { padding: 12px; }
 .pa-wish .pa-inline-btns { flex-wrap: nowrap; gap: 8px; }
 .pa-wish .pa-inline-btns .btn { flex: 1; min-width: 0; padding: 10px 12px; font-size: 1rem; }
+/* Long lists: sub-sections, filters and "show more" */
+.pa-subtabs { position: sticky; top: 72px; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: #ffffffeb; box-shadow: 0 4px 14px #1a103d26; backdrop-filter: blur(6px); }
+.pa-subtabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 2px; border-radius: 12px; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 800; font-size: .8rem; cursor: pointer; min-width: 0; }
+.pa-subtabs-ico { position: relative; font-size: 1.15rem; line-height: 1; }
+.pa-subtabs-ico .pa-subtabs-n { position: absolute; top: -6px; left: 70%; }
+.pa-subtabs button.on { background: var(--primary); color: #fff; }
+.pa-subtabs-n { min-width: 18px; height: 18px; padding: 0 5px; font-weight: 900; border-radius: 999px; background: #ff4d6d; color: #fff; font-size: .75rem; display: inline-grid; place-items: center; }
+.pa-filter { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.pa-filter button { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 2px solid #ffffff66; background: #ffffff26; color: #fff; font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; white-space: nowrap; }
+.pa-filter button.on { background: #fff; color: var(--primary); border-color: #fff; }
+.pa-chip-avatar { width: 22px; height: 22px; border-radius: 50%; font-size: 1rem; display: inline-grid; place-items: center; overflow: hidden; }
+.pa-more { margin: 6px auto 2px; display: block; padding: 8px 16px; border-radius: 999px; border: 2px solid #e0d7ff; background: #f4f0ff; color: var(--primary); font: inherit; font-weight: 800; cursor: pointer; }
+.pa-bulk { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; margin-bottom: 8px; border-radius: 16px; background: #e8fff1; font-weight: 800; }
+.pa-bulk .btn { padding: 8px 14px; font-size: .95rem; }

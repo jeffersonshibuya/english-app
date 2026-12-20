@@ -242,17 +242,17 @@ function Dashboard({ state, setState, cloud }) {
             <KidsTab kids={kids} onOpen={(id) => { setKidId(id); window.scrollTo?.({ top: 0 }) }} />
           ))}
         {tab === 'wishes' && (
-          <>
-            <Asks kids={kids} onApprove={(kidId, id) => editKid(kidId, (x) => approveAsk(x, id))} onDecline={(kidId, id, note) => editKid(kidId, (x) => declineAsk(x, id, note))}
-              family={family} famPts={famPts} famDone={famDone}
-              onFamilyDone={() => saveFamily(restartFamily({ ...family, done: [...(family.done ?? []), { name: family.name, date: new Date().toISOString() }] }))} />
-            <Wishes kids={kids} onDecide={(kidId, id, change) => editKid(kidId, (x) => decideWish(x, id, change))} />
-            <PrizeList rewards={state.settings.rewards ?? DEFAULT_REWARDS} family={family} onSave={(l, f) => {
+          <PrizesTab kids={kids} family={family} famPts={famPts} famDone={famDone} rewards={state.settings.rewards ?? DEFAULT_REWARDS}
+            onApprove={(kidId, id) => editKid(kidId, (x) => approveAsk(x, id))}
+            onApproveMany={(list) => setState((s) => ({ ...s, profiles: s.profiles.map((p) => list.filter((a) => a.kid.id === p.id).reduce((x, a) => approveAsk(x, a.id), p)) }))}
+            onDecline={(kidId, id, note) => editKid(kidId, (x) => declineAsk(x, id, note))}
+            onDecide={(kidId, id, change) => editKid(kidId, (x) => decideWish(x, id, change))}
+            onFamilyDone={() => saveFamily(restartFamily({ ...family, done: [...(family.done ?? []), { name: family.name, date: new Date().toISOString() }] }))}
+            onSaveList={(l, f) => {
               setState((s) => ({ ...s, settings: { ...s.settings, rewards: l } }))
               const changed = f.name !== family.name || f.cost !== family.cost
               saveFamily(changed || !family.base ? restartFamily(f) : { ...family, ...f })
             }} />
-          </>
         )}
         {tab === 'family' && <Family cloud={cloud} info={state.settings.familyInfo} onSaveInfo={(familyInfo) => setState((s) => ({ ...s, settings: { ...s.settings, familyInfo } }))} />}
         {tab === 'settings' && <Settings state={state} setState={setState} cloud={cloud} />}
@@ -406,7 +406,7 @@ function KidDetail({ p, onBack, onCred, onRemove, onLevel, onGive }) {
 
       <Section title="🎁 Prêmios escolhidos">
         {prizes.length ? (
-          prizes.map((r) => <Row key={r.uid ?? `${r.id}@${r.date}`} icon={r.emoji} label={r.name} value={`${fmtDay(r.date)} · ${r.cost} pts`} />)
+          <More items={prizes} render={(r) => <Row key={r.uid ?? `${r.id}@${r.date}`} icon={r.emoji} label={r.name} value={`${fmtDay(r.date)} · ${r.cost} pts`} />} />
         ) : (
           <p className="pa-empty">Nenhum prêmio trocado ainda.</p>
         )}
@@ -786,7 +786,7 @@ function InvitesList({ cloud, round, familyName }) {
       ) : !list.length ? (
         <p className="pa-empty">Nenhum convite ainda.</p>
       ) : (
-        list.map((i) => {
+        <More items={list} step={6} render={(i) => {
           const st = status(i)
           const canOpen = st.cls !== 'ok' // accepted invites are history
           const toggle = () => { setOpen(open === i.code ? null : i.code); setSure(null) }
@@ -812,7 +812,7 @@ function InvitesList({ cloud, round, familyName }) {
               )}
             </div>
           )
-        })
+        }} />
       )}
     </Section>
   )
@@ -869,28 +869,6 @@ function Stat({ icon, n, label }) {
   )
 }
 
-// Prize requests from the children: approve with a price in points, or decline with a short reason.
-function Wishes({ kids, onDecide }) {
-  const all = kids.flatMap((k) => wishList(k).map((w) => ({ ...w, kid: k })))
-  const pending = all.filter((w) => w.status === 'pending')
-  const decided = all.filter((w) => w.status !== 'pending').sort((a, b) => ((a.decidedAt ?? '') < (b.decidedAt ?? '') ? 1 : -1)).slice(0, 10)
-  return (
-    <>
-      <Section title="🌟 Pedidos de prêmio" note="As crianças pedem prêmios na tela de Prêmios. Aprovado, o prêmio aparece só para quem pediu, com os pontos que vocês definirem. Dica: com estudo todo dia, uma criança junta uns 40 a 60 pontos por dia.">
-        {pending.length === 0 && <p className="pa-empty">Nenhum pedido esperando.</p>}
-        {pending.map((w) => <WishCard key={w.id} w={w} onDecide={(change) => onDecide(w.kid.id, w.id, change)} />)}
-      </Section>
-      {decided.length > 0 && (
-        <Section title="Já respondidos">
-          {decided.map((w) => (
-            <Row key={w.id} icon={w.emoji} label={<>{w.name} <em>· {w.kid.name}</em></>}
-              value={w.status === 'declined' ? 'Recusado' : w.status === 'done' ? `Trocado · ${w.cost} pts` : `Aprovado · ${w.cost} pts`} />
-          ))}
-        </Section>
-      )}
-    </>
-  )
-}
 
 function WishCard({ w, onDecide }) {
   const [cost, setCost] = useState('')
@@ -929,43 +907,6 @@ function WishCard({ w, onDecide }) {
   )
 }
 
-// What the children asked the parents to confirm: prize trades and today's home mission.
-// Before, a multiplication question on the child's screen did this; now it waits here, behind the PIN.
-function Asks({ kids, onApprove, onDecline, family, famPts, famDone, onFamilyDone }) {
-  const all = kids.flatMap((k) => askList(k).map((a) => ({ ...a, kid: k })))
-  const pending = all.filter((a) => a.status === 'pending')
-  const decided = all.filter((a) => a.status !== 'pending').sort((a, b) => ((a.decidedAt ?? '') < (b.decidedAt ?? '') ? 1 : -1)).slice(0, 8)
-  return (
-    <>
-      <Section title="✅ Para confirmar" note="Trocas de prêmio e a Missão em casa (o botão Fiz! na Sala de jogos) chegam aqui. Aprovar uma troca desconta os pontos; aprovar a Missão em casa dá os pontos.">
-        {pending.length === 0 && !famDone && <p className="pa-empty">Nada esperando confirmação.</p>}
-        {famDone && (
-          <div className="pa-wish">
-            <div className="pa-wish-top">
-              <span className="pa-wish-emoji">{family.emoji}</span>
-              <div>
-                <b>Meta da família: {family.name}</b>
-                <small>As crianças juntaram {famPts} de {family.cost} pontos. Os pontos de cada uma não diminuem.</small>
-              </div>
-            </div>
-            <div className="pa-inline-btns">
-              <button className="btn btn-primary" onClick={onFamilyDone}>Confirmar e começar nova meta</button>
-            </div>
-          </div>
-        )}
-        {pending.map((a) => <AskItem key={`${a.kid.id}-${a.id}`} a={a} onApprove={() => onApprove(a.kid.id, a.id)} onDecline={(note) => onDecline(a.kid.id, a.id, note)} />)}
-      </Section>
-      {decided.length > 0 && (
-        <Section title="Confirmações recentes">
-          {decided.map((a) => (
-            <Row key={`${a.kid.id}-${a.id}`} icon={a.emoji} label={<>{a.kind === 'home' ? 'Missão em casa' : a.name} <em>· {a.kid.name}</em></>}
-              value={a.status === 'declined' ? 'Recusado' : a.kind === 'home' ? `+${RULES.home} pts` : `Trocado · ${a.cost} pts`} />
-          ))}
-        </Section>
-      )}
-    </>
-  )
-}
 
 function AskItem({ a, onApprove, onDecline }) {
   const [no, setNo] = useState(false)
@@ -1013,5 +954,138 @@ function PrizeList({ rewards, family, onSave }) {
         </div>
       )}
     </Section>
+  )
+}
+
+// Long lists: show the first few, then "Mostrar mais".
+function More({ items, render, step = 8 }) {
+  const [n, setN] = useState(step)
+  const left = items.length - n
+  return (
+    <>
+      {items.slice(0, n).map(render)}
+      {left > 0 && <button type="button" className="pa-more" onClick={() => setN(n + step * 2)}>Mostrar mais ({left})</button>}
+    </>
+  )
+}
+
+// Segmented sub-sections of a tab, with counters.
+function SubTabs({ items, value, onChange, label }) {
+  return (
+    <div className="pa-subtabs" role="tablist" aria-label={label}>
+      {items.map((t) => (
+        <button key={t.id} type="button" role="tab" aria-selected={value === t.id} className={value === t.id ? 'on' : ''} onClick={() => onChange(t.id)}>
+          <span className="pa-subtabs-ico" aria-hidden="true">{t.icon}{t.n > 0 && <span className="pa-subtabs-n">{t.n}</span>}</span>
+          <span>{t.label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function KidChips({ kids, value, onChange }) {
+  if (kids.length < 2) return null
+  return (
+    <div className="pa-filter" role="radiogroup" aria-label="Filtrar por criança">
+      {[{ id: null, name: 'Todas' }, ...kids].map((k) => (
+        <button key={k.id ?? 'all'} type="button" role="radio" aria-checked={value === k.id} className={value === k.id ? 'on' : ''} onClick={() => onChange(k.id)}>
+          {k.id && <Avatar value={k.avatar} profileId={k.id} className="pa-chip-avatar" />}{k.name}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+const byNewest = (k) => (a, b) => ((a[k] ?? '') < (b[k] ?? '') ? 1 : -1)
+
+// Área dos pais > Prêmios: one sub-section at a time, so long lists stay easy to read.
+//   Confirmar: trades, home missions, family goal. Pedidos: prizes the children asked for.
+//   Histórico: everything already answered. Lista: the family's prize list.
+function PrizesTab({ kids, family, famPts, famDone, rewards, onApprove, onApproveMany, onDecline, onDecide, onFamilyDone, onSaveList }) {
+  const asks = kids.flatMap((k) => askList(k).map((a) => ({ ...a, kid: k })))
+  const wishes = kids.flatMap((k) => wishList(k).map((w) => ({ ...w, kid: k })))
+  const toConfirm = asks.filter((a) => a.status === 'pending').sort(byNewest('at')).reverse() // oldest first
+  const toPrice = wishes.filter((w) => w.status === 'pending').sort(byNewest('at')).reverse()
+  const nConfirm = toConfirm.length + (famDone ? 1 : 0)
+  const [sub, setSub] = useState(() => (nConfirm ? 'confirm' : toPrice.length ? 'wishes' : 'history'))
+  const [kid, setKid] = useState(null)
+  const [kind, setKind] = useState('all')
+  const mine = (x) => !kid || x.kid.id === kid
+  const go = (id) => { setSub(id); window.scrollTo?.({ top: 0 }) }
+
+  const history = [
+    ...asks.filter((a) => a.status !== 'pending').map((a) => ({ ...a, type: a.kind })),
+    ...wishes.filter((w) => w.status !== 'pending').map((w) => ({ ...w, type: 'wish' })),
+  ].filter(mine).filter((h) => kind === 'all' || h.type === kind).sort(byNewest('decidedAt'))
+  const confirmList = toConfirm.filter(mine)
+  const homes = confirmList.filter((a) => a.kind === 'home')
+
+  return (
+    <>
+      <SubTabs label="Prêmios" value={sub} onChange={go} items={[
+        { id: 'confirm', icon: '✅', label: 'Confirmar', n: nConfirm },
+        { id: 'wishes', icon: '🌟', label: 'Pedidos', n: toPrice.length },
+        { id: 'history', icon: '🕘', label: 'Histórico' },
+        { id: 'list', icon: '🛍️', label: 'Lista' },
+      ]} />
+      {sub !== 'list' && <KidChips kids={kids} value={kid} onChange={setKid} />}
+
+      {sub === 'confirm' && (
+        <Section note="Trocas de prêmio e a Missão em casa (o botão Fiz! na Sala de jogos) chegam aqui, os mais antigos primeiro. Aprovar uma troca desconta os pontos; aprovar a Missão em casa dá os pontos.">
+          {!confirmList.length && !famDone && <p className="pa-empty">Nada esperando confirmação. 🎉</p>}
+          {famDone && !kid && (
+            <div className="pa-wish">
+              <div className="pa-wish-top">
+                <span className="pa-wish-emoji">{family.emoji}</span>
+                <div>
+                  <b>Meta da família: {family.name}</b>
+                  <small>As crianças juntaram {famPts} de {family.cost} pontos. Os pontos de cada uma não diminuem.</small>
+                </div>
+              </div>
+              <div className="pa-inline-btns">
+                <button className="btn btn-primary" onClick={onFamilyDone}>Confirmar e começar nova meta</button>
+              </div>
+            </div>
+          )}
+          {homes.length > 1 && (
+            <div className="pa-bulk">
+              <span>{homes.length} missões em casa esperando</span>
+              <button type="button" className="btn btn-primary" onClick={() => onApproveMany(homes)}>Confirmar todas (+{homes.length * RULES.home})</button>
+            </div>
+          )}
+          <More items={confirmList} step={6} render={(a) => <AskItem key={`${a.kid.id}-${a.id}`} a={a} onApprove={() => onApprove(a.kid.id, a.id)} onDecline={(note) => onDecline(a.kid.id, a.id, note)} />} />
+        </Section>
+      )}
+
+      {sub === 'wishes' && (
+        <Section note="Aprovado, o prêmio aparece só para quem pediu, com os pontos que vocês definirem. Dica: com estudo todo dia, uma criança junta uns 40 a 60 pontos por dia.">
+          {!toPrice.filter(mine).length && <p className="pa-empty">Nenhum pedido de prêmio esperando.</p>}
+          <More items={toPrice.filter(mine)} step={6} render={(w) => <WishCard key={`${w.kid.id}-${w.id}`} w={w} onDecide={(change) => onDecide(w.kid.id, w.id, change)} />} />
+        </Section>
+      )}
+
+      {sub === 'history' && (
+        <>
+          <div className="pa-filter" role="radiogroup" aria-label="Tipo">
+            {[['all', 'Tudo'], ['trade', '🎁 Trocas'], ['home', '🏠 Missões em casa'], ['wish', '🌟 Pedidos']].map(([id, label]) => (
+              <button key={id} type="button" role="radio" aria-checked={kind === id} className={kind === id ? 'on' : ''} onClick={() => setKind(id)}>{label}</button>
+            ))}
+          </div>
+          <Section>
+            {!history.length && <p className="pa-empty">Nada por aqui ainda.</p>}
+            <More key={`${kid}-${kind}`} items={history} step={10} render={(h) => (
+              <Row key={`${h.kid.id}-${h.type}-${h.id}`} icon={h.emoji}
+                label={<>{h.type === 'home' ? 'Missão em casa' : h.name} <em>· {h.kid.name}{h.decidedAt ? ` · ${fmtDay(h.decidedAt).slice(0, 5)}` : ''}</em></>}
+                value={h.status === 'declined' ? 'Recusado'
+                  : h.type === 'home' ? `+${RULES.home} pts`
+                  : h.type === 'trade' ? `Trocado · ${h.cost} pts`
+                  : h.status === 'done' ? `Trocado · ${h.cost} pts` : `Aprovado · ${h.cost} pts`} />
+            )} />
+          </Section>
+        </>
+      )}
+
+      {sub === 'list' && <PrizeList rewards={rewards} family={family} onSave={onSaveList} />}
+    </>
   )
 }
