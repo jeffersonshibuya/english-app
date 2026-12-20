@@ -31,7 +31,7 @@ export default function Journey({ worlds, profile, onOpen, top, tabs }) {
         </div>
       </div>
 
-      <div className="trail">
+      <div className="jtrail">
         {worlds.map((w, i) => {
           const isOpen = open[i]
           const isCur = i === current

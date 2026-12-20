@@ -658,7 +658,7 @@ img.edit-avatar { width: 64px; height: 64px; }
 .journey-title h1 { margin: 0; font-size: 1.7rem; line-height: 1.1; font-weight: 900; text-shadow: 0 2px 0 #3b198c4d; white-space: nowrap; }
 .jt-count { margin-left: auto; padding: 5px 11px; border-radius: 999px; background: #2e1a7a; font-size: .8rem; font-weight: 900; white-space: nowrap; }
 .journey-title small { font-weight: 700; }
-.trail { position: relative; display: flex; flex-direction: column; padding: 18px 8px 24px; }
+.jtrail { position: relative; display: flex; flex-direction: column; padding: 18px 8px 24px; }
 .tstop { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; padding-top: 34px; }
 .tstop:first-child { padding-top: 26px; }
 .tstop.right .tnode-wrap { order: 2; }
@@ -696,3 +696,74 @@ img.edit-avatar { width: 64px; height: 64px; }
 .tcard-go:active { transform: translateY(2px); box-shadow: 0 2px 0 #3b23a8; }
 .tstop.soon { opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .tnode-pulse, .tnode-wrap .place-mascot { animation: none; } }
+
+/* Lugar: trilha de lições (redesign) — a little landscape per place, lessons from bottom to top */
+.lmap { gap: 8px; }
+.map-header.plain { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding-bottom: 4px; }
+.lhead { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 10px; border-radius: 22px; background: #fff; color: #2a1b5e; box-shadow: 0 5px 0 #3b198c33; }
+.lhead-back { flex: 0 0 44px; height: 44px; border: 0; border-radius: 14px; background: #efeaff; color: #5b3fd9; font-size: 2rem; font-weight: 900; line-height: 1; padding-bottom: 4px; cursor: pointer; }
+.lhead-title { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.lhead-title small { font-size: .7rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #5b3fd9; }
+.lhead-title h1 { margin: 0; font-size: 1.2rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lhead-stars { display: flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 999px; background: #fff4c7; color: #8a4b00; font-weight: 900; white-space: nowrap; }
+.lscene { --sky1: #a98bff; --sky2: #f4e8ff; --h1: #9be0d4; --h2: #6ccfc0; --h3: #45b8a9; --h4: #2a9c90;
+  position: relative; flex: 1; min-height: 460px; border-radius: 32px; overflow: hidden; background: linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 38%); box-shadow: 0 16px 40px #3b198c40; }
+.ltheme-forest { --sky1: #81d4fa; --sky2: #e1f5fe; --h1: #c5e1a5; --h2: #9ccc65; --h3: #7cb342; --h4: #558b2f; }
+.ltheme-home { --sky1: #ffab91; --sky2: #fff3e0; --h1: #ffe0b2; --h2: #ffcc80; --h3: #ffb74d; --h4: #f57c00; }
+.ltheme-food { --sky1: #f48fb1; --sky2: #fff0f6; --h1: #f8bbd0; --h2: #f48fb1; --h3: #ec407a; --h4: #c2185b; }
+.ltheme-school { --sky1: #90caf9; --sky2: #fffde7; --h1: #bbdefb; --h2: #90caf9; --h3: #42a5f5; --h4: #1e88e5; }
+.ltheme-day { --sky1: #ffab91; --sky2: #fff8e1; --h1: #e1bee7; --h2: #ce93d8; --h3: #ab47bc; --h4: #7b1fa2; }
+.ltheme-night { --sky1: #1a237e; --sky2: #3949ab; --h1: #4db6ac; --h2: #26a69a; --h3: #00897b; --h4: #00695c; }
+.ltheme-weather { --sky1: #81d4fa; --sky2: #e1f5fe; --h1: #c5e1a5; --h2: #aed581; --h3: #8bc34a; --h4: #689f38; }
+.ltheme-town { --sky1: #ffcc80; --sky2: #fff8e1; --h1: #cfd8dc; --h2: #b0bec5; --h3: #90a4ae; --h4: #607d8b; }
+.lhills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 74%; }
+.lsun { position: absolute; left: 4%; top: 3%; width: 72px; height: 72px; animation: lspin 24s linear infinite; }
+.lsun.moon { font-size: 3rem; width: auto; height: auto; animation: none; }
+@keyframes lspin { to { transform: rotate(360deg); } }
+.lcloud { position: absolute; fill: #fff; opacity: .9; animation: ldrift 9s ease-in-out infinite; }
+.lcloud.k1 { left: 30%; top: 5%; width: 90px; height: 34px; }
+.lcloud.k2 { right: 4%; top: 24%; width: 66px; height: 25px; animation-duration: 12s; animation-delay: 1s; }
+@keyframes ldrift { 50% { transform: translateX(14px); } }
+.lballoon { position: absolute; left: 4%; top: 42%; width: 30px; height: 56px; animation: lfloat 4s ease-in-out infinite; }
+@keyframes lfloat { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+.lspark { position: absolute; animation: ltwinkle 2.6s ease-in-out infinite; }
+.lspark.s1 { right: 7%; top: 52%; width: 24px; height: 24px; }
+.lspark.s2 { right: 14%; top: 14%; width: 14px; height: 14px; animation-delay: .7s; }
+@keyframes ltwinkle { 50% { transform: scale(.55); opacity: .45; } }
+.lscene .deco { font-size: 2rem; opacity: .95; }
+.lpath { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lpath path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lpath .road { stroke: #ffffff8c; stroke-width: 22; }
+.lpath .dash { stroke: #fff; stroke-width: 4; stroke-dasharray: 2 12; }
+.lpath .road.gold { stroke: #ffc83d; }
+.lpath .dash.gold { stroke: #fff4c7; }
+.lnode-wrap { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.lnode { position: relative; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.lnode-face { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; font-size: 2.1rem; }
+.lnode.open, .lnode.locked { background: #f6f2ff; box-shadow: 0 6px 0 #b9aedc; }
+.lnode.locked { cursor: default; }
+.lnode.locked .lnode-face { opacity: .4; filter: grayscale(.8); }
+.lnode.done { background: linear-gradient(180deg, #7cf0b4, #22c55e); box-shadow: 0 6px 0 #15803d; }
+.lnode.current { width: 92px; height: 92px; padding: 7px; background: linear-gradient(180deg, #ffe27a, #f5b301); box-shadow: 0 7px 0 #c98400, 0 14px 24px #145a5059; }
+.lnode.current .lnode-face { background: #fffbea; font-size: 2.4rem; }
+.lnode-wrap.boss .lnode { width: 88px; height: 88px; padding: 6px; }
+.lnode-wrap.boss .lnode.open, .lnode-wrap.boss .lnode.locked { background: linear-gradient(180deg, #e9dfff, #c9b8f5); box-shadow: 0 7px 0 #9c88d6; }
+.lnode-wrap.boss .lnode-face { background: #f6f2ff; }
+.lnode-wrap.boss .lnode.done .lnode-face, .lnode-wrap.boss .lnode.current .lnode-face { background: #fffbea; }
+.lbadge { position: absolute; right: -4px; bottom: -4px; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #fff; box-sizing: border-box; display: grid; place-items: center; font-size: .7rem; font-weight: 900; }
+.lbadge.lock { background: #5b4a9e; }
+.lbadge.check { background: #ffc83d; color: #7a3e00; font-size: .9rem; }
+.lnode-pulse { position: absolute; top: 0; left: 50%; width: 92px; height: 92px; margin-left: -46px; border-radius: 50%; border: 5px solid #ffe27a; box-sizing: border-box; animation: tpulse 1.8s ease-out infinite; pointer-events: none; }
+.lnode-mascot { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); animation: tbob 2.4s ease-in-out infinite; z-index: 2; }
+.lnode-label { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: #fff; color: #2a1b5e; font-size: .82rem; font-weight: 900; white-space: nowrap; box-shadow: 0 3px 0 #3b198c1f; }
+.lnode-label.current { height: 28px; padding: 0 12px; background: #5b3fd9; color: #fff; font-size: .9rem; box-shadow: 0 3px 0 #3b23a8; animation: lnudge 1.6s ease-in-out infinite; }
+.lnode-wrap.boss .lnode-label { background: #2e1a7a; color: #fff; }
+@keyframes lnudge { 50% { transform: translateY(-3px); } }
+.lnode-stars { letter-spacing: 1px; font-size: .7rem; }
+.lnode-stars i { font-style: normal; color: #c9c1e8; }
+.lnode-stars i.on { color: #f5b301; }
+.lnode-label.current .lnode-stars i { color: #c9bcff; }
+.lnode-wrap.boss .lnode-label .lnode-stars i { color: #b7a9e8; }
+.lnode-wrap.boss .lnode-label .lnode-stars i.on, .lnode-label.current .lnode-stars i.on { color: #ffd54a; }
+@media (max-height: 760px) { .lnode { width: 64px; height: 64px; } .lnode.current, .lnode-wrap.boss .lnode { width: 78px; height: 78px; } .lnode-pulse { width: 78px; height: 78px; margin-left: -39px; } .lnode-face { font-size: 1.8rem; } }
+@media (prefers-reduced-motion: reduce) { .lsun, .lcloud, .lballoon, .lspark, .lnode-pulse, .lnode-mascot, .lnode-label.current { animation: none; } }

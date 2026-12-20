@@ -15,6 +15,16 @@ const POS = [
   { x: 66, y: 20 },
 ]
 const DECO_POS = ['d1', 'd2', 'd3', 'd4']
+const CLOUD = 'M20 44a20 20 0 0 1 4-39.6A26 26 0 0 1 72 8a18 18 0 0 1 30 6 15 15 0 0 1-2 30z'
+const SPARK = 'M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'
+// Smooth S-curves through the level spots (in the board's 0..100 box).
+const trailPath = (pts) =>
+  pts.map((p, i) => {
+    if (!i) return `M ${p.x} ${p.y}`
+    const q = pts[i - 1]
+    const my = (q.y + p.y) / 2
+    return `C ${q.x} ${my} ${p.x} ${my} ${p.x} ${p.y}`
+  }).join(' ')
 
 // A place opens when the one before it is done, or when the child already has stars in it.
 export const worldUnlocked = (worlds, profile, wi) =>
@@ -79,70 +89,89 @@ export function TabBar({ active, profile, missionDone, reviews = 0, onJourney, o
   )
 }
 
-// One place of the journey: its 6 levels on a trail, plus its story.
-export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, onPlay, onStory, story, top, tabs }) {
+// One place of the journey: its 6 levels on a trail through a little landscape, plus its story.
+export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, onPlay, onStory, story, tabs, onBack }) {
   const world = worlds[worldIdx]
   const levels = world.levels
   const unlocked = (i) => (i === 0 ? worldUnlocked(worlds, profile, worldIdx) : (profile.stars[levels[i - 1].id] ?? 0) > 0)
   const currentIdx = Math.max(0, levels.findIndex((l, i) => unlocked(i) && !profile.stars[l.id]))
   const allDone = levels.every((l) => profile.stars[l.id])
-  const path = POS.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ')
+  const doneUpTo = allDone ? levels.length - 1 : currentIdx // the trail is gold up to here
   const nextOpen = worldIdx + 1 < worlds.length && worldUnlocked(worlds, profile, worldIdx + 1)
   const storyOpen = story && (profile.stars[levels[2].id] ?? 0) > 0
   const storyDone = story && profile.stories?.includes(story.id)
+  const total = levels.reduce((n, l) => n + (profile.stars[l.id] ?? 0), 0)
+  const night = world.theme === 'night'
 
   return (
-    <div className="map">
-      <div className="map-header">
-        {top}
-        <div className="world-nav">
-          <button className="icon-btn" disabled={worldIdx === 0} onClick={() => setWorldIdx(worldIdx - 1)} aria-label="Lugar anterior">◀</button>
-          <AnimatePresence mode="wait">
-            <motion.div key={world.id} className="world-title" initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }}>
-              <span>{world.placeEmoji ?? world.emoji}</span>
-              <div>
-                <small>Lugar {worldIdx + 1} de {worlds.length} · {world.title}</small>
-                <b>{world.place ?? world.subtitle}</b>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-          <button className="icon-btn" disabled={worldIdx === worlds.length - 1} onClick={() => setWorldIdx(worldIdx + 1)} aria-label="Próximo lugar">▶</button>
+    <div className="map lmap">
+      <div className="map-header plain">
+        <div className="lhead">
+          <button className="lhead-back" onClick={onBack} aria-label="Voltar para Minha jornada">‹</button>
+          <div className="lhead-title">
+            <small>Lugar {worldIdx + 1}</small>
+            <h1>{world.place ?? world.subtitle}</h1>
+          </div>
+          <span className="lhead-stars" title="Estrelas neste lugar">★ {total}/{levels.length * 3}</span>
         </div>
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div key={world.id} className={`map-board theme-${world.theme}`} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ duration: 0.3 }}>
-          <div className="cloud c1">{world.theme === 'night' ? '⭐' : '☁️'}</div>
-          <div className="cloud c2">{world.theme === 'night' ? '✨' : '☁️'}</div>
-          {(world.deco ?? []).map((d, i) => (
-            <div key={i} className={`deco ${DECO_POS[i]}`}>{d}</div>
-          ))}
-          <svg className="trail" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <motion.path d={path} fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 10 }}
-              initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2 }} />
+        <motion.div key={world.id} className={`lscene ltheme-${world.theme}`} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ duration: 0.3 }}>
+          <svg className="lhills" viewBox="0 0 390 600" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 230 C80 200 150 210 210 225 C280 242 340 210 390 202 V600 H0 Z" fill="var(--h1)" />
+            <path d="M0 300 C90 260 200 282 260 300 C320 318 360 292 390 280 V600 H0 Z" fill="var(--h2)" />
+            <path d="M0 420 C110 378 230 390 300 416 C340 430 370 426 390 420 V600 H0 Z" fill="var(--h3)" />
+            <path d="M-40 590 C60 470 330 470 430 590 V600 H-40 Z" fill="var(--h4)" />
           </svg>
+          {night ? <span className="lsun moon" aria-hidden="true">🌙</span> : (
+            <svg className="lsun" viewBox="0 0 84 84" aria-hidden="true">
+              <g stroke="#FFD54A" strokeWidth="5" strokeLinecap="round"><path d="M42 4v10M42 70v10M4 42h10M70 42h10M15 15l7 7M62 62l7 7M15 69l7-7M62 22l7-7" /></g>
+              <circle cx="42" cy="42" r="20" fill="#FFD54A" />
+            </svg>
+          )}
+          <svg className="lcloud k1" viewBox="0 0 120 44" aria-hidden="true"><path d={CLOUD} /></svg>
+          <svg className="lcloud k2" viewBox="0 0 120 44" aria-hidden="true"><path d={CLOUD} /></svg>
+          {!night && (
+            <svg className="lballoon" viewBox="0 0 34 64" aria-hidden="true"><ellipse cx="17" cy="17" rx="15" ry="17" fill="#FF5A7A" /><ellipse cx="11" cy="11" rx="4" ry="6" fill="#fff" opacity=".45" /><path d="M14 34h6l-3 4z" fill="#E23B5E" /><path d="M17 38c-4 8 4 14 0 24" stroke="#3B6FD9" strokeWidth="2" fill="none" /></svg>
+          )}
+          <svg className="lspark s1" viewBox="0 0 24 24" aria-hidden="true"><path d={SPARK} fill="#FFD54A" /></svg>
+          <svg className="lspark s2" viewBox="0 0 24 24" aria-hidden="true"><path d={SPARK} fill="#fff" /></svg>
+          {(world.deco ?? []).map((d, i) => (
+            <div key={i} className={`deco ${DECO_POS[i]}`} aria-hidden="true">{d}</div>
+          ))}
+
+          <svg className="lpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path className="road" d={trailPath(POS)} />
+            <path className="dash" d={trailPath(POS)} />
+            {doneUpTo > 0 && (
+              <>
+                <motion.path className="road gold" d={trailPath(POS.slice(0, doneUpTo + 1))} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1 }} />
+                <path className="dash gold" d={trailPath(POS.slice(0, doneUpTo + 1))} />
+              </>
+            )}
+          </svg>
+
           {levels.map((l, i) => {
             const open = unlocked(i)
             const s = profile.stars[l.id] ?? 0
             const isCurrent = open && i === currentIdx && !allDone
+            const boss = i === levels.length - 1
+            const state = isCurrent ? 'current' : s ? 'done' : open ? 'open' : 'locked'
             return (
-              <motion.div key={l.id} className="node-wrap" style={{ left: `${POS[i].x}%`, top: `${POS[i].y}%`, x: '-50%', y: '-50%' }}
-                initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.15 + i * 0.1, type: 'spring' }}>
-                {isCurrent && <div className="node-mascot"><Mascot size={40} /></div>}
-                <motion.button
-                  className={`node ${open ? 'open' : 'locked'} ${isCurrent ? 'current' : ''} ${s ? 'done' : ''}`}
-                  disabled={!open}
-                  whileHover={open ? { scale: 1.12 } : {}}
-                  whileTap={open ? { scale: 0.9 } : {}}
-                  animate={isCurrent ? { boxShadow: ['0 0 0 0 #ffd54f', '0 0 0 14px #ffd54f00'] } : {}}
-                  transition={isCurrent ? { repeat: Infinity, duration: 1.4 } : {}}
-                  onClick={() => onPlay(i)}
-                >
-                  {open ? l.icon : '🔒'}
+              <motion.div key={l.id} className={`lnode-wrap ${boss ? 'boss' : ''}`} style={{ left: `${POS[i].x}%`, top: `${POS[i].y}%`, x: '-50%', y: '-50%' }}
+                initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.15 + i * 0.08, type: 'spring' }}>
+                {isCurrent && <span className="lnode-pulse" aria-hidden="true" />}
+                {isCurrent && <div className="lnode-mascot"><Mascot size={44} /></div>}
+                <motion.button className={`lnode ${state}`} disabled={!open} whileTap={open ? { scale: 0.9 } : {}} onClick={() => onPlay(i)}
+                  aria-label={`${l.title}${open ? '' : ', bloqueado'}${s ? `, ${s} de 3 estrelas` : ''}`}>
+                  <span className="lnode-face">{l.icon}</span>
+                  {state === 'locked' && <span className="lbadge lock" aria-hidden="true">🔒</span>}
+                  {state === 'done' && <span className="lbadge check" aria-hidden="true">✓</span>}
                 </motion.button>
-                <div className="node-label">{l.title}</div>
-                <div className="node-stars">
-                  {[1, 2, 3].map((n) => <span key={n} className={n <= s ? 'on' : ''}>★</span>)}
+                <div className={`lnode-label ${state}`}>
+                  {l.title}
+                  <span className="lnode-stars" aria-hidden="true">{[1, 2, 3].map((n) => <i key={n} className={n <= s ? 'on' : ''}>★</i>)}</span>
                 </div>
               </motion.div>
             )
@@ -160,7 +189,7 @@ export default function WorldMap({ worlds, worldIdx, setWorldIdx, profile, onPla
           )}
           {allDone && (
             <motion.button className="next-world" whileTap={{ scale: 0.92 }} animate={{ scale: [1, 1.06, 1] }} transition={{ repeat: Infinity, duration: 1.6 }}
-              onClick={() => nextOpen && setWorldIdx(worldIdx + 1)}>
+              onClick={() => (nextOpen ? setWorldIdx(worldIdx + 1) : onBack?.())}>
               {nextOpen ? `Lugar completo! Ir para: ${worlds[worldIdx + 1].place} ➜` : '🎉 Você completou a jornada!'}
             </motion.button>
           )}

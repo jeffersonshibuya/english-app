@@ -293,7 +293,7 @@ export default function App() {
       return <Journey worlds={WORLDS} profile={profile} top={top} tabs={tabs} onOpen={(i) => { setWorldIdx(i); setScreen('map') }} />
     if (screen === 'map')
       return (
-        <WorldMap worlds={WORLDS} worldIdx={worldIdx} setWorldIdx={setWorldIdx} profile={profile} top={top} tabs={tabs}
+        <WorldMap worlds={WORLDS} worldIdx={worldIdx} setWorldIdx={setWorldIdx} profile={profile} tabs={tabs} onBack={() => setScreen('journey')}
           onPlay={(i) => play(worldIdx, i)} story={STORIES.find((st) => st.world === world.id)} onStory={(st) => playStory(st, 'map')} />
       )
     if (screen === 'games')
