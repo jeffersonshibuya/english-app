@@ -853,3 +853,45 @@ img.edit-avatar { width: 64px; height: 64px; }
 @media (prefers-reduced-motion: reduce) { .spell-owl, .spell-caret { animation: none; } }
 .spell-slot.given { border: 0; background: transparent; color: #fff; box-shadow: none; cursor: default; text-shadow: 0 2px 0 #3b198c4d; }
 .spell-gap { width: 10px; }
+
+/* ===== One look for every exercise and game (follows the lesson mocks) ===== */
+.level .challenge { max-width: 560px; margin: 0 auto; }
+.level .prompt { align-self: stretch; text-align: left; font-size: 1.5rem; line-height: 1.2; font-weight: 900; text-shadow: 0 2px 0 #3b198c4d; margin-top: 4px; }
+.level .hint, .level .story-pt { font-weight: 700; }
+/* speaker buttons: blue play, green slow (like the owl bubble) */
+.speak-btn { width: 56px; height: 56px; border: 0; border-radius: 50%; font-size: 1.6rem; background: linear-gradient(180deg, #4cc2ff, #1f94e8); box-shadow: 0 5px 0 #1369b0; cursor: pointer; }
+.speak-btn.speak-big { width: 72px; height: 72px; font-size: 2.1rem; }
+.speak-btn.speak-slow { width: 48px; height: 48px; font-size: 1.4rem; background: #ecfdf3; box-shadow: 0 4px 0 #b7e8c9; }
+/* white cards and word chips with the purple shadow */
+.level .card { border: 3px solid #fff; border-radius: 22px; box-shadow: 0 5px 0 #3b198c40; }
+.level .card.right { border-color: #22c55e; background: #ecfdf3; box-shadow: 0 5px 0 #16a34a; }
+.level .card.wrong { border-color: #f43f5e; background: #fff1f2; box-shadow: 0 5px 0 #e11d48; }
+.level .tile { border: 0; border-radius: 16px; color: #2a1b5e; font-weight: 900; box-shadow: 0 5px 0 #3b198c4d; }
+/* typing: white field, purple focus ring */
+.level .type-form { flex-direction: column; align-items: center; }
+.level .type-input { width: min(420px, 100%); box-sizing: border-box; border: 3px solid #fff; border-radius: 18px; font-weight: 800; box-shadow: 0 5px 0 #3b198c40; }
+.level .type-input:focus { border-color: #5b3fd9; box-shadow: 0 0 0 4px #c9bcff, 0 5px 0 #3b198c40; }
+.level .type-input.right { border-color: #22c55e; background: #ecfdf3; }
+.level .type-input.wrong { border-color: #f43f5e; background: #fff1f2; }
+/* letter counter: white pill */
+.level .counter { background: #fff; color: #2a1b5e; box-shadow: 0 4px 0 #3b198c33; }
+.level .counter-ok { background: #dcfce7; color: #14532d; }
+.level .counter-over { background: #ffe4e8; color: #b0123c; }
+.check-btn.inline { width: min(420px, 100%); height: 52px; }
+.challenge-wrap:has(.check-bar) { padding-bottom: 112px; }
+/* secondary actions in exercises */
+.level .btn-primary { background: #5b3fd9; color: #fff; box-shadow: 0 5px 0 #3b23a8; border-radius: 16px; font-weight: 900; }
+.level .btn-primary:disabled { background: #e7e2f5; color: #8f87ae; box-shadow: 0 5px 0 #d2caea; }
+@media (max-width: 700px) { .level .ws-list { flex-direction: row; flex-wrap: wrap; justify-content: center; } .level .ws-list li { font-size: 1rem; padding: 4px 12px; } }
+.level .ws-list li { box-shadow: 0 4px 0 #3b198c33; }
+/* Sala de jogos: same header card as a place, games as tidy rows */
+.games-head { position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 5; }
+.games-room .games-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.games-room .game-card { flex-direction: row; align-items: center; text-align: left; gap: 14px; padding: 12px 14px; border: 0; border-radius: 22px; background: #fff; color: #2a1b5e; box-shadow: 0 5px 0 #3b198c40; cursor: pointer; font: inherit; }
+.games-room .game-icon { flex: 0 0 56px; height: 56px; border-radius: 18px; background: #f1edff; display: grid; place-items: center; font-size: 2rem; }
+.games-room .game-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.games-room .game-card b { font-size: 1.05rem; font-weight: 900; }
+.games-room .game-card small { font-size: .85rem; font-weight: 700; color: #6b6290; opacity: 1; }
+.games-room .game-go { flex: none; font-size: 1.8rem; font-weight: 900; color: #b9aedc; }
+.games-room .games-sub { font-weight: 900; text-shadow: 0 2px 0 #3b198c4d; }
+.games-room .home-mission { border-radius: 22px; box-shadow: 0 5px 0 #3b198c40; }

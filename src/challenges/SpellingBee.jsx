@@ -157,8 +157,8 @@ export default function SpellingBee({ onResult, extra }) {
           placeholder="escreva o que ouviu..."
           aria-label="Escreva a palavra"
         />
-        <motion.button className="btn btn-primary" whileTap={{ scale: 0.92 }} disabled={!!check || !value.trim()}>
-          Conferir
+        <motion.button className="check-btn inline" whileTap={{ scale: 0.96 }} disabled={!!check || !value.trim()}>
+          Verificar
         </motion.button>
       </motion.form>
 

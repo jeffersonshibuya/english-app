@@ -110,9 +110,11 @@ export default function SentenceBuild({ item, onResult }) {
             ))}
         </div>
       </LayoutGroup>
-      <motion.button className="btn btn-primary" whileTap={{ scale: 0.92 }} disabled={!!result || line.length !== blocks.length} onClick={check}>
-        Conferir
-      </motion.button>
+      {!result && (
+        <div className="check-bar">
+          <button className="check-btn" disabled={line.length !== blocks.length} onClick={check}>Verificar</button>
+        </div>
+      )}
     </div>
   )
 }

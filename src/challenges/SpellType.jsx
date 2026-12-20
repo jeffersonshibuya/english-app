@@ -47,9 +47,11 @@ export default function SpellType({ item, onResult }) {
           disabled={!!result}
           placeholder="digite aqui..."
         />
-        <motion.button className="btn btn-primary" whileTap={{ scale: 0.92 }} disabled={!!result || !value.trim()}>
-          Conferir
-        </motion.button>
+        {!result && (
+          <div className="check-bar">
+            <button className="check-btn" disabled={!value.trim()}>Verificar</button>
+          </div>
+        )}
       </motion.form>
     </div>
   )

@@ -49,9 +49,11 @@ export default function Dictation({ item, onResult }) {
           disabled={!!result}
           placeholder="escreva a frase..."
         />
-        <motion.button className="btn btn-primary" whileTap={{ scale: 0.92 }} disabled={!!result || !value.trim()}>
-          Conferir
-        </motion.button>
+        {!result && (
+          <div className="check-bar">
+            <button className="check-btn" disabled={!value.trim()}>Verificar</button>
+          </div>
+        )}
       </motion.form>
       {result && (
         <div className="dictation-marks">

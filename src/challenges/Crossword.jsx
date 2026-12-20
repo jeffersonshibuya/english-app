@@ -141,7 +141,7 @@ export default function Crossword({ items, onResult }) {
           <motion.form key={shake} onSubmit={submit} className="type-form" animate={shake ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
             <input ref={input} className="type-input" value={value} onChange={(e) => setValue(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={14}
               placeholder={`${current.num} ${current.dir === 'across' ? '→' : '↓'} em inglês`} />
-            <motion.button className="btn btn-primary" whileTap={{ scale: 0.92 }} disabled={!value.trim()}>Conferir</motion.button>
+            <motion.button className="check-btn inline" whileTap={{ scale: 0.96 }} disabled={!value.trim()}>Verificar</motion.button>
           </motion.form>
         </>
       )}

@@ -24,9 +24,13 @@ export default function GamesRoom({ world, onPlay, onPuzzle, puzzleInfo, onBack,
   const [gate, setGate] = useState(false)
   return (
     <div className="games-room">
-      <div className="level-top">
-        <button className="icon-btn" onClick={onBack} aria-label="Voltar ao mapa">✕</button>
-        <h1 className="puzzle-title">🎮 Sala de jogos</h1>
+      <div className="lhead games-head">
+        <button className="lhead-back" onClick={onBack} aria-label="Voltar para a jornada">‹</button>
+        <div className="lhead-title">
+          <small>Palavras de {world.place}</small>
+          <h1>Sala de jogos</h1>
+        </div>
+        <span className="lhead-stars" aria-hidden="true">🎮</span>
       </div>
       {home && (
         <motion.div className={`home-mission ${homeDone ? 'done' : ''}`} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
@@ -49,31 +53,30 @@ export default function GamesRoom({ world, onPlay, onPuzzle, puzzleInfo, onBack,
           </ParentGate>
         )}
       </AnimatePresence>
-      <p className="hint">Jogos com as palavras de {world.placeEmoji} <b>{world.place}</b></p>
       <div className="games-grid">
         {GAMES.filter((g) => !g.needsMic || canListen()).map((g, i) => (
           <motion.button key={g.kind} className="game-card" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.06 }}
-            whileHover={{ y: -6, rotate: -1 }} whileTap={{ scale: 0.94 }} onClick={() => onPlay(g)}>
+            whileTap={{ scale: 0.97 }} onClick={() => onPlay(g)}>
             <span className="game-icon">{g.icon}</span>
-            <b>{g.title}</b>
-            <small>{g.desc}</small>
+            <span className="game-text"><b>{g.title}</b><small>{g.desc}</small></span>
+            <span className="game-go" aria-hidden="true">›</span>
           </motion.button>
         ))}
         <motion.button className="game-card" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: GAMES.length * 0.06 }}
-          whileHover={{ y: -6, rotate: -1 }} whileTap={{ scale: 0.94 }} onClick={onPuzzle}>
+          whileTap={{ scale: 0.97 }} onClick={onPuzzle}>
           <span className="game-icon">🖼️</span>
-          <b>Quebra-cabeça</b>
-          <small>Ganhe peças com estrelas e monte a figura ({puzzleInfo})</small>
+          <span className="game-text"><b>Quebra-cabeça</b><small>Ganhe peças com estrelas e monte a figura ({puzzleInfo})</small></span>
+          <span className="game-go" aria-hidden="true">›</span>
         </motion.button>
       </div>
       <h2 className="games-sub">📖 Historinhas</h2>
       {stories.length === 0 && <p className="hint">Ganhe estrelas na fase 3 de cada lugar para abrir a historinha de lá.</p>}
       <div className="games-grid">
         {stories.map((st) => (
-          <motion.button key={st.id} className="game-card" whileTap={{ scale: 0.94 }} whileHover={{ y: -6 }} onClick={() => onStory(st)}>
+          <motion.button key={st.id} className="game-card" whileTap={{ scale: 0.97 }} onClick={() => onStory(st)}>
             <span className="game-icon">{st.emoji}</span>
-            <b>{st.title}</b>
-            <small>{st.pt}{storiesDone.includes(st.id) ? ' · ✓ feita' : ''}</small>
+            <span className="game-text"><b>{st.title}</b><small>{st.pt}{storiesDone.includes(st.id) ? ' · ✓ feita' : ''}</small></span>
+            <span className="game-go" aria-hidden="true">›</span>
           </motion.button>
         ))}
       </div>
