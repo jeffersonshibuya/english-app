@@ -7,7 +7,7 @@ import { shuffle } from '../lib/util'
 
 // Hear the word and pick the letters that make the missing sound.
 export default function Phonics({ item, onResult }) {
-  const options = useMemo(() => shuffle([item.pat, ...shuffle(Object.keys(PATTERNS).filter((k) => k !== item.pat)).slice(0, 2)]), [item])
+  const options = useMemo(() => shuffle([item.pat, ...shuffle(Object.keys(PATTERNS).filter((k) => k !== item.pat)).slice(0, 3)]), [item])
   const [chosen, setChosen] = useState(null)
   const at = item.en.indexOf(item.pat)
   const before = item.en.slice(0, at)

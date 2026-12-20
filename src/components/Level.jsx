@@ -54,8 +54,17 @@ export function miniQueue(kind, pool, i = 0) {
 const keyOf = (c) => c.kind === 'dialogueq' ? `${c.item.dialogue.title}: ${c.item.q.q}` : c.kind === 'dialogue' ? c.item.id : c.kind === 'build' ? c.item.words.join(' ') + (c.item.end ?? '') : MINI.includes(c.kind) ? 'game' : c.kind === 'storyq' ? `${c.item.story.id}:${c.item.q.q}` : c.kind === 'storyread' ? c.item.id : (c.kind === 'sentence' || c.kind === 'dictation' ? c.item.words.join(' ') : c.kind === 'gap' ? gapFull(c.item) : c.item.en)
 // Options for a word: the right one plus n-1 others with different pictures.
 // similar (harder levels): prefer words that look alike (same first letter or close length).
-export function wordOptions(item, pool, n = 3, similar = false) {
-  const others = pool.filter((w) => w.en !== item.en && w.emoji !== item.emoji)
+const isText = (pic) => /^[\p{L}\p{N}\s]+$/u.test(pic ?? '') // letters, numbers, day names: not an emoji
+export function wordOptions(item, pool, n = 4, similar = false) {
+  // verbs ("to run") only compete with other verbs
+  const same = (w) => !item.anim || Boolean(w.anim)
+  let others = pool.filter((w) => w.en !== item.en && w.emoji !== item.emoji && same(w))
+  // small lessons: fill up with other words (same kind of picture first: letters with letters, etc.)
+  if (others.length < n - 1) {
+    const seen = new Set([item.en, ...others.map((w) => w.en)])
+    const extra = ALL_WORDS.filter((w) => !seen.has(w.en) && w.emoji !== item.emoji && same(w) && isText(w.emoji) === isText(item.emoji))
+    others = [...others, ...pick(extra, n - 1 - others.length)]
+  }
   if (!similar) return shuffle([item, ...pick(others, n - 1)])
   const close = (w) => (w.en[0]?.toLowerCase() === item.en[0]?.toLowerCase() ? 2 : 0) + (Math.abs(w.en.length - item.en.length) <= 1 ? 1 : 0)
   const ranked = shuffle(others).sort((a, b) => close(b) - close(a))
@@ -86,7 +95,7 @@ function buildQueue(level, mode = 'normal', diff = {}) {
     if ((kind === 'tiles' || kind === 'complete' || kind === 'fix') && (!single(item) || item.en.length < 3)) kind = 'listen'
     if (kind === 'type' && mode === 'hard' && !single(item)) kind = 'listen'
     if (kind === 'verb' && !item.anim) kind = 'listen'
-    return { kind, item, options: wordOptions(item, [...level.pool, ...(level.review ?? [])], diff.choices ?? 3, diff.similar), key: `${i}` }
+    return { kind, item, options: wordOptions(item, [...level.pool, ...(level.review ?? [])], diff.choices ?? 4, diff.similar), key: `${i}` }
   })
 }
 
@@ -144,7 +153,7 @@ function buildMixed(profile, lv = LEVELS[0]) {
     const ws = words(i)
     const item = sample(ws)
     const k = kind === 'type' || kind === 'listen' ? kind : 'listen'
-    return { kind: k, item, options: wordOptions(item, ws.length >= 4 ? ws : ALL_WORDS, lv.difficulty?.choices ?? 3, lv.difficulty?.similar), key: `${i}` }
+    return { kind: k, item, options: wordOptions(item, ws.length >= 4 ? ws : ALL_WORDS, lv.difficulty?.choices ?? 4, lv.difficulty?.similar), key: `${i}` }
   })
 }
 
@@ -154,7 +163,7 @@ export function buildExam(lv) {
   const { words, sentences, gaps } = levelContent(lv)
   const singles = words.filter((w) => single(w) && w.en.length >= 3)
   const d = lv.difficulty ?? {}
-  const wq = (kind, item, i) => ({ kind, item, options: wordOptions(item, words, d.choices ?? 3, d.similar), key: `${i}` })
+  const wq = (kind, item, i) => ({ kind, item, options: wordOptions(item, words, d.choices ?? 4, d.similar), key: `${i}` })
   const ws = shuffle(words)
   const ss = shuffle(singles)
   const out = []

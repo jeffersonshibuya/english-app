@@ -23,7 +23,7 @@ export default function ListenPick({ item, options, onResult }) {
     <div className="challenge lesson">
       <h2 className="prompt left">Ouça e toque na figura certa</h2>
       <SpeakButtons text={item.en} bubble />
-      <div className="grid-cards lesson-cards" role="group" aria-label="Opções">
+      <div className={`grid-cards lesson-cards ${options.length > 4 ? 'many' : ''}`} role="group" aria-label="Opções">
         {options.map((opt, i) => {
           const state = !checked ? (picked === opt.en ? 'picked' : '') : opt.en === item.en ? 'right' : opt.en === picked ? 'wrong' : 'dim'
           return (

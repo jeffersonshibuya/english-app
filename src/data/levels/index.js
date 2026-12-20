@@ -13,11 +13,11 @@ import L5 from './l5/index.js'
 //   audioRate   speed of the English voice · rushSeconds: time of the "Corrida"
 //   grid        word search size · diagonal / reverse: words in diagonal or backwards
 export const DIFFICULTY = [
-  { ptHint: 'always', choices: 3, similar: false, typing: false, typeHint: true, audioRate: 0.85, rushSeconds: 90, grid: 8, diagonal: false, reverse: false },
+  { ptHint: 'always', choices: 4, similar: false, typing: false, typeHint: true, audioRate: 0.85, rushSeconds: 90, grid: 8, diagonal: false, reverse: false },
   { ptHint: 'always', choices: 4, similar: false, typing: false, typeHint: true, audioRate: 0.9, rushSeconds: 75, grid: 10, diagonal: false, reverse: false },
-  { ptHint: 'afterMiss', choices: 4, similar: true, typing: true, typeHint: true, audioRate: 1, rushSeconds: 60, grid: 10, diagonal: true, reverse: false },
-  { ptHint: 'hint', choices: 4, similar: true, typing: true, typeHint: false, audioRate: 1, rushSeconds: 60, grid: 12, diagonal: true, reverse: false },
-  { ptHint: 'hint', choices: 4, similar: true, typing: true, typeHint: false, audioRate: 1, rushSeconds: 45, grid: 12, diagonal: true, reverse: true },
+  { ptHint: 'afterMiss', choices: 6, similar: true, typing: true, typeHint: true, audioRate: 1, rushSeconds: 60, grid: 10, diagonal: true, reverse: false },
+  { ptHint: 'hint', choices: 6, similar: true, typing: true, typeHint: false, audioRate: 1, rushSeconds: 60, grid: 12, diagonal: true, reverse: false },
+  { ptHint: 'hint', choices: 6, similar: true, typing: true, typeHint: false, audioRate: 1, rushSeconds: 45, grid: 12, diagonal: true, reverse: true },
 ]
 
 // The level test ("Prova do nível"): questions, share of right answers to pass, and the stars needed to try.
