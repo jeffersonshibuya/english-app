@@ -366,20 +366,30 @@ img.edit-avatar { width: 64px; height: 64px; }
 .map-header .world-title small { font-size: .75rem; display: block; }
 
 /* bottom tab bar, like a phone app */
-.tabbar { position: sticky; bottom: 0; z-index: 6; display: flex; justify-content: space-around; gap: 4px;
-  margin: 0 -16px calc(-1 * max(16px, env(safe-area-inset-bottom)));
-  padding: 6px 8px max(8px, env(safe-area-inset-bottom));
-  background: #ffffffee; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-radius: 22px 22px 0 0; box-shadow: 0 -6px 20px #0002; }
-.tab { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 14px; color: var(--ink); }
-.tab-ico { font-size: 1.55rem; line-height: 1; }
-.tab-label { font-size: .75rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.tab.mission .tab-ico { background: linear-gradient(180deg, #ffd54f, #ffb300); border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; font-size: 1.3rem; box-shadow: 0 3px 0 #c77c00; }
-.tab.mission.done .tab-ico { background: #e8f5e9; box-shadow: 0 3px 0 #0001; }
-.tab:not(.mission) .tab-ico { height: 40px; display: grid; place-items: center; }
-.tab-badge { position: absolute; top: 0; left: calc(50% + 10px); background: var(--bad); color: #fff; font-size: .7rem; font-weight: 800; border-radius: 999px; padding: 1px 6px; line-height: 1.3; }
+/* Bottom bar: compact and floating, the mission button pops out of the top edge */
+.tabbar { position: sticky; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 6; display: flex; justify-content: space-around; align-items: flex-end; gap: 2px;
+  margin: 14px 0 0; padding: 5px 6px; overflow: visible;
+  background: #fffffff2; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px; box-shadow: 0 6px 18px #2a1b5e33; }
+.tab { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 2px 4px; border-radius: 14px; color: #2a1b5e; }
+.tab-ico { display: grid; place-items: center; height: 26px; line-height: 1; font-size: 1.35rem; }
+.tab-svg { width: 24px; height: 24px; }
+.tab-label { font-size: .7rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tab-journey .tab-ico { color: #5b3fd9; }
+.tab-games .tab-ico { color: #d6338a; }
+.tab-prizes .tab-ico { color: #e53935; }
+.tab-practice .tab-ico { color: #f08c00; }
+.tab.active { background: #ece6ff; }
+.tab.mission { padding-top: 0; }
+.tab.mission .tab-ico { width: 46px; height: 46px; margin-top: -26px; margin-bottom: 2px; border-radius: 50%; color: #fff;
+  background: linear-gradient(180deg, #ffd54f, #ffb300); border: 4px solid #fff; box-shadow: 0 4px 0 #c77c00, 0 6px 14px #0003; }
+.tab.mission .tab-svg { width: 22px; height: 22px; fill: #fff; stroke: #fff; }
+.tab.mission.done .tab-ico { background: linear-gradient(180deg, #66d19e, #2fb36d); box-shadow: 0 4px 0 #1d7a48, 0 6px 14px #0003; }
+.tab.mission.done .tab-svg { fill: none; stroke-width: 3; }
+.tab-badge { position: absolute; top: -4px; left: calc(50% + 8px); background: var(--bad); color: #fff; font-size: .68rem; font-weight: 800; border-radius: 999px; padding: 1px 6px; line-height: 1.3; border: 2px solid #fff; }
 .tab-badge.info { background: var(--primary); }
-@media (hover: hover) { .tab:hover { background: #f1ecff; } }
+.tab.mission .tab-badge { top: -28px; left: calc(50% + 12px); }
+@media (hover: hover) { .tab:not(.mission):hover { background: #f1ecff; } }
 
 /* points and prizes */
 .chip.coins { color: #b26a00; }
@@ -535,7 +545,7 @@ img.edit-avatar { width: 64px; height: 64px; }
 
 /* Home screen: players + settings, with a bottom bar */
 .profiles { min-height: 100dvh; padding-bottom: 0; }
-.home-tabbar { width: calc(100% + 32px); margin-top: auto; }
+.home-tabbar { width: 100%; margin-top: auto; }
 .home-settings { width: min(520px, 100%); display: flex; flex-direction: column; gap: 14px; }
 .home-settings section { background: #fff; color: var(--ink); border-radius: 22px; padding: 16px 18px; box-shadow: 0 6px 0 #0002; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .home-settings h3 { margin: 0; font-size: 1.15rem; }

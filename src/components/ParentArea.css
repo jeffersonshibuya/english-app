@@ -83,7 +83,7 @@
 .pa-code { font-size: 2rem; letter-spacing: .15em; color: var(--primary); }
 
 /* bottom tab bar (reuses the app's .tabbar/.tab look) */
-.tabbar.pa-tabbar { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(560px, 100%); margin: 0; z-index: 20; }
+.tabbar.pa-tabbar { position: fixed; left: 50%; bottom: max(8px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(560px, calc(100% - 16px)); margin: 0; z-index: 20; }
 
 /* Family name and symbol */
 .pa-family-id .type-input { width: 100%; font-size: 1.1rem; }

@@ -56,35 +56,40 @@ export function TopBar({ profile, sound, onToggleSound, onSwitch, onMedals, onPr
   )
 }
 
+// Line icons for the tab bar (24x24, drawn with the current text color).
+const ICONS = {
+  journey: <path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Zm0 0v14m6-12v14" />,
+  games: <><path d="M7 7h10a4 4 0 0 1 4 4v3.5a2.5 2.5 0 0 1-4.4 1.6L15 14H9l-1.6 2.1A2.5 2.5 0 0 1 3 14.5V11a4 4 0 0 1 4-4Z" /><path d="M8 10v3M6.5 11.5h3" /><circle cx="15.5" cy="10.8" r=".6" /><circle cx="17.2" cy="12.6" r=".6" /></>,
+  prizes: <><rect x="4" y="9" width="16" height="11" rx="2" /><path d="M3 9h18M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9Zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9Z" /></>,
+  practice: <path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10" />,
+  star: <path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.5Z" />,
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+}
+const Icon = ({ name }) => (
+  <svg className="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[name]}</svg>
+)
+
+// Bottom bar: a compact floating bar; the daily mission is a gold button that pops out of it.
 export function TabBar({ active, profile, missionDone, reviews = 0, onJourney, onMission, onGames, onPrizes, onPractice }) {
   const toPractice = Object.values(profile.mistakes).filter((n) => n > 0).length
+  const Tab = ({ id, icon, label, onClick, badge, info }) => (
+    <motion.button className={`tab tab-${id} ${active === id ? 'active' : ''}`} whileTap={{ scale: 0.9 }} onClick={onClick} aria-current={active === id ? 'page' : undefined}>
+      <span className="tab-ico"><Icon name={icon} /></span>
+      <span className="tab-label">{label}</span>
+      {badge != null && <span className={`tab-badge ${info ? 'info' : ''}`}>{badge}</span>}
+    </motion.button>
+  )
   return (
     <nav className="tabbar" aria-label="Atalhos">
-      <motion.button className={`tab ${active === 'journey' ? 'active' : ''}`} whileTap={{ scale: 0.9 }} onClick={onJourney}>
-        <span className="tab-ico">🗺️</span>
-        <span className="tab-label">Jornada</span>
-      </motion.button>
+      <Tab id="journey" icon="journey" label="Jornada" onClick={onJourney} />
       <motion.button className={`tab mission ${missionDone ? 'done' : ''}`} whileTap={{ scale: 0.9 }} onClick={onMission}>
-        <span className="tab-ico">{missionDone ? '✅' : '⭐'}</span>
+        <span className="tab-ico"><Icon name={missionDone ? 'check' : 'star'} /></span>
         <span className="tab-label">{missionDone ? 'Feita!' : 'Missão'}</span>
         {!missionDone && reviews > 0 && <span className="tab-badge" title="Palavras para revisar hoje">{reviews}</span>}
       </motion.button>
-      <motion.button className={`tab ${active === 'games' ? 'active' : ''}`} whileTap={{ scale: 0.9 }} onClick={onGames}>
-        <span className="tab-ico">🎮</span>
-        <span className="tab-label">Jogos</span>
-      </motion.button>
-      <motion.button className={`tab ${active === 'prizes' ? 'active' : ''}`} whileTap={{ scale: 0.9 }} onClick={onPrizes}>
-        <span className="tab-ico">🎁</span>
-        <span className="tab-label">Prêmios</span>
-        <span className="tab-badge info">{profile.points ?? 0}</span>
-      </motion.button>
-      {toPractice > 0 && (
-        <motion.button className="tab" whileTap={{ scale: 0.9 }} onClick={onPractice}>
-          <span className="tab-ico">💪</span>
-          <span className="tab-label">Erros</span>
-          <span className="tab-badge">{toPractice}</span>
-        </motion.button>
-      )}
+      <Tab id="games" icon="games" label="Jogos" onClick={onGames} />
+      <Tab id="prizes" icon="prizes" label="Prêmios" onClick={onPrizes} badge={profile.points ?? 0} info />
+      {toPractice > 0 && <Tab id="practice" icon="practice" label="Erros" onClick={onPractice} badge={toPractice} />}
     </nav>
   )
 }
