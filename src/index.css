@@ -826,3 +826,30 @@ img.edit-avatar { width: 64px; height: 64px; }
 .lesson-cards .card { aspect-ratio: auto; min-height: 0; height: clamp(104px, 21dvh, 168px); }
 .lesson-cards .card .pic { font-size: clamp(2.6rem, 8dvh, 4rem); }
 .challenge-wrap:has(.challenge.lesson) { padding-bottom: 112px; }
+/* Soletrar (redesign "Lição — soletrar") */
+.spell { gap: 20px; }
+.spell-card { position: relative; display: flex; align-items: center; gap: 18px; min-height: 140px; padding: 12px 20px; box-sizing: border-box; border-radius: 24px; background: #fff; color: #2a1b5e; box-shadow: 0 5px 0 #3b198c40; }
+.spell-pic { flex: none; font-size: clamp(3.6rem, 11dvh, 5.2rem); line-height: 1; }
+.spell-pic.pic-text { font-size: 1.4rem; }
+.spell-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.spell-info small { font-size: .75rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #6b6290; }
+.spell-info b { font-size: 1.6rem; line-height: 1; font-weight: 900; }
+.spell-listen { height: 36px; padding: 0 12px 0 8px; border: 0; border-radius: 999px; background: #e6f5ff; color: #0f6fb8; font: inherit; font-size: .85rem; font-weight: 900; cursor: pointer; }
+.spell-owl { position: absolute; right: 14px; bottom: 10px; animation: owlbob 2.6s ease-in-out infinite; }
+.spell-slots { display: flex; justify-content: center; gap: 8px; }
+.spell-slot { position: relative; width: min(58px, calc((100% - (var(--n) - 1) * 8px) / var(--n))); aspect-ratio: 58 / 66; padding: 0; box-sizing: border-box; border-radius: 16px; border: 2px dashed #ffffff8c; background: #ffffff1f; color: #5b3fd9; font: inherit; font-size: clamp(1.3rem, 7vw, 1.9rem); font-weight: 900; display: grid; place-items: center; cursor: pointer; }
+.spell-slot.next { border: 3px solid #fff; background: #ffffff38; }
+.spell-slot.filled { border: 0; background: #fff; box-shadow: 0 5px 0 #3b198c4d; }
+.spell-slot.ok { border: 0; background: #15803d; color: #fff; box-shadow: 0 5px 0 #0b5a2a; }
+.spell-slot.bad { border: 0; background: #e11d48; color: #fff; box-shadow: 0 5px 0 #9f1239; }
+.spell-caret { position: absolute; left: 30%; right: 30%; bottom: 12%; height: 4px; border-radius: 2px; background: #fff; animation: spellcaret 1s ease-in-out infinite; }
+@keyframes spellcaret { 50% { opacity: .2; } }
+.spell-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 380px; margin: 0 auto; }
+.spell-tile { width: 62px; height: 58px; padding: 0; border: 0; border-radius: 16px; background: #fff; color: #2a1b5e; font: inherit; font-size: 1.6rem; font-weight: 900; box-shadow: 0 5px 0 #3b198c4d; cursor: pointer; }
+.spell-tile.used { background: #2e1a7a40; box-shadow: inset 0 3px 0 #2e1a7a40; cursor: default; }
+.spell-erase { align-self: center; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #2e1a7a59; color: #fff; font: inherit; font-size: .95rem; font-weight: 900; cursor: pointer; }
+.spell-erase:disabled { opacity: .5; }
+@media (max-height: 720px) { .spell { gap: 14px; } .spell-card { min-height: 112px; } .spell-tile { height: 50px; width: 54px; } }
+@media (prefers-reduced-motion: reduce) { .spell-owl, .spell-caret { animation: none; } }
+.spell-slot.given { border: 0; background: transparent; color: #fff; box-shadow: none; cursor: default; text-shadow: 0 2px 0 #3b198c4d; }
+.spell-gap { width: 10px; }
