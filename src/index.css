@@ -882,8 +882,6 @@ img.edit-avatar { width: 64px; height: 64px; }
 /* secondary actions in exercises */
 .level .btn-primary { background: #5b3fd9; color: #fff; box-shadow: 0 5px 0 #3b23a8; border-radius: 16px; font-weight: 900; }
 .level .btn-primary:disabled { background: #e7e2f5; color: #8f87ae; box-shadow: 0 5px 0 #d2caea; }
-@media (max-width: 700px) { .level .ws-list { flex-direction: row; flex-wrap: wrap; justify-content: center; } .level .ws-list li { font-size: 1rem; padding: 4px 12px; } }
-.level .ws-list li { box-shadow: 0 4px 0 #3b198c33; }
 /* Sala de jogos: same header card as a place, games as tidy rows */
 .games-head { position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 5; }
 .games-room .games-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
@@ -895,3 +893,12 @@ img.edit-avatar { width: 64px; height: 64px; }
 .games-room .game-go { flex: none; font-size: 1.8rem; font-weight: 900; color: #b9aedc; }
 .games-room .games-sub { font-weight: 900; text-shadow: 0 2px 0 #3b198c4d; }
 .games-room .home-mission { border-radius: 22px; box-shadow: 0 5px 0 #3b198c40; }
+/* Caça-palavras: the owl holds the word list on top, the grid gets the room below */
+.ws { gap: 14px; }
+.ws-bubble { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; }
+.ws-bubble small { font-size: .82rem; font-weight: 800; color: #6b6290; line-height: 1.25; }
+.level .ws-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+.level .ws-list li { padding: 3px 10px 3px 6px; border-radius: 999px; background: #f1edff; color: #2a1b5e; font-size: .95rem; font-weight: 900; gap: 4px; box-shadow: none; }
+.level .ws-list li .ws-pic { font-size: 1.2rem; }
+.level .ws-list li.done { background: #dcfce7; color: #15803d; opacity: 1; }
+.ws .ws-grid { align-self: center; width: min(440px, 100%); box-sizing: border-box; }

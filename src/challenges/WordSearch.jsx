@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import Pic from '../components/Pic'
+import Mascot from '../components/Mascot'
 import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
@@ -85,31 +86,34 @@ export default function WordSearch({ items, onResult }) {
   }
 
   return (
-    <div className="challenge">
-      <h2 className="prompt">Caça-palavras 🔎</h2>
-      <p className="hint">Toque na primeira letra e depois na última letra da palavra.</p>
-      <div className="ws-wrap">
-        <div className="ws-grid" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
-          {data.grid.map((row, r) =>
-            row.map((ch, c) => (
-              <motion.button
-                key={key(r, c)}
-                className={`ws-cell ${foundCells.has(key(r, c)) ? 'found' : ''} ${start && start[0] === r && start[1] === c ? 'start' : ''} ${flash === key(r, c) ? 'bad' : ''}`}
-                whileTap={{ scale: 0.85 }}
-                onClick={() => tap(r, c)}
-              >
-                {ch}
-              </motion.button>
-            ))
-          )}
+    <div className="challenge lesson ws">
+      <h2 className="prompt left">Caça-palavras 🔎</h2>
+      <div className="owl-say ws-say">
+        <span className="owl-say-owl" aria-hidden="true"><Mascot size={56} /></span>
+        <div className="owl-bubble ws-bubble">
+          <small>Ache estas palavras: toque na primeira letra e depois na última.</small>
+          <ul className="ws-list">
+            {listed.map((it) => (
+              <li key={it.en} className={found.includes(it.en) ? 'done' : ''}>
+                <Pic value={it.emoji} className="ws-pic" /> <span>{it.en}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="ws-list">
-          {listed.map((it) => (
-            <li key={it.en} className={found.includes(it.en) ? 'done' : ''}>
-              <Pic value={it.emoji} className="ws-pic" /> <span>{it.en}</span>
-            </li>
-          ))}
-        </ul>
+      </div>
+      <div className="ws-grid" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
+        {data.grid.map((row, r) =>
+          row.map((ch, c) => (
+            <motion.button
+              key={key(r, c)}
+              className={`ws-cell ${foundCells.has(key(r, c)) ? 'found' : ''} ${start && start[0] === r && start[1] === c ? 'start' : ''} ${flash === key(r, c) ? 'bad' : ''}`}
+              whileTap={{ scale: 0.85 }}
+              onClick={() => tap(r, c)}
+            >
+              {ch}
+            </motion.button>
+          ))
+        )}
       </div>
     </div>
   )
