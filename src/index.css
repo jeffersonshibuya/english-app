@@ -651,3 +651,48 @@ img.edit-avatar { width: 64px; height: 64px; }
 .chip.duo .streak { color: #c2410c; cursor: default; }
 .chip.duo .coins { color: #b26a00; }
 .chip.duo > i { width: 2px; height: 18px; border-radius: 2px; background: #eee9ff; }
+
+/* Minha jornada (redesign "Proposta 2"): zigzag trail, white cards, gold current place */
+.journey-title { gap: 2px; }
+.journey-title .jt-row { display: flex; align-items: center; gap: 10px; }
+.journey-title h1 { margin: 0; font-size: 1.7rem; line-height: 1.1; font-weight: 900; text-shadow: 0 2px 0 #3b198c4d; white-space: nowrap; }
+.jt-count { margin-left: auto; padding: 5px 11px; border-radius: 999px; background: #2e1a7a; font-size: .8rem; font-weight: 900; white-space: nowrap; }
+.journey-title small { font-weight: 700; }
+.trail { position: relative; display: flex; flex-direction: column; padding: 18px 8px 24px; }
+.tstop { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; padding-top: 34px; }
+.tstop:first-child { padding-top: 26px; }
+.tstop.right .tnode-wrap { order: 2; }
+.tstop.right .tcard { order: 1; }
+.tlink { position: absolute; left: 0; top: -30px; width: 100%; height: 76px; overflow: visible; pointer-events: none; z-index: 0; }
+.tlink path { fill: none; stroke: #ffffffb3; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 16; vector-effect: non-scaling-stroke; }
+.tnode-wrap { position: relative; justify-self: center; width: 92px; height: 92px; z-index: 1; }
+.tnode { position: relative; width: 92px; height: 92px; padding: 7px; border: 0; border-radius: 50%; background: #f3efff; box-shadow: 0 7px 0 #3b198c4d; cursor: pointer; }
+.tnode-face { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: linear-gradient(180deg, #e4deff 0 52%, #cfc6f5 52% 100%); }
+.tnode .place-emoji { font-size: 2.5rem; }
+.tnode.current { background: linear-gradient(180deg, #ffe27a, #f5b301); box-shadow: 0 7px 0 #c98400, 0 14px 24px #3b198c59; }
+.tnode.current .tnode-face { background: linear-gradient(180deg, #e4deff 0 52%, #2bb5a8 52%, #1e9c90 100%); }
+.tnode.done { background: linear-gradient(180deg, #a5e8a0, #43a047); box-shadow: 0 7px 0 #2e7d32; }
+.tnode.locked { cursor: default; }
+.tnode.locked .place-emoji { opacity: .45; filter: grayscale(.7); }
+.tlock, .tdone { position: absolute; right: -2px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; font-size: .8rem; font-weight: 900; color: #fff; box-sizing: border-box; }
+.tlock { background: #5b4a9e; }
+.tdone { background: #43a047; top: -2px; bottom: auto; }
+.tnode-pulse { position: absolute; inset: 0; border-radius: 50%; border: 5px solid #ffd54a; animation: tpulse 1.8s ease-out infinite; }
+@keyframes tpulse { from { transform: scale(1); opacity: .85; } to { transform: scale(1.4); opacity: 0; } }
+.tnode-wrap .place-mascot { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); z-index: 2; animation: tbob 2.4s ease-in-out infinite; }
+@keyframes tbob { 0%, 100% { transform: translateX(-50%) translateY(0) rotate(-3deg); } 50% { transform: translateX(-50%) translateY(-6px) rotate(3deg); } }
+.tcard { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 22px; background: #ffffffe0; color: #2a1b5e; box-shadow: 0 6px 0 #3b198c2e; min-width: 0; }
+.tcard.current { background: #fff; gap: 4px; }
+.tcard.locked { background: #ffffffc2; }
+.tcard-tag { align-self: flex-start; font-size: .68rem; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; color: #5b3fd9; }
+.tcard.current .tcard-tag { padding: 2px 8px; border-radius: 999px; background: #fff1c2; color: #8a4b00; }
+.tcard b { font-size: 1.15rem; line-height: 1.15; font-weight: 900; }
+.tcard-sub { font-size: .8rem; font-weight: 700; color: #6b6290; }
+.tcard-progress { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.tcard-progress .place-bar { flex: 1; min-width: 0; margin: 0; background: #eee9ff; height: 8px; }
+.tcard-progress .place-bar span { background: #ffc83d; }
+.tcard-progress small { font-size: .78rem; font-weight: 900; color: #4b3f80; white-space: nowrap; }
+.tcard-go { margin-top: 6px; min-height: 44px; border: 0; border-radius: 14px; background: #5b3fd9; color: #fff; font: inherit; font-size: 1rem; font-weight: 900; box-shadow: 0 4px 0 #3b23a8; cursor: pointer; }
+.tcard-go:active { transform: translateY(2px); box-shadow: 0 2px 0 #3b23a8; }
+.tstop.soon { opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .tnode-pulse, .tnode-wrap .place-mascot { animation: none; } }
