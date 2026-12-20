@@ -4,6 +4,7 @@ import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import AskCard, { AskWork } from '../components/AskCard'
+import { useDifficulty, lookAlike } from '../lib/difficulty'
 
 const EXTRA = 'abcdefghijklmnoprstuwy'
 
@@ -11,10 +12,14 @@ const EXTRA = 'abcdefghijklmnoprstuwy'
 // Tap a letter in the answer to take it back, or "Apagar" for the last one.
 export default function SpellTiles({ item, onResult }) {
   const word = item.en
+  const { similar } = useDifficulty()
+  // similar (difficulty): three extra letters that look or sound like letters of the word
   const tiles = useMemo(() => {
-    const extras = shuffle(EXTRA.split('').filter((c) => !word.includes(c))).slice(0, 2)
+    const near = similar ? shuffle([...new Set([...word].flatMap((c) => [...lookAlike(c)]))].filter((c) => !word.includes(c))) : []
+    const rest = shuffle(EXTRA.split('').filter((c) => !word.includes(c) && !near.includes(c)))
+    const extras = [...near, ...rest].slice(0, similar ? 3 : 2)
     return shuffle([...word.split(''), ...extras]).map((ch, i) => ({ ch, id: i }))
-  }, [word])
+  }, [word, similar])
   const [slots, setSlots] = useState(() => word.split('').map(() => null)) // tile id per letter, or null
   const [checked, setChecked] = useState(false)
 

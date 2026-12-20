@@ -56,3 +56,13 @@ export function AskWork({ label = 'Sua resposta', className = '', children }) {
     </section>
   )
 }
+
+// "💡 Dica": shows the Portuguese translation when the level hides it (difficulty.ptHint).
+// Goes in AskCard's `actions`, next to the audio buttons.
+export function HintButton({ onClick }) {
+  return (
+    <motion.button className="ask-link ask-hint" whileTap={{ scale: 0.92 }} onClick={onClick} aria-label="Mostrar a tradução em português" title="Mostrar a tradução">
+      💡 Dica
+    </motion.button>
+  )
+}

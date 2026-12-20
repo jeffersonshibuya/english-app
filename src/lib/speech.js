@@ -5,6 +5,17 @@ let voice = null
 let manifest = null // text -> file name
 let current = null
 
+// Speed of the English voice, set by the level (difficulty.audioRate, ~0.85 to 1).
+// It is a Web Speech rate (0.9 was the old fixed value); recorded MP3s play at their own speed
+// at 0.9, so they get rate / 0.9 (a little slower in level 1, a little faster from level 3).
+// The 🐢 button is always clearly slower than the chosen speed.
+let rate = 0.9
+export function setSpeechRate(r) {
+  if (Number.isFinite(r) && r > 0) rate = Math.min(1.3, Math.max(0.5, r))
+}
+const slowRate = () => Math.max(0.45, rate * 0.62)
+const fileRate = (slow) => (slow ? Math.max(0.6, (rate / 0.9) * 0.72) : rate / 0.9)
+
 // Free neural voices: Microsoft Edge ships "Natural" voices (Jenny, Aria...) at no cost.
 const PREFERRED = [
   /Microsoft (Jenny|Aria).*Natural/i,
@@ -46,7 +57,7 @@ function speakBrowser(text, slow) {
   const u = new SpeechSynthesisUtterance(text)
   u.lang = 'en-US'
   if (voice) u.voice = voice
-  u.rate = slow ? 0.55 : 0.9
+  u.rate = slow ? slowRate() : rate
   u.pitch = 1.05
   synth.speak(u)
 }
@@ -59,7 +70,7 @@ export function speak(text, { slow = false } = {}) {
     current?.pause()
     const a = new Audio(`./audio/${file}`)
     a.preservesPitch = true
-    a.playbackRate = slow ? 0.7 : 1
+    a.playbackRate = fileRate(slow)
     current = a
     a.play().catch(() => speakBrowser(text, slow))
   } catch {
@@ -102,7 +113,7 @@ export function speakDialogue(lines, { onLine, onEnd, slow = false } = {}) {
     else if (voice) u.voice = voice
     // same voice for both? change the pitch so the speakers still sound different
     u.pitch = b ? (other ? 1 : 0.7) : 1.15
-    u.rate = slow ? 0.6 : 0.88
+    u.rate = slow ? slowRate() * 1.1 : rate * 0.98 // dialogues: a bit slower, it's a lot to follow
     u.onstart = () => !stopped && onLine?.(i)
     u.onend = () => setTimeout(() => say(i + 1), 350)
     u.onerror = () => setTimeout(() => say(i + 1), 50)

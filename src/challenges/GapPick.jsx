@@ -4,21 +4,28 @@ import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import { gapFull } from '../data/levels/index.js'
-import AskCard, { AskWork, AskEmoji } from '../components/AskCard'
+import AskCard, { AskWork, AskEmoji, HintButton } from '../components/AskCard'
+import { usePtHint } from '../lib/difficulty'
 
 // Pick the missing word. After answering, the full sentence is spoken.
+// When the level hides the Portuguese (difficulty.ptHint) the English sentence, its context and the
+// picture are the prompt: no audio before answering, it would say the answer.
 export default function GapPick({ item, onResult }) {
   const options = useMemo(() => shuffle(item.options), [item])
   const [chosen, setChosen] = useState(null)
   const done = chosen !== null
   const [before, after] = item.text.split('___')
+  const pt = usePtHint(gapFull(item))
 
   const choose = (opt) => {
     if (done) return
     setChosen(opt)
     const ok = opt === item.answer
     if (ok) sfx.correct()
-    else sfx.wrong()
+    else {
+      sfx.wrong()
+      pt.miss()
+    }
     speak(gapFull(item))
     onResult(ok, gapFull(item))
   }
@@ -26,7 +33,8 @@ export default function GapPick({ item, onResult }) {
   return (
     <div className="challenge">
       <h2 className="prompt left">Complete a frase</h2>
-      <AskCard media={<AskEmoji value={item.emoji} />} label="Em português" title={`“${item.pt}”`} titleClass="ask-sentence">
+      <AskCard media={<AskEmoji value={item.emoji} />} label={pt.show ? 'Em português' : 'Complete a frase em inglês'}
+        title={pt.show ? `“${item.pt}”` : null} titleClass="ask-sentence" actions={!pt.show && <HintButton onClick={pt.reveal} />}>
       <motion.div className="gap-sentence" animate={done && chosen !== item.answer ? { x: [0, -10, 10, -6, 6, 0] } : {}}>
         {before}
         <span className={`gap-blank ${done ? (chosen === item.answer ? 'right' : 'wrong') : ''}`}>{done ? item.answer : '?'}</span>

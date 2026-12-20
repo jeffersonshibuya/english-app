@@ -7,6 +7,7 @@ import { sfx } from '../lib/sfx'
 import AskCard, { AskWork } from '../components/AskCard'
 import { sample, shuffle } from '../lib/util'
 import { CATEGORIES, RUSH_WORDS, RUSH_MODES, RUSH_SECONDS } from '../data/arcade'
+import { useDifficulty } from '../lib/difficulty'
 import './arcade.css'
 
 const mult = (streak) => Math.min(5, 1 + Math.floor(streak / 3))
@@ -20,15 +21,17 @@ function zoneAt(info) {
   return el?.dataset.zone ?? null
 }
 
-// Race against the clock: three game modes with drag and drop or taps, combos and a 60-second timer.
+// Race against the clock: three game modes with drag and drop or taps, combos and a timer.
+// The time comes from the level (difficulty.rushSeconds): less time in higher levels.
 export default function TimeRush({ onResult, extra }) {
+  const SECS = useDifficulty().rushSeconds ?? RUSH_SECONDS
   const [records, setRecords] = useState(() => extra?.records ?? {}) // updated locally when a record is beaten
   const [mode, setMode] = useState(null)
   const [phase, setPhase] = useState('menu') // menu | ready | play | over
   const [count, setCount] = useState(3)
   const [score, setScore] = useState(0)
   const [streak, setStreak] = useState(0)
-  const [left, setLeft] = useState(RUSH_SECONDS)
+  const [left, setLeft] = useState(SECS)
   const [pops, setPops] = useState([]) // floating "+20" texts
   const [newRecord, setNewRecord] = useState(false)
   const endAt = useRef(0)
@@ -40,11 +43,11 @@ export default function TimeRush({ onResult, extra }) {
     sfx.tap()
     const t = setTimeout(() => {
       if (count > 0) return setCount(count - 1)
-      endAt.current = Date.now() + RUSH_SECONDS * 1000
+      endAt.current = Date.now() + SECS * 1000
       setPhase('play')
     }, count > 0 ? 700 : 400)
     return () => clearTimeout(t)
-  }, [phase, count])
+  }, [phase, count, SECS])
 
   // time is up: keep the record
   const scoreRef = useRef(0)
@@ -78,7 +81,7 @@ export default function TimeRush({ onResult, extra }) {
     setMode(m)
     setScore(0)
     setStreak(0)
-    setLeft(RUSH_SECONDS)
+    setLeft(SECS)
     setCount(3)
     scoreRef.current = 0
     setPhase('ready')
@@ -111,7 +114,7 @@ export default function TimeRush({ onResult, extra }) {
     return (
       <div className="challenge arcade">
         <h2 className="prompt left">⏱️ Corrida contra o tempo</h2>
-        <AskCard media={<span className="ask-pic ask-emoji" aria-hidden="true">⏱️</span>} label="Corrida" title={`${RUSH_SECONDS} segundos`} sub="Acertos seguidos multiplicam os pontos!" />
+        <AskCard media={<span className="ask-pic ask-emoji" aria-hidden="true">⏱️</span>} label="Corrida" title={`${SECS} segundos`} sub="Acertos seguidos multiplicam os pontos!" />
         <AskWork label="Escolha o modo">
         <div className="rush-modes">
           {RUSH_MODES.map((m, i) => (
@@ -155,7 +158,7 @@ export default function TimeRush({ onResult, extra }) {
         <motion.span key={mult(streak)} className={`rush-combo x${mult(streak)}`} initial={{ scale: 1.6 }} animate={{ scale: 1 }}>x{mult(streak)}</motion.span>
         <span className="rush-time">{Math.ceil(left)}s</span>
       </div>
-      <div className="rush-bar"><span style={{ transform: `scaleX(${left / RUSH_SECONDS})` }} className={left < 10 ? 'low' : ''} /></div>
+      <div className="rush-bar"><span style={{ transform: `scaleX(${left / SECS})` }} className={left < 10 ? 'low' : ''} /></div>
       <div className="rush-pops" aria-hidden="true">
         <AnimatePresence>
           {pops.map((p) => (

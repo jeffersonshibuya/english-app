@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Pic from '../components/Pic'
 import { speakDialogue } from '../lib/speech'
 import { sfx } from '../lib/sfx'
-import AskCard, { AskWork } from '../components/AskCard'
+import AskCard, { AskWork, HintButton } from '../components/AskCard'
+import { usePtHint } from '../lib/difficulty'
 
 const withVoice = (d) => d.lines.map((l) => ({ ...l, voice: (l.s === 'a' ? d.a : d.b).voice }))
 
@@ -41,6 +42,7 @@ function Speaker({ p, talking, side }) {
 export function DialogueListen({ item: d, onResult }) {
   const { line, plays, play } = usePlayer(d)
   const [showText, setShowText] = useState(false)
+  const pt = usePtHint(d.id) // translation under each line of the text (difficulty.ptHint)
   const [started, setStarted] = useState(false)
   const [canGo, setCanGo] = useState(false)
   const speaking = line >= 0 ? d.lines[line].s : null
@@ -70,7 +72,7 @@ export function DialogueListen({ item: d, onResult }) {
                 <span>{(l.s === 'a' ? d.a : d.b).emoji}</span>
                 <span>
                   {l.en}
-                  <small>{l.pt}</small>
+                  {pt.show && <small>{l.pt}</small>}
                 </span>
               </p>
             ))}
@@ -92,6 +94,7 @@ export function DialogueListen({ item: d, onResult }) {
       {started && (
         <div className="dlg-actions">
           <button className="link-btn ink" onClick={() => setShowText(!showText)}>{showText ? '🙈 Esconder texto' : '📝 Mostrar texto'}</button>
+          {showText && !pt.show && <button className="link-btn ink" onClick={pt.reveal}>💡 Português</button>}
           <motion.button className="btn btn-primary" disabled={!ready} whileTap={{ scale: 0.92 }} onClick={() => onResult(true, '', { silent: true })}>
             Responder perguntas ➜
           </motion.button>
@@ -109,19 +112,24 @@ export function DialogueQuestion({ item, options, onResult }) {
   const [chosen, setChosen] = useState(null)
   const done = chosen !== null
   const speaking = line >= 0 ? d.lines[line].s : null
+  const pt = usePtHint(q.q) // translation of the question (difficulty.ptHint)
   const choose = (o) => {
     if (done) return
     setChosen(o.en)
     const ok = o.en === q.answer
     if (ok) sfx.correct()
-    else sfx.wrong()
+    else {
+      sfx.wrong()
+      pt.miss()
+    }
     onResult(ok, q.answer)
   }
   return (
     <div className="challenge dialogue">
       <h2 className="prompt left">🎧 {d.title}</h2>
       <AskCard media={<span className="ask-pic ask-duo" aria-hidden="true"><span className={speaking === 'a' ? 'talking' : ''}>{d.a.emoji}</span><span className={speaking === 'b' ? 'talking' : ''}>{d.b.emoji}</span></span>}
-        label={`Pergunta · ${d.place}`} title={q.q} titleClass="ask-sentence" sub={q.pt} onListen={() => play()} listenLabel="Ouvir a conversa" />
+        label={`Pergunta · ${d.place}`} title={q.q} titleClass="ask-sentence" sub={pt.show ? q.pt : null} onListen={() => play()} listenLabel="Ouvir a conversa"
+        actions={!pt.show && <HintButton onClick={pt.reveal} />} />
       <AskWork label="Escolha a resposta">
       <div className="grid-cards story-options">
         {options.map((o) => {

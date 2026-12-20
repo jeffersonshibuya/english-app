@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Pic from '../components/Pic'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
-import AskCard, { AskWork, AskEmoji } from '../components/AskCard'
+import AskCard, { AskWork, AskEmoji, HintButton } from '../components/AskCard'
+import { usePtHint } from '../lib/difficulty'
 const storyText = (st) => st.panels.map((p) => p.en).join(' ')
 
 // Read the story panel by panel, with audio. Then the questions come.
@@ -40,20 +41,27 @@ export function StoryQuestion({ item, options, onResult }) {
   const { story, q } = item
   const [chosen, setChosen] = useState(null)
   const done = chosen !== null
+  const pt = usePtHint(q.q) // translation of the question (difficulty.ptHint)
   const choose = (o) => {
     if (done) return
     setChosen(o.en)
     const ok = o.en === q.answer
     if (ok) sfx.correct()
-    else sfx.wrong()
+    else {
+      sfx.wrong()
+      pt.miss()
+    }
     onResult(ok, q.answer)
   }
   return (
     <div className="challenge story">
       <h2 className="prompt left">📖 {story.title}</h2>
       <AskCard media={<AskEmoji value={story.panels[0].emoji} />}
-        label="Pergunta" title={q.q} titleClass="ask-sentence" sub={q.pt} say={q.q}
-        actions={<button className="ask-link" onClick={() => speak(storyText(story))}>📖 História</button>} />
+        label="Pergunta" title={q.q} titleClass="ask-sentence" sub={pt.show ? q.pt : null} say={q.q}
+        actions={<>
+          <button className="ask-link" onClick={() => speak(storyText(story))}>📖 História</button>
+          {!pt.show && <HintButton onClick={pt.reveal} />}
+        </>} />
       <AskWork label="Escolha a resposta">
       <div className="grid-cards story-options">
         {options.map((o) => {

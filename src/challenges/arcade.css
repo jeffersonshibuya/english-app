@@ -76,3 +76,14 @@
 .rush-prompt-pic.pic-text { font-size: 1.8rem; color: var(--primary); }
 .rush-sky { position: relative; width: 100%; height: 380px; border-radius: 24px; background: linear-gradient(180deg, #ffffff14, #ffffff33); overflow: hidden; box-shadow: inset 0 -6px 0 #ffffff33; }
 .rush-bubble { position: absolute; top: 0; width: 22%; padding: 12px 4px; border-radius: 999px; background: radial-gradient(circle at 30% 30%, #ffffff, #e6dcff); color: var(--ink); font-weight: 900; font-size: 1.05rem; box-shadow: 0 4px 10px #0003; will-change: transform; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Word search sizes by level (difficulty.grid: 8 to 12+). The grid is a square: it gets narrower when the
+   screen is short so it never needs scrolling, and the letters shrink with the number of cells (--n). */
+.ws .ws-grid { width: min(440px, 100%, max(250px, calc(100dvh - 380px))); --cell: calc(min(440px, 92vw) / var(--n, 8)); }
+.ws .ws-grid .ws-cell { font-size: clamp(.72rem, calc(var(--cell) * .5), 1.35rem); }
+.ws .ws-grid.ws-big { gap: 2px; padding: 6px; }
+.ws .ws-grid.ws-big .ws-cell { border-radius: 5px; }
+.ws-how { display: block; color: #8a7fb8; font-size: .75rem; }
+
+/* "💡 Dica": shows the Portuguese translation when the level hides it (difficulty.ptHint) */
+.ask-hint { background: #fff6d6; color: #8a5a00; }

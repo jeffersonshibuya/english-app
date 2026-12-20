@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import AskCard, { AskWork } from '../components/AskCard'
+import AskCard, { AskWork, HintButton } from '../components/AskCard'
+import { usePtHint } from '../lib/difficulty'
 import { sfx } from '../lib/sfx'
 import LetterCounter, { wordCount } from '../components/LetterCounter'
 
@@ -13,6 +14,7 @@ export default function Dictation({ item, onResult }) {
   const [value, setValue] = useState('')
   const [result, setResult] = useState(null) // per-word marks after checking
   const input = useRef(null)
+  const pt = usePtHint(target) // the audio is the prompt; the Portuguese is help (difficulty.ptHint)
   useEffect(() => input.current?.focus(), [])
 
   const submit = (e) => {
@@ -24,15 +26,18 @@ export default function Dictation({ item, onResult }) {
     const ok = marks.every((m) => m.ok) && got.length === want.length
     setResult(marks)
     if (ok) sfx.correct()
-    else sfx.wrong()
+    else {
+      sfx.wrong()
+      pt.miss()
+    }
     onResult(ok, target)
   }
 
   return (
     <div className="challenge">
       <h2 className="prompt left">Ditado: ouça e escreva a frase</h2>
-      <AskCard media={<span className="ask-pic ask-emoji" aria-hidden="true">🎧</span>} label="Em português" title={`“${item.pt}”`} titleClass="ask-sentence"
-        sub={`${item.words.length} palavras em inglês`} say={target} />
+      <AskCard media={<span className="ask-pic ask-emoji" aria-hidden="true">🎧</span>} label={pt.show ? 'Em português' : 'Ditado'} title={pt.show ? `“${item.pt}”` : 'Ouça e escreva a frase'} titleClass={pt.show ? 'ask-sentence' : ''}
+        sub={`${item.words.length} palavras em inglês`} say={target} actions={!pt.show && <HintButton onClick={pt.reveal} />} />
       <AskWork>
       <LetterCounter typed={wordCount(value)} total={item.words.length} unit="palavras" />
       <motion.form onSubmit={submit} className="type-form" animate={result && !result.every((m) => m.ok) ? { x: [0, -10, 10, -6, 6, 0] } : {}}>

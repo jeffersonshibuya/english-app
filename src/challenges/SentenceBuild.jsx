@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
 import { motion, LayoutGroup } from 'framer-motion'
 import VerbScene from '../components/VerbScene'
-import AskCard, { AskWork, AskEmoji } from '../components/AskCard'
+import AskCard, { AskWork, AskEmoji, HintButton } from '../components/AskCard'
+import { useDifficulty, usePtHint } from '../lib/difficulty'
 import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
@@ -13,6 +14,12 @@ const inside = (r, p) => r && p.x >= r.left && p.x <= r.right && p.y >= r.top &&
 export default function SentenceBuild({ item, onResult }) {
   const target = item.words.join(' ')
   const spoken = target + (item.end ?? '')
+  // Portuguese prompt (difficulty.ptHint). In "Montar frases" (grammar 'build', it has a stepTitle) translating
+  // the Portuguese into English IS the exercise, so 'afterMiss' keeps it on screen there; only 'hint' hides it.
+  // Hidden: the English sentence plays on its own and the child orders what was heard (picture helps).
+  const { ptHint } = useDifficulty()
+  const pt = usePtHint(spoken, item.stepTitle && ptHint === 'afterMiss' ? 'always' : undefined)
+  const audio = ptHint !== 'always' || !pt.show // audio buttons whenever the level is past "always"
   const blocks = useMemo(() => {
     let s = shuffle(item.words.map((w, i) => ({ w, id: i })))
     // avoid showing it already solved
@@ -69,7 +76,10 @@ export default function SentenceBuild({ item, onResult }) {
     const ok = line.map(word).join(' ') === target
     setResult(ok ? 'right' : 'wrong')
     if (ok) sfx.correct()
-    else sfx.wrong()
+    else {
+      sfx.wrong()
+      pt.miss()
+    }
     speak(spoken)
     onResult(ok, spoken)
   }
@@ -90,7 +100,9 @@ export default function SentenceBuild({ item, onResult }) {
       <h2 className="prompt left">Monte a frase</h2>
       <AskCard
         media={item.anim ? <div className="ask-scene"><VerbScene emoji={item.emoji} anim={item.anim} prop={item.prop} size={64} /></div> : <AskEmoji value={item.emoji} />}
-        label={item.stepTitle ?? 'Em português'} title={`“${item.pt}”`} titleClass="ask-sentence" sub={`${blocks.length} palavras em inglês`} />
+        label={item.stepTitle ?? (pt.show ? 'Em português' : 'Em inglês')} title={pt.show ? `“${item.pt}”` : 'Ouça e monte a frase'}
+        titleClass={pt.show ? 'ask-sentence' : ''} sub={`${blocks.length} palavras em inglês`}
+        say={audio ? spoken : undefined} autoPlay={!pt.show} actions={!pt.show && <HintButton onClick={pt.reveal} />} />
       <AskWork label="Arraste ou toque nas palavras">
       <LayoutGroup>
         <motion.div ref={lineRef} className={`sentence-line ${result ?? ''} ${over ? 'over' : ''}`} animate={result === 'wrong' ? { x: [0, -10, 10, -6, 6, 0] } : {}}>

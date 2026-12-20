@@ -3,10 +3,13 @@ import { motion } from 'framer-motion'
 import AskCard, { AskWork } from '../components/AskCard'
 import { sfx } from '../lib/sfx'
 import LetterCounter, { letters } from '../components/LetterCounter'
+import { useDifficulty } from '../lib/difficulty'
 
-// Hear the word, see the picture, type it. First letter is shown as a hint.
+// Hear the word, see the picture, type it. First letter and size are shown as a hint
+// only while the level allows it (difficulty.typeHint); the letter counter always stays.
 export default function SpellType({ item, onResult }) {
   const word = item.en
+  const { typeHint } = useDifficulty()
   const [value, setValue] = useState('')
   const [result, setResult] = useState(null)
   const input = useRef(null)
@@ -26,7 +29,7 @@ export default function SpellType({ item, onResult }) {
     <div className="challenge">
       <h2 className="prompt left">Ouça e escreva a palavra</h2>
       <AskCard pic={item.emoji} label="Em português" title={item.pt} say={word}
-        sub={<>Começa com <b>{word[0]}</b> · {letters(word)} letras</>} />
+        sub={typeHint ? <>Começa com <b>{word[0]}</b> · {letters(word)} letras</> : null} />
       <AskWork>
       <LetterCounter typed={letters(value)} total={letters(word)} />
       <motion.form onSubmit={submit} className="type-form" animate={result === 'wrong' ? { x: [0, -10, 10, -6, 6, 0] } : {}}>

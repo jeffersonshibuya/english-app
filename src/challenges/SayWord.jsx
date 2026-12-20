@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import AskCard, { AskWork } from '../components/AskCard'
+import AskCard, { AskWork, HintButton } from '../components/AskCard'
+import { usePtHint } from '../lib/difficulty'
 import { sfx } from '../lib/sfx'
 
 const SR = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null
@@ -18,6 +19,7 @@ function close(a, b) {
 
 // Say the word into the microphone. A bonus: never counts as a mistake.
 export default function SayWord({ item, onResult }) {
+  const pt = usePtHint(item.en) // meaning under the word (difficulty.ptHint)
   const [state, setState] = useState('idle') // idle | listening | heard | ok
   const [heard, setHeard] = useState('')
   const [tries, setTries] = useState(0)
@@ -52,7 +54,8 @@ export default function SayWord({ item, onResult }) {
   return (
     <div className="challenge">
       <h2 className="prompt left">Fale em inglês!</h2>
-      <AskCard pic={item.emoji} label="Fale em voz alta" title={item.en} sub={item.pt} say={item.en} />
+      <AskCard pic={item.emoji} label="Fale em voz alta" title={item.en} sub={pt.show ? item.pt : null} say={item.en}
+        actions={!pt.show && <HintButton onClick={pt.reveal} />} />
       <AskWork label="Sua vez de falar">
       <motion.button className={`mic-btn ${state}`} whileTap={{ scale: 0.9 }} onClick={listen} animate={state === 'listening' ? { scale: [1, 1.12, 1] } : {}} transition={{ repeat: state === 'listening' ? Infinity : 0, duration: 1 }}>
         {state === 'ok' ? '✅' : '🎤'}

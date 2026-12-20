@@ -4,20 +4,27 @@ import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import AskCard, { AskWork } from '../components/AskCard'
+import { useDifficulty, lookAlike } from '../lib/difficulty'
 
 const ABC = 'abcdefghijklmnopqrstuvwxyz'
 
 // Some letters are missing: tap letters to fill the blanks, then "Verificar" (same look as Soletrar).
 export default function CompleteWord({ item, onResult }) {
   const word = item.en
+  const { similar } = useDifficulty()
+  // similar (difficulty): one more missing letter, and the extra letters look or sound like the right ones
   const { hidden, choices } = useMemo(() => {
     const idx = [...word].map((c, i) => i).filter((i) => i > 0 && /[a-z]/i.test(word[i]))
-    const n = word.length <= 4 ? 1 : word.length <= 7 ? 2 : 3
+    const base = word.length <= 4 ? 1 : word.length <= 7 ? 2 : 3
+    const n = Math.min(idx.length, base + (similar && word.length > 3 ? 1 : 0))
     const hidden = shuffle(idx).slice(0, n).sort((a, b) => a - b)
     const need = hidden.map((i) => word[i].toLowerCase())
-    const extra = shuffle(ABC.split('').filter((c) => !need.includes(c))).slice(0, 4 - Math.min(n, 2) + 1)
+    const count = 4 - Math.min(n, 2) + 1
+    const near = similar ? shuffle([...new Set(need.flatMap((c) => [...lookAlike(c)]))].filter((c) => !need.includes(c))) : []
+    const rest = shuffle(ABC.split('').filter((c) => !need.includes(c) && !near.includes(c)))
+    const extra = [...near, ...rest].slice(0, count)
     return { hidden, choices: shuffle([...need, ...extra]).map((ch, id) => ({ ch, id })) }
-  }, [word])
+  }, [word, similar])
   const [fill, setFill] = useState(() => hidden.map(() => null)) // choice id per blank, or null
   const [checked, setChecked] = useState(false)
 
