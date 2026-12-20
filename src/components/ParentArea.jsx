@@ -44,6 +44,14 @@ export default function ParentArea({ state, setState, cloud, onClose }) {
   const hasPin = Boolean(state.settings.parentPin)
   const [unlocked, setUnlocked] = useState(false)
   const [resetting] = useState(() => readFlag())
+  // header blends into the page at the top and turns into a glass bar once the page scrolls
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
 
   const savePin = async (pin) => {
     const parentPin = await makeCred(pin)
@@ -61,7 +69,7 @@ export default function ParentArea({ state, setState, cloud, onClose }) {
 
   return (
     <div className={`parents ${unlocked && cloud?.on ? 'with-tabs' : ''}`}>
-      <header className="parents-top">
+      <header className={`parents-top ${scrolled ? 'scrolled' : ''}`}>
         <h1>👨‍👩‍👧 Área dos pais</h1>
         <button className="icon-btn" onClick={onClose} aria-label="Fechar área dos pais">✕</button>
       </header>

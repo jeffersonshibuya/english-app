@@ -2,8 +2,14 @@
    tab bar at the bottom. Same look as the rest of the app (purple background, white cards). */
 .parents { position: relative; z-index: 1; width: min(560px, 100%); margin: 0 auto; padding: 10px 14px 32px; display: flex; flex-direction: column; gap: 14px; color: #fff; min-height: 100dvh; }
 .parents.with-tabs { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-.parents-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -10px -14px 0; padding: 10px 16px; background: #7a5cffd9; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 14px #0002; }
-.parents-top h1 { font-size: 1.45rem; margin: 0; text-shadow: 0 2px 0 #0003; }
+.screen:has(> .parents), .screen:has(> * > .parents) { padding-top: 0; overflow-x: clip; }
+.parents-top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -10px -14px 0; padding: max(14px, env(safe-area-inset-top)) 16px 12px; isolation: isolate; transition: padding .2s; }
+/* full-width background behind the centered column; invisible until the page scrolls */
+.parents-top::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: #6f55f2cc; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 6px 18px #1a103d2e; border-bottom: 1px solid #ffffff2e; opacity: 0; transition: opacity .2s; }
+.parents-top.scrolled { padding-bottom: 10px; }
+.parents-top.scrolled::before { opacity: 1; }
+.parents-top .icon-btn { background: #ffffff2e; }
+.parents-top h1 { font-size: 1.45rem; margin: 0; text-shadow: 0 2px 0 #0003; display: flex; align-items: center; gap: 8px; }
 .pa-content { display: flex; flex-direction: column; gap: 18px; }
 
 /* sections and grouped rows */
@@ -152,7 +158,7 @@
 .pa-wish .pa-inline-btns { flex-wrap: nowrap; gap: 8px; }
 .pa-wish .pa-inline-btns .btn { flex: 1; min-width: 0; padding: 10px 12px; font-size: 1rem; }
 /* Long lists: sub-sections, filters and "show more" */
-.pa-subtabs { position: sticky; top: 72px; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: #ffffffeb; box-shadow: 0 4px 14px #1a103d26; backdrop-filter: blur(6px); }
+.pa-subtabs { position: sticky; top: calc(max(14px, env(safe-area-inset-top)) + 58px); z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: #ffffffeb; box-shadow: 0 4px 14px #1a103d26; backdrop-filter: blur(6px); }
 .pa-subtabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 2px; border-radius: 12px; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 800; font-size: .8rem; cursor: pointer; min-width: 0; }
 .pa-subtabs-ico { position: relative; font-size: 1.15rem; line-height: 1; }
 .pa-subtabs-ico .pa-subtabs-n { position: absolute; top: -6px; left: 70%; }
