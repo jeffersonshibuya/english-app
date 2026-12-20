@@ -264,4 +264,3 @@ export const DIALOGUES = [
   },
 ].map((d) => ({ ...d, lines: d.lines.map(([s, en, pt]) => ({ s, en, pt })) }))
 
-export const dialogueText = (d) => d.lines.map((l) => l.en).join(' ')

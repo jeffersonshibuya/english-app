@@ -1,6 +1,6 @@
 // "Montar frases": a grammar ladder, from simple present to questions in the past.
 // build: put the words in order (drag or tap). choose: pick the right verb form (GapPick shape).
-// The child climbs the ladder by total stars (see grammarStepFor).
+// The child climbs the ladder by the stars won in this level (see src/lib/grammar.js).
 
 // The final . or ? is not a tile: it is shown at the end of the line.
 const B = (sentence, pt, emoji) => {
@@ -125,27 +125,3 @@ export const GRAMMAR_STEPS = [
     ],
   },
 ]
-
-// Which steps a child can play, by total stars: one more step every 12 stars.
-export function grammarStepFor(totalStars = 0) {
-  return Math.min(GRAMMAR_STEPS.length, 1 + Math.floor(totalStars / 12))
-}
-
-// A round of n challenges: mostly from the two highest open steps, alternating build and choose.
-export function grammarRound(totalStars, n = 8, pickFn = (arr) => arr[Math.floor(Math.random() * arr.length)]) {
-  const top = grammarStepFor(totalStars)
-  const steps = GRAMMAR_STEPS.slice(0, top)
-  const focus = steps.slice(-2)
-  const used = new Set()
-  const out = []
-  for (let i = 0; out.length < n && i < n * 6; i++) {
-    const step = i % 4 === 3 ? pickFn(steps) : pickFn(focus)
-    const choose = out.length % 3 === 2
-    const item = pickFn(choose ? step.choose : step.build)
-    const key = choose ? item.text : item.words.join(' ')
-    if (used.has(key)) continue
-    used.add(key)
-    out.push(choose ? { kind: 'gap', item: { ...item, step: step.id } } : { kind: 'build', item: { ...item, step: step.id, stepTitle: step.title } })
-  }
-  return out
-}

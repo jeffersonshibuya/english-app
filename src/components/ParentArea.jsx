@@ -4,7 +4,8 @@ import Avatar from './Avatar'
 import { deletePhoto } from '../photo/photoStore'
 import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
 import { streak } from '../lib/storage'
-import { WORLDS, INDEX } from '../data/worlds'
+import { LEVELS, INDEX } from '../data/levels/index.js'
+const WORLDS = LEVELS[0].worlds
 import { weekReport } from '../lib/activity'
 import './ParentArea.css'
 

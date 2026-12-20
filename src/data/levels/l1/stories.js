@@ -119,4 +119,3 @@ export const STORIES = [
   },
 ]
 
-export const storyText = (st) => st.panels.map((p) => p.en).join(' ')

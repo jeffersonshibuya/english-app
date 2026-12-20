@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { shuffle } from '../lib/util'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
-import { gapFull } from '../data/worlds'
+import { gapFull } from '../data/levels/index.js'
 import AskCard, { AskWork, AskEmoji } from '../components/AskCard'
 
 // Pick the missing word. After answering, the full sentence is spoken.

@@ -1,11 +1,11 @@
-// All game content. Each world has 6 levels; each level has a plan of challenge kinds.
+// Level 1 (Explorador): the 9 places of town. Each world has 6 lessons (kept in `levels`, a legacy name); each level has a plan of challenge kinds.
 //   listen   - hear the word, pick the picture
 //   tiles    - tap letters to spell (single words only)
 //   type     - type the word
 //   verb     - watch the animation, pick the verb (items need `anim`)
 //   sentence - build the sentence with word blocks
 //   gap      - pick the missing word in a sentence (grammar)
-import { WORLD1, ANIMALS_1, ANIMALS_2, VERBS_1, VERBS_2, SENTENCES } from './world1.js'
+import { WORLD1, ANIMALS_1, ANIMALS_2, VERBS_1, VERBS_2, SENTENCES } from './words-animals.js'
 
 const w = (en, pt, emoji, extra = {}) => ({ en, pt, emoji, ...extra })
 const s = (text, pt, emoji, anim = 'bounce', prop) => ({ words: text.split(' '), pt, emoji, anim, prop })
@@ -361,20 +361,3 @@ const PLACES = {
 }
 export const WORLDS = [WORLD0, { ...WORLD1, theme: 'forest', deco: ['🌳', '🌴', '🌻', '🍄'] }, WORLD2, WORLD3, WORLD4, WORLD5, WORLD6, WORLD7, WORLD8]
   .map((x) => ({ ...x, place: PLACES[x.id][0], placeEmoji: PLACES[x.id][1] }))
-
-// Full sentence text for a gap item (used for audio and answers)
-export const gapFull = (gp) => gp.text.replace('___', gp.answer)
-
-// Index of everything a child can miss, for the "practice mistakes" mode.
-export const INDEX = (() => {
-  const idx = {}
-  const words = [GREET, MANNERS, ABC_1, ABC_2, ANIMALS_1, ANIMALS_2, VERBS_1, VERBS_2, FAMILY, HOME, FOOD, COLORS, SCHOOL, NUM_1, NUM_2, ROUTINE, DAYS, VERBS_3, FEELINGS, CLOTHES, WEATHER, BODY, TOWN].flat()
-  words.forEach((it) => (idx[it.en] = { type: 'word', item: it }))
-  ;[BASIC_SENT, SENTENCES, FAMILY_SENT, FOOD_SENT, SCHOOL_SENT, DAY_SENT, Q_SENT, WEATHER_SENT, TOWN_SENT].flat().forEach((it) => (idx[it.words.join(' ')] = { type: 'sentence', item: it }))
-  ;[BASIC_GAPS, FAMILY_GAPS, FOOD_GAPS, SCHOOL_GAPS, DAY_GAPS, Q_GAPS, WEATHER_GAPS, TOWN_GAPS].flat().forEach((it) => (idx[gapFull(it)] = { type: 'gap', item: it }))
-  return idx
-})()
-export const ALL_WORDS = Object.values(INDEX).filter((x) => x.type === 'word').map((x) => x.item)
-
-// Every text the game can speak (used by the audio generator)
-export const ALL_SPEECH = Object.keys(INDEX)

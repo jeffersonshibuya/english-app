@@ -4,7 +4,7 @@ import Pic from '../components/Pic'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
 import AskCard, { AskWork, AskEmoji } from '../components/AskCard'
-import { storyText } from '../data/stories'
+const storyText = (st) => st.panels.map((p) => p.en).join(' ')
 
 // Read the story panel by panel, with audio. Then the questions come.
 export function StoryRead({ item: story, onResult }) {

@@ -1,4 +1,5 @@
-import { WORLDS } from './worlds'
+import { LEVELS } from './levels/index.js'
+const WORLDS = LEVELS[0].worlds
 import { streak } from '../lib/storage'
 
 const totalStars = (p) => Object.values(p.stars).reduce((a, b) => a + b, 0)

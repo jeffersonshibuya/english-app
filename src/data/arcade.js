@@ -1,5 +1,5 @@
 // Content for the arcade games: the spelling bee ladder and the timed "race" games.
-import { ALL_WORDS } from './worlds.js'
+import { ALL_WORDS } from './levels/index.js'
 
 const w = (en, pt, emoji) => ({ en, pt, emoji })
 const single = (x) => /^[a-z]+$/.test(x.en)

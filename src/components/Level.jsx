@@ -16,14 +16,15 @@ import { StoryRead, StoryQuestion } from '../challenges/Story'
 import Phonics from '../challenges/Phonics'
 import SayWord from '../challenges/SayWord'
 import { DialogueListen, DialogueQuestion } from '../challenges/Dialogue'
-import { grammarRound } from '../data/grammar'
+import { grammarRound } from '../lib/grammar'
 import SpellingBee from '../challenges/SpellingBee'
 import TimeRush from '../challenges/TimeRush'
 import Mascot from './Mascot'
 import Avatar from './Avatar'
 import { isLook } from '../lib/avatarLook'
 import { pick, sample, shuffle } from '../lib/util'
-import { INDEX, ALL_WORDS, WORLDS, gapFull } from '../data/worlds'
+import { INDEX, ALL_WORDS, LEVELS, gapFull } from '../data/levels/index.js'
+const WORLDS = LEVELS[0].worlds
 import { dueKeys } from '../lib/srs'
 import { speak } from '../lib/speech'
 
@@ -123,7 +124,7 @@ function buildMixed(profile) {
   const gaps = levels.flatMap((l) => l.gaps ?? [])
   const plan = ['listen', 'type', 'gap', 'sentence', 'build', 'dictation', 'type']
   return plan.map((kind, i) => {
-    if (kind === 'build') return { ...grammarRound(totalStars(profile), 1)[0], key: `${i}` }
+    if (kind === 'build') return { ...grammarRound(LEVELS[0].grammar, totalStars(profile), 1)[0], key: `${i}` }
     if ((kind === 'sentence' || kind === 'dictation') && sentences.length) return { kind, item: sample(sentences), key: `${i}` }
     if (kind === 'gap' && gaps.length) return { kind, item: sample(gaps), key: `${i}` }
     const item = sample(words)

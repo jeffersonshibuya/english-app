@@ -9,7 +9,7 @@
 import { mkdir, readdir, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import { ALL_SPEECH } from '../src/data/worlds.js'
+import { ALL_SPEECH } from '../src/data/levels/index.js'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = path.join(root, 'public', 'audio')

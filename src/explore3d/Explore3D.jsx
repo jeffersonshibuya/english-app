@@ -9,7 +9,7 @@ import Scene from './Scene'
 import { ROOMS } from './rooms'
 import { speak } from '../lib/speech'
 import { sfx } from '../lib/sfx'
-import { INDEX } from '../data/worlds'
+import { INDEX } from '../data/levels/index.js'
 import './explore3d.css'
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim()
