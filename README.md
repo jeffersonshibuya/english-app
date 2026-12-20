@@ -102,7 +102,8 @@ O banco cuida disso sozinho (migrações `0003` a `0005`: tabela `family_members
 
 ## Estrutura
 
-- `src/data/world1.js` e `src/data/worlds.js`: todo o conteúdo (palavras, verbos, frases, lacunas e o plano de cada fase).
+- `src/data/levels/`: todo o conteúdo, um nível por pasta (`l1/` … `l5/`). Como escrever um nível novo: `src/data/levels/CONTENT-GUIDE.md`. Lista de níveis, dificuldade e regras da prova: `src/data/levels/index.js`.
+- `src/lib/levels.js`: em que nível a criança está, desbloqueio e resultado da prova.
 - `src/data/medals.js`: as medalhas.
 - `src/data/puzzles.js`: as figuras dos quebra-cabeças.
 - `src/challenges/`: tipos de desafio (ouvir e escolher, soletrar com letras, digitar, verbo animado, montar frase, completar lacuna, ditado, completar a palavra, ache o erro, memória, caça-palavras, cruzadinha).
@@ -110,7 +111,21 @@ O banco cuida disso sozinho (migrações `0003` a `0005`: tabela `family_members
 - `src/lib/`: voz (arquivos gravados ou voz do navegador), efeitos sonoros, armazenamento.
 - `scripts/audio.mjs`: lista os áudios esperados e liga os arquivos MP3 ao jogo.
 
-## Mundos
+## Níveis
+
+Cada nível tem a própria jornada (lugares com 6 lições), Sala de jogos, Montar frases, diálogos, historinhas e missões em casa. No fim da trilha fica o **Castelo da prova**: abre quando todos os lugares estão completos e a média é de 2 estrelas; passa com 80% (ou 90% para pular o nível sem jogar as lições). Ao passar, o próximo nível abre, com cerimônia, certificado, medalha e 150 pontos.
+
+| Nível | Nome | CEFR | Foco |
+| --- | --- | --- | --- |
+| 1 | Explorador | Pre-A1 | se apresentar, frases de 3 a 5 palavras |
+| 2 | Aventureiro | A1 | presente completo, perguntas, rotina e gostos |
+| 3 | Viajante | A1+ | presente contínuo, comparativos, pedidos |
+| 4 | Herói | A2 | passado (was/were, regulares e irregulares) |
+| 5 | Mestre | A2+ | futuro, superlativos, should/must, opiniões |
+
+Para adicionar um nível: crie `src/data/levels/l6/index.js` seguindo o guia, importe-o em `src/data/levels/index.js` e rode `npm run check:content -- L6` (precisa dar 0 erros). Telas e jogos não mudam. Ids de nível, lugar e lição nunca mudam depois de publicados, porque ficam nos saves e na nuvem.
+
+## Mundos do Nível 1
 
 1. Animals & Actions: animais, verbos de ação, "The cat is sleeping".
 2. Family & Home: família, casa, he/she/my, is/are, on/in.

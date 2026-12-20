@@ -1,144 +1,762 @@
 texto,arquivo,tipo
+"A",a.mp3,palavra
+"B",b.mp3,palavra
+"C",c.mp3,palavra
+"D",d.mp3,palavra
+"E",e.mp3,palavra
+"F",f.mp3,palavra
+"G",g.mp3,palavra
+"H",h.mp3,palavra
+"I",i.mp3,palavra
+"J",j.mp3,palavra
+"K",k.mp3,palavra
+"L",l.mp3,palavra
+"M",m.mp3,palavra
+"N",n.mp3,palavra
+"O",o.mp3,palavra
+"P",p.mp3,palavra
+"Q",q.mp3,palavra
+"R",r.mp3,palavra
+"S",s.mp3,palavra
+"T",t.mp3,palavra
+"U",u.mp3,palavra
+"V",v.mp3,palavra
+"W",w.mp3,palavra
+"X",x.mp3,palavra
+"Y",y.mp3,palavra
+"Z",z.mp3,palavra
+"no",no.mp3,palavra
+"act",act.mp3,palavra
+"app",app.mp3,palavra
+"arm",arm.mp3,palavra
+"ate",ate.mp3,palavra
+"bag",bag.mp3,palavra
 "bed",bed.mp3,palavra
+"bee",bee.mp3,palavra
+"big",big.mp3,palavra
+"boy",boy.mp3,palavra
+"bus",bus.mp3,palavra
+"cap",cap.mp3,palavra
+"car",car.mp3,palavra
 "cat",cat.mp3,palavra
 "cow",cow.mp3,palavra
+"cup",cup.mp3,palavra
+"dig",dig.mp3,palavra
 "dog",dog.mp3,palavra
+"dry",dry.mp3,palavra
 "eat",eat.mp3,palavra
 "egg",egg.mp3,palavra
+"far",far.mp3,palavra
+"fed",fed.mp3,palavra
 "fly",fly.mp3,palavra
+"fog",fog.mp3,palavra
+"fry",fry.mp3,palavra
+"gas",gas.mp3,palavra
+"hat",hat.mp3,palavra
+"hay",hay.mp3,palavra
+"hen",hen.mp3,palavra
+"hot",hot.mp3,palavra
+"ice",ice.mp3,palavra
+"jam",jam.mp3,palavra
+"job",job.mp3,palavra
+"key",key.mp3,palavra
+"lab",lab.mp3,palavra
+"leg",leg.mp3,palavra
+"map",map.mp3,palavra
+"mix",mix.mp3,palavra
+"oil",oil.mp3,palavra
 "one",one.mp3,palavra
+"owl",owl.mp3,palavra
+"paw",paw.mp3,palavra
+"pie",pie.mp3,palavra
+"pig",pig.mp3,palavra
+"ran",ran.mp3,palavra
 "red",red.mp3,palavra
 "run",run.mp3,palavra
 "sad",sad.mp3,palavra
+"saw",saw.mp3,palavra
+"sew",sew.mp3,palavra
+"shy",shy.mp3,palavra
 "six",six.mp3,palavra
+"sky",sky.mp3,palavra
+"sun",sun.mp3,palavra
 "ten",ten.mp3,palavra
+"toy",toy.mp3,palavra
 "two",two.mp3,palavra
+"vet",vet.mp3,palavra
+"wet",wet.mp3,palavra
+"win",win.mp3,palavra
+"yes",yes.mp3,palavra
+"zoo",zoo.mp3,palavra
+"atom",atom.mp3,palavra
 "baby",baby.mp3,palavra
+"bake",bake.mp3,palavra
+"ball",ball.mp3,palavra
+"barn",barn.mp3,palavra
+"bell",bell.mp3,palavra
+"bike",bike.mp3,palavra
 "bird",bird.mp3,palavra
+"blew",blew.mp3,palavra
 "blue",blue.mp3,palavra
+"boat",boat.mp3,palavra
+"boil",boil.mp3,palavra
+"bone",bone.mp3,palavra
 "book",book.mp3,palavra
+"bowl",bowl.mp3,palavra
+"bull",bull.mp3,palavra
 "cake",cake.mp3,palavra
+"call",call.mp3,palavra
+"calm",calm.mp3,palavra
+"camp",camp.mp3,palavra
+"card",card.mp3,palavra
+"cart",cart.mp3,palavra
+"chef",chef.mp3,palavra
+"chop",chop.mp3,palavra
+"city",city.mp3,palavra
+"clap",clap.mp3,palavra
+"coin",coin.mp3,palavra
 "cold",cold.mp3,palavra
 "cook",cook.mp3,palavra
+"cool",cool.mp3,palavra
+"corn",corn.mp3,palavra
+"crab",crab.mp3,palavra
+"dark",dark.mp3,palavra
+"dive",dive.mp3,palavra
 "door",door.mp3,palavra
 "draw",draw.mp3,palavra
+"drum",drum.mp3,palavra
 "duck",duck.mp3,palavra
+"ears",ears.mp3,palavra
+"eyes",eyes.mp3,palavra
+"face",face.mp3,palavra
+"fall",fall.mp3,palavra
+"fast",fast.mp3,palavra
+"find",find.mp3,palavra
 "fish",fish.mp3,palavra
 "five",five.mp3,palavra
+"flag",flag.mp3,palavra
+"flew",flew.mp3,palavra
+"foot",foot.mp3,palavra
+"fork",fork.mp3,palavra
 "four",four.mp3,palavra
 "frog",frog.mp3,palavra
+"gave",gave.mp3,palavra
+"gift",gift.mp3,palavra
+"girl",girl.mp3,palavra
+"goal",goal.mp3,palavra
+"goat",goat.mp3,palavra
+"grew",grew.mp3,palavra
+"hair",hair.mp3,palavra
+"hand",hand.mp3,palavra
+"head",head.mp3,palavra
+"hero",hero.mp3,palavra
+"high",high.mp3,palavra
+"hike",hike.mp3,palavra
+"huge",huge.mp3,palavra
+"idea",idea.mp3,palavra
 "jump",jump.mp3,palavra
+"kick",kick.mp3,palavra
+"kind",kind.mp3,palavra
+"king",king.mp3,palavra
+"kite",kite.mp3,palavra
+"knit",knit.mp3,palavra
 "lamp",lamp.mp3,palavra
+"land",land.mp3,palavra
+"last",last.mp3,palavra
+"late",late.mp3,palavra
 "lion",lion.mp3,palavra
+"long",long.mp3,palavra
+"loud",loud.mp3,palavra
+"Mars",mars.mp3,palavra
+"mask",mask.mp3,palavra
+"menu",menu.mp3,palavra
 "milk",milk.mp3,palavra
+"moon",moon.mp3,palavra
+"name",name.mp3,palavra
+"near",near.mp3,palavra
+"next",next.mp3,palavra
 "nine",nine.mp3,palavra
+"nose",nose.mp3,palavra
+"open",open.mp3,palavra
+"page",page.mp3,palavra
+"park",park.mp3,palavra
+"peel",peel.mp3,palavra
+"pill",pill.mp3,palavra
 "pink",pink.mp3,palavra
+"plan",plan.mp3,palavra
 "play",play.mp3,palavra
+"pond",pond.mp3,palavra
+"pool",pool.mp3,palavra
+"pour",pour.mp3,palavra
+"race",race.mp3,palavra
+"rain",rain.mp3,palavra
 "read",read.mp3,palavra
+"rest",rest.mp3,palavra
 "rice",rice.mp3,palavra
 "ride",ride.mp3,palavra
+"ring",ring.mp3,palavra
+"rode",rode.mp3,palavra
+"room",room.mp3,palavra
+"sail",sail.mp3,palavra
+"salt",salt.mp3,palavra
+"sand",sand.mp3,palavra
+"sang",sang.mp3,palavra
+"seal",seal.mp3,palavra
+"seat",seat.mp3,palavra
+"seed",seed.mp3,palavra
 "sick",sick.mp3,palavra
 "sing",sing.mp3,palavra
+"slow",slow.mp3,palavra
+"snow",snow.mp3,palavra
+"soap",soap.mp3,palavra
+"soda",soda.mp3,palavra
 "sofa",sofa.mp3,palavra
+"soup",soup.mp3,palavra
+"stay",stay.mp3,palavra
+"surf",surf.mp3,palavra
+"swam",swam.mp3,palavra
 "swim",swim.mp3,palavra
+"tall",tall.mp3,palavra
+"taxi",taxi.mp3,palavra
+"team",team.mp3,palavra
+"tent",tent.mp3,palavra
+"tiny",tiny.mp3,palavra
+"took",took.mp3,palavra
+"trip",trip.mp3,palavra
+"vase",vase.mp3,palavra
+"view",view.mp3,palavra
+"wait",wait.mp3,palavra
 "walk",walk.mp3,palavra
+"warm",warm.mp3,palavra
 "wash",wash.mp3,palavra
+"wave",wave.mp3,palavra
+"went",went.mp3,palavra
+"woke",woke.mp3,palavra
+"wore",wore.mp3,palavra
+"actor",actor.mp3,palavra
+"alien",alien.mp3,palavra
 "angry",angry.mp3,palavra
 "apple",apple.mp3,palavra
+"baker",baker.mp3,palavra
+"beach",beach.mp3,palavra
+"beans",beans.mp3,palavra
 "black",black.mp3,palavra
+"board",board.mp3,palavra
+"boots",boots.mp3,palavra
+"brain",brain.mp3,palavra
+"brave",brave.mp3,palavra
 "bread",bread.mp3,palavra
 "brown",brown.mp3,palavra
+"build",build.mp3,palavra
+"built",built.mp3,palavra
+"candy",candy.mp3,palavra
+"canoe",canoe.mp3,palavra
+"carry",carry.mp3,palavra
+"catch",catch.mp3,palavra
 "chair",chair.mp3,palavra
+"chess",chess.mp3,palavra
+"chick",chick.mp3,palavra
+"China",china.mp3,palavra
+"clean",clean.mp3,palavra
 "climb",climb.mp3,palavra
+"clock",clock.mp3,palavra
+"close",close.mp3,palavra
+"comet",comet.mp3,palavra
+"comic",comic.mp3,palavra
+"coral",coral.mp3,palavra
+"cough",cough.mp3,palavra
+"crown",crown.mp3,palavra
 "dance",dance.mp3,palavra
+"donut",donut.mp3,palavra
+"drank",drank.mp3,palavra
+"dream",dream.mp3,palavra
+"dress",dress.mp3,palavra
 "drink",drink.mp3,palavra
+"early",early.mp3,palavra
+"Earth",earth.mp3,palavra
+"Egypt",egypt.mp3,palavra
 "eight",eight.mp3,palavra
+"email",email.mp3,palavra
+"enjoy",enjoy.mp3,palavra
+"fairy",fairy.mp3,palavra
+"fence",fence.mp3,palavra
+"fever",fever.mp3,palavra
+"field",field.mp3,palavra
+"fixed",fixed.mp3,palavra
+"float",float.mp3,palavra
+"flour",flour.mp3,palavra
+"found",found.mp3,palavra
+"fries",fries.mp3,palavra
+"fruit",fruit.mp3,palavra
+"funny",funny.mp3,palavra
 "green",green.mp3,palavra
+"guest",guest.mp3,palavra
 "happy",happy.mp3,palavra
+"heard",heard.mp3,palavra
+"heart",heart.mp3,palavra
+"hello",hello.mp3,palavra
+"honey",honey.mp3,palavra
 "horse",horse.mp3,palavra
 "house",house.mp3,palavra
+"hurry",hurry.mp3,palavra
+"Italy",italy.mp3,palavra
+"Japan",japan.mp3,palavra
+"jewel",jewel.mp3,palavra
 "juice",juice.mp3,palavra
+"laugh",laugh.mp3,palavra
+"learn",learn.mp3,palavra
+"leash",leash.mp3,palavra
+"lemon",lemon.mp3,palavra
+"lunch",lunch.mp3,palavra
+"magic",magic.mp3,palavra
+"medal",medal.mp3,palavra
+"money",money.mp3,palavra
+"mouse",mouse.mp3,palavra
+"mouth",mouth.mp3,palavra
+"movie",movie.mp3,palavra
+"nurse",nurse.mp3,palavra
+"ocean",ocean.mp3,palavra
+"onion",onion.mp3,palavra
+"otter",otter.mp3,palavra
+"paint",paint.mp3,palavra
+"pants",pants.mp3,palavra
+"pasta",pasta.mp3,palavra
+"piano",piano.mp3,palavra
+"pilot",pilot.mp3,palavra
 "pizza",pizza.mp3,palavra
+"price",price.mp3,palavra
+"prize",prize.mp3,palavra
+"proud",proud.mp3,palavra
+"puppy",puppy.mp3,palavra
+"queen",queen.mp3,palavra
+"quiet",quiet.mp3,palavra
+"rainy",rainy.mp3,palavra
+"relax",relax.mp3,palavra
+"reuse",reuse.mp3,palavra
+"river",river.mp3,palavra
+"robot",robot.mp3,palavra
 "ruler",ruler.mp3,palavra
+"salad",salad.mp3,palavra
+"scarf",scarf.mp3,palavra
+"score",score.mp3,palavra
 "seven",seven.mp3,palavra
+"share",share.mp3,palavra
+"shark",shark.mp3,palavra
+"sheep",sheep.mp3,palavra
+"shell",shell.mp3,palavra
+"shirt",shirt.mp3,palavra
+"shoes",shoes.mp3,palavra
+"silly",silly.mp3,palavra
+"skate",skate.mp3,palavra
+"skill",skill.mp3,palavra
 "sleep",sleep.mp3,palavra
+"slept",slept.mp3,palavra
+"small",small.mp3,palavra
+"snack",snack.mp3,palavra
+"snowy",snowy.mp3,palavra
+"socks",socks.mp3,palavra
+"solar",solar.mp3,palavra
+"solid",solid.mp3,palavra
+"sorry",sorry.mp3,palavra
+"spell",spell.mp3,palavra
+"spoon",spoon.mp3,palavra
+"squid",squid.mp3,palavra
+"stage",stage.mp3,palavra
+"store",store.mp3,palavra
+"story",story.mp3,palavra
+"sugar",sugar.mp3,palavra
+"sunny",sunny.mp3,palavra
+"taste",taste.mp3,palavra
+"teeth",teeth.mp3,palavra
 "three",three.mp3,palavra
+"throw",throw.mp3,palavra
+"thumb",thumb.mp3,palavra
 "tired",tired.mp3,palavra
+"tower",tower.mp3,palavra
+"track",track.mp3,palavra
+"train",train.mp3,palavra
+"trash",trash.mp3,palavra
+"treat",treat.mp3,palavra
+"tried",tried.mp3,palavra
+"video",video.mp3,palavra
 "watch",watch.mp3,palavra
 "water",water.mp3,palavra
+"whale",whale.mp3,palavra
+"wheat",wheat.mp3,palavra
 "white",white.mp3,palavra
+"windy",windy.mp3,palavra
 "write",write.mp3,palavra
+"arrive",arrive.mp3,palavra
+"artist",artist.mp3,palavra
 "banana",banana.mp3,palavra
+"boring",boring.mp3,palavra
+"borrow",borrow.mp3,palavra
+"bought",bought.mp3,palavra
+"Brazil",brazil.mp3,palavra
+"bridge",bridge.mp3,palavra
+"bucket",bucket.mp3,palavra
+"butter",butter.mp3,palavra
+"called",called.mp3,palavra
+"camera",camera.mp3,palavra
+"Canada",canada.mp3,palavra
+"candle",candle.mp3,palavra
 "carrot",carrot.mp3,palavra
+"castle",castle.mp3,palavra
+"caught",caught.mp3,palavra
 "cheese",cheese.mp3,palavra
+"cherry",cherry.mp3,palavra
+"cloudy",cloudy.mp3,palavra
 "crayon",crayon.mp3,palavra
+"danced",danced.mp3,palavra
+"dancer",dancer.mp3,palavra
+"desert",desert.mp3,palavra
+"dinner",dinner.mp3,palavra
+"doctor",doctor.mp3,palavra
+"dollar",dollar.mp3,palavra
+"dragon",dragon.mp3,palavra
 "eleven",eleven.mp3,palavra
+"energy",energy.mp3,palavra
+"famous",famous.mp3,palavra
+"farmer",farmer.mp3,palavra
 "father",father.mp3,palavra
+"finger",finger.mp3,palavra
+"flight",flight.mp3,palavra
+"forest",forest.mp3,palavra
+"fossil",fossil.mp3,palavra
+"France",france.mp3,palavra
 "Friday",friday.mp3,palavra
+"friend",friend.mp3,palavra
+"future",future.mp3,palavra
+"galaxy",galaxy.mp3,palavra
+"gloves",gloves.mp3,palavra
+"golden",golden.mp3,palavra
+"guitar",guitar.mp3,palavra
+"helmet",helmet.mp3,palavra
+"helped",helped.mp3,palavra
 "hungry",hungry.mp3,palavra
+"island",island.mp3,palavra
+"jacket",jacket.mp3,palavra
+"juggle",juggle.mp3,palavra
+"jumped",jumped.mp3,palavra
+"jungle",jungle.mp3,palavra
+"kitten",kitten.mp3,palavra
+"knight",knight.mp3,palavra
+"laptop",laptop.mp3,palavra
+"lawyer",lawyer.mp3,palavra
+"legend",legend.mp3,palavra
+"letter",letter.mp3,palavra
+"liquid",liquid.mp3,palavra
+"listen",listen.mp3,palavra
+"lizard",lizard.mp3,palavra
+"magnet",magnet.mp3,palavra
+"Mexico",mexico.mp3,palavra
+"milked",milked.mp3,palavra
+"mirror",mirror.mp3,palavra
 "Monday",monday.mp3,palavra
 "monkey",monkey.mp3,palavra
 "mother",mother.mp3,palavra
+"museum",museum.mp3,palavra
+"napkin",napkin.mp3,palavra
+"nature",nature.mp3,palavra
+"opened",opened.mp3,palavra
 "orange",orange.mp3,palavra
+"oxygen",oxygen.mp3,palavra
+"parrot",parrot.mp3,palavra
 "pencil",pencil.mp3,palavra
+"pepper",pepper.mp3,palavra
+"picked",picked.mp3,palavra
+"planet",planet.mp3,palavra
+"please",please.mp3,palavra
+"potato",potato.mp3,palavra
+"potion",potion.mp3,palavra
 "purple",purple.mp3,palavra
+"puzzle",puzzle.mp3,palavra
 "rabbit",rabbit.mp3,palavra
+"recipe",recipe.mp3,palavra
+"ribbon",ribbon.mp3,palavra
+"rocket",rocket.mp3,palavra
+"Saturn",saturn.mp3,palavra
 "scared",scared.mp3,palavra
 "school",school.mp3,palavra
+"screen",screen.mp3,palavra
+"shorts",shorts.mp3,palavra
+"singer",singer.mp3,palavra
 "sister",sister.mp3,palavra
+"sneeze",sneeze.mp3,palavra
+"speech",speech.mp3,palavra
+"spring",spring.mp3,palavra
+"stairs",stairs.mp3,palavra
+"statue",statue.mp3,palavra
+"stormy",stormy.mp3,palavra
+"street",street.mp3,palavra
+"strong",strong.mp3,palavra
+"subway",subway.mp3,palavra
+"summer",summer.mp3,palavra
 "Sunday",sunday.mp3,palavra
+"sunset",sunset.mp3,palavra
+"tablet",tablet.mp3,palavra
+"talent",talent.mp3,palavra
+"target",target.mp3,palavra
+"ticket",ticket.mp3,palavra
+"tongue",tongue.mp3,palavra
+"travel",travel.mp3,palavra
+"trophy",trophy.mp3,palavra
+"tunnel",tunnel.mp3,palavra
+"turkey",turkey.mp3,palavra
+"turtle",turtle.mp3,palavra
 "twelve",twelve.mp3,palavra
 "twenty",twenty.mp3,palavra
+"violin",violin.mp3,palavra
+"waffle",waffle.mp3,palavra
+"walked",walked.mp3,palavra
+"wallet",wallet.mp3,palavra
 "window",window.mp3,palavra
+"winter",winter.mp3,palavra
+"wizard",wizard.mp3,palavra
 "yellow",yellow.mp3,palavra
+"allergy",allergy.mp3,palavra
+"amazing",amazing.mp3,palavra
+"ancient",ancient.mp3,palavra
+"athlete",athlete.mp3,palavra
+"awesome",awesome.mp3,palavra
+"balloon",balloon.mp3,palavra
+"bandage",bandage.mp3,palavra
 "bathtub",bathtub.mp3,palavra
+"battery",battery.mp3,palavra
+"blanket",blanket.mp3,palavra
 "brother",brother.mp3,palavra
+"brought",brought.mp3,palavra
+"builder",builder.mp3,palavra
+"capital",capital.mp3,palavra
+"carried",carried.mp3,palavra
+"charger",charger.mp3,palavra
+"checkup",checkup.mp3,palavra
+"chicken",chicken.mp3,palavra
+"climbed",climbed.mp3,palavra
+"coconut",coconut.mp3,palavra
+"collect",collect.mp3,palavra
+"college",college.mp3,palavra
+"compass",compass.mp3,palavra
+"costume",costume.mp3,palavra
+"culture",culture.mp3,palavra
+"cupcake",cupcake.mp3,palavra
+"curious",curious.mp3,palavra
+"dentist",dentist.mp3,palavra
+"diploma",diploma.mp3,palavra
+"dolphin",dolphin.mp3,palavra
+"excited",excited.mp3,palavra
+"feather",feather.mp3,palavra
 "fifteen",fifteen.mp3,palavra
+"glasses",glasses.mp3,palavra
+"goodbye",goodbye.mp3,palavra
 "grandma",grandma.mp3,palavra
 "grandpa",grandpa.mp3,palavra
+"gravity",gravity.mp3,palavra
+"hamster",hamster.mp3,palavra
+"healthy",healthy.mp3,palavra
+"highway",highway.mp3,palavra
+"invited",invited.mp3,palavra
+"ketchup",ketchup.mp3,palavra
+"laughed",laughed.mp3,palavra
+"library",library.mp3,palavra
+"lobster",lobster.mp3,palavra
+"machine",machine.mp3,palavra
+"measure",measure.mp3,palavra
+"message",message.mp3,palavra
+"nervous",nervous.mp3,palavra
+"octopus",octopus.mp3,palavra
+"officer",officer.mp3,palavra
+"penguin",penguin.mp3,palavra
+"plastic",plastic.mp3,palavra
+"popcorn",popcorn.mp3,palavra
+"present",present.mp3,palavra
+"pretzel",pretzel.mp3,palavra
+"printer",printer.mp3,palavra
+"protect",protect.mp3,palavra
+"pumpkin",pumpkin.mp3,palavra
+"rainbow",rainbow.mp3,palavra
+"receipt",receipt.mp3,palavra
+"recycle",recycle.mp3,palavra
+"rescued",rescued.mp3,palavra
+"rooster",rooster.mp3,palavra
+"sandals",sandals.mp3,palavra
+"seagull",seagull.mp3,palavra
+"shampoo",shampoo.mp3,palavra
 "sixteen",sixteen.mp3,palavra
+"speaker",speaker.mp3,palavra
+"station",station.mp3,palavra
+"stopped",stopped.mp3,palavra
+"stretch",stretch.mp3,palavra
+"studied",studied.mp3,palavra
 "teacher",teacher.mp3,palavra
+"thunder",thunder.mp3,palavra
+"tractor",tractor.mp3,palavra
+"traffic",traffic.mp3,palavra
 "Tuesday",tuesday.mp3,palavra
+"unicorn",unicorn.mp3,palavra
+"vanilla",vanilla.mp3,palavra
+"vitamin",vitamin.mp3,palavra
+"volcano",volcano.mp3,palavra
 "wake up",wake-up.mp3,frase
+"website",website.mp3,palavra
 "backpack",backpack.mp3,palavra
+"campfire",campfire.mp3,palavra
+"carousel",carousel.mp3,palavra
+"ceremony",ceremony.mp3,palavra
+"cheerful",cheerful.mp3,palavra
 "computer",computer.mp3,palavra
+"confetti",confetti.mp3,palavra
+"dinosaur",dinosaur.mp3,palavra
+"discover",discover.mp3,palavra
+"download",download.mp3,palavra
 "eighteen",eighteen.mp3,palavra
+"electric",electric.mp3,palavra
 "elephant",elephant.mp3,palavra
+"elevator",elevator.mp3,palavra
+"engineer",engineer.mp3,palavra
+"exercise",exercise.mp3,palavra
+"favorite",favorite.mp3,palavra
 "fourteen",fourteen.mp3,palavra
+"goldfish",goldfish.mp3,palavra
+"grateful",grateful.mp3,palavra
+"headache",headache.mp3,palavra
+"hospital",hospital.mp3,palavra
+"internet",internet.mp3,palavra
+"keyboard",keyboard.mp3,palavra
+"language",language.mp3,palavra
+"lemonade",lemonade.mp3,palavra
+"lollipop",lollipop.mp3,palavra
+"magician",magician.mp3,palavra
+"mechanic",mechanic.mp3,palavra
+"medicine",medicine.mp3,palavra
+"mountain",mountain.mp3,palavra
 "nineteen",nineteen.mp3,palavra
 "notebook",notebook.mp3,palavra
+"Open it!",open-it.mp3,frase
+"painting",painting.mp3,palavra
+"pancakes",pancakes.mp3,palavra
+"passport",passport.mp3,palavra
+"password",password.mp3,palavra
+"pharmacy",pharmacy.mp3,palavra
+"practice",practice.mp3,palavra
+"sandwich",sandwich.mp3,palavra
 "Saturday",saturday.mp3,palavra
 "scissors",scissors.mp3,palavra
+"suitcase",suitcase.mp3,palavra
+"terrible",terrible.mp3,palavra
 "thirteen",thirteen.mp3,palavra
 "Thursday",thursday.mp3,palavra
+"treasure",treasure.mp3,palavra
+"umbrella",umbrella.mp3,palavra
+"vacation",vacation.mp3,palavra
+"Why not?",why-not.mp3,frase
+"architect",architect.mp3,palavra
+"astronaut",astronaut.mp3,palavra
+"Australia",australia.mp3,palavra
+"beautiful",beautiful.mp3,palavra
+"blueberry",blueberry.mp3,palavra
+"breakfast",breakfast.mp3,palavra
+"chocolate",chocolate.mp3,palavra
+"confident",confident.mp3,palavra
+"continent",continent.mp3,palavra
+"excuse me",excuse-me.mp3,frase
 "go to bed",go-to-bed.mp3,frase
+"hamburger",hamburger.mp3,palavra
+"ice cream",ice-cream.mp3,frase
+"injection",injection.mp3,palavra
+"invention",invention.mp3,palavra
+"lifeguard",lifeguard.mp3,palavra
+"newspaper",newspaper.mp3,palavra
+"pollution",pollution.mp3,palavra
+"principal",principal.mp3,palavra
+"satellite",satellite.mp3,palavra
+"scientist",scientist.mp3,palavra
 "seventeen",seventeen.mp3,palavra
+"spaceship",spaceship.mp3,palavra
+"sunscreen",sunscreen.mp3,palavra
+"surprised",surprised.mp3,palavra
+"telescope",telescope.mp3,palavra
+"thank you",thank-you.mp3,frase
 "Wednesday",wednesday.mp3,palavra
+"wonderful",wonderful.mp3,palavra
 "Yes, I do",yes-i-do.mp3,frase
+"celebrated",celebrated.mp3,palavra
+"dictionary",dictionary.mp3,palavra
+"experiment",experiment.mp3,palavra
+"flashlight",flashlight.mp3,palavra
+"good night",good-night.mp3,frase
+"graduation",graduation.mp3,palavra
 "I can swim",i-can-swim.mp3,frase
+"invitation",invitation.mp3,palavra
+"Is he big?",is-he-big.mp3,frase
+"journalist",journalist.mp3,palavra
+"microscope",microscope.mp3,palavra
+"programmer",programmer.mp3,palavra
+"restaurant",restaurant.mp3,palavra
+"sandcastle",sandcastle.mp3,palavra
+"skyscraper",skyscraper.mp3,palavra
+"strawberry",strawberry.mp3,palavra
+"sunglasses",sunglasses.mp3,palavra
+"toothpaste",toothpaste.mp3,palavra
+"vegetables",vegetables.mp3,palavra
+"What size?",what-size.mp3,frase
+"firefighter",firefighter.mp3,palavra
 "I am hungry",i-am-hungry.mp3,frase
+"I can swim.",i-can-swim.mp3,frase
+"interesting",interesting.mp3,palavra
+"supermarket",supermarket.mp3,palavra
+"thermometer",thermometer.mp3,palavra
+"Yes, I did.",yes-i-did.mp3,frase
+"Did it work?",did-it-work.mp3,frase
+"Ferris wheel",ferris-wheel.mp3,frase
 "go to school",go-to-school.mp3,frase
+"good morning",good-morning.mp3,frase
 "I like pizza",i-like-pizza.mp3,frase
+"No, I don’t.",no-i-don-t.mp3,frase
+"photographer",photographer.mp3,palavra
+"Did you swim?",did-you-swim.mp3,frase
+"Here you are.",here-you-are.mp3,frase
+"It is raining",it-is-raining.mp3,frase
+"My head hurts",my-head-hurts.mp3,frase
 "take a shower",take-a-shower.mp3,frase
+"Was she rich?",was-she-rich.mp3,frase
+"Birds can fly.",birds-can-fly.mp3,frase
 "brush my teeth",brush-my-teeth.mp3,frase
 "Can you dance?",can-you-dance.mp3,frase
 "do my homework",do-my-homework.mp3,frase
 "have breakfast",have-breakfast.mp3,frase
 "I am the baby.",i-am-the-baby.mp3,frase
+"I like apples.",i-like-apples.mp3,frase
 "My name is Ana",my-name-is-ana.mp3,frase
 "Open your book",open-your-book.mp3,frase
+"roller coaster",roller-coaster.mp3,frase
+"Yes, she does.",yes-she-does.mp3,frase
+"A cat can't fly",a-cat-can-t-fly.mp3,frase
+"Can I surf now?",can-i-surf-now.mp3,frase
+"How much is it?",how-much-is-it.mp3,frase
 "I like bananas.",i-like-bananas.mp3,frase
+"No, they don't.",no-they-don-t.mp3,frase
 "Open your book.",open-your-book.mp3,frase
 "She likes cake.",she-likes-cake.mp3,frase
+"Thank you, Mom!",thank-you-mom.mp3,frase
+"Wash your hands",wash-your-hands.mp3,frase
 "Can you help me?",can-you-help-me.mp3,frase
+"Fish can’t walk.",fish-can-t-walk.mp3,frase
+"Great! Let’s go!",great-let-s-go.mp3,frase
 "He has two books",he-has-two-books.mp3,frase
 "He is my brother",he-is-my-brother.mp3,frase
 "He is my father.",he-is-my-father.mp3,frase
+"His name is Max.",his-name-is-max.mp3,frase
 "How old are you?",how-old-are-you.mp3,frase
 "I am happy today",i-am-happy-today.mp3,frase
+"I am nine today!",i-am-nine-today.mp3,frase
 "I have a pencil.",i-have-a-pencil.mp3,frase
 "I live in Brazil",i-live-in-brazil.mp3,frase
 "I love my family",i-love-my-family.mp3,frase
+"My name is Lily.",my-name-is-lily.mp3,frase
+"Nice to meet you",nice-to-meet-you.mp3,frase
+"See you tomorrow",see-you-tomorrow.mp3,frase
+"That sounds fun!",that-sounds-fun.mp3,frase
 "The apple is red",the-apple-is-red.mp3,frase
 "This is my house",this-is-my-house.mp3,frase
 "Today is Friday.",today-is-friday.mp3,frase
@@ -146,58 +764,1353 @@ texto,arquivo,tipo
 "Do you like cake?",do-you-like-cake.mp3,frase
 "Do you like dogs?",do-you-like-dogs.mp3,frase
 "I don't like milk",i-don-t-like-milk.mp3,frase
+"I like rainy days",i-like-rainy-days.mp3,frase
+"It is sunny today",it-is-sunny-today.mp3,frase
+"It's ten o'clock.",it-s-ten-o-clock.mp3,frase
+"My dog runs fast.",my-dog-runs-fast.mp3,frase
+"Put on your shoes",put-on-your-shoes.mp3,frase
 "She is my sister.",she-is-my-sister.mp3,frase
 "She likes bananas",she-likes-bananas.mp3,frase
+"Sure, no problem!",sure-no-problem.mp3,frase
 "The apple is red.",the-apple-is-red.mp3,frase
 "The frog can jump",the-frog-can-jump.mp3,frase
 "They play soccer.",they-play-soccer.mp3,frase
 "This is my house.",this-is-my-house.mp3,frase
 "We have breakfast",we-have-breakfast.mp3,frase
+"You are my friend",you-are-my-friend.mp3,frase
+"A fish can't walk.",a-fish-can-t-walk.mp3,frase
+"Anything to drink?",anything-to-drink.mp3,frase
+"Did you go hiking?",did-you-go-hiking.mp3,frase
 "Do you like pizza?",do-you-like-pizza.mp3,frase
 "He has a backpack.",he-has-a-backpack.mp3,frase
 "How are you today?",how-are-you-today.mp3,frase
 "I am ten years old",i-am-ten-years-old.mp3,frase
 "I don't like milk.",i-don-t-like-milk.mp3,frase
 "I wake up at seven",i-wake-up-at-seven.mp3,frase
+"It is sunny today.",it-is-sunny-today.mp3,frase
+"It is two dollars.",it-is-two-dollars.mp3,frase
+"It's five dollars.",it-s-five-dollars.mp3,frase
 "My sister is happy",my-sister-is-happy.mp3,frase
 "My teacher is nice",my-teacher-is-nice.mp3,frase
+"Oh no! Is it cold?",oh-no-is-it-cold.mp3,frase
 "She goes to school",she-goes-to-school.mp3,frase
 "She has two books.",she-has-two-books.mp3,frase
 "She is my grandma.",she-is-my-grandma.mp3,frase
 "The baby is eating",the-baby-is-eating.mp3,frase
 "The bird is flying",the-bird-is-flying.mp3,frase
 "The dog is running",the-dog-is-running.mp3,frase
+"We walk to school.",we-walk-to-school.mp3,frase
+"What did you wear?",what-did-you-wear.mp3,frase
 "What is your name?",what-is-your-name.mp3,frase
 "Where do you live?",where-do-you-live.mp3,frase
+"Did you sleep well?",did-you-sleep-well.mp3,frase
+"Her name is Cookie.",her-name-is-cookie.mp3,frase
+"Hi! Can I help you?",hi-can-i-help-you.mp3,frase
+"I am wearing my cap",i-am-wearing-my-cap.mp3,frase
 "I go to bed at nine",i-go-to-bed-at-nine.mp3,frase
 "I have a red pencil",i-have-a-red-pencil.mp3,frase
+"I see with my eyes.",i-see-with-my-eyes.mp3,frase
+"It is half past ten",it-is-half-past-ten.mp3,frase
 "My dad cooks dinner",my-dad-cooks-dinner.mp3,frase
+"My mom made a cake.",my-mom-made-a-cake.mp3,frase
+"Thank you very much",thank-you-very-much.mp3,frase
+"Thank you, teacher.",thank-you-teacher.mp3,frase
 "The cat is sleeping",the-cat-is-sleeping.mp3,frase
 "The duck is walking",the-duck-is-walking.mp3,frase
+"Can I ride with you?",can-i-ride-with-you.mp3,frase
+"Can you ride a bike?",can-you-ride-a-bike.mp3,frase
+"Cool! Can I see him?",cool-can-i-see-him.mp3,frase
+"Do you have a fever?",do-you-have-a-fever.mp3,frase
 "Does he like cheese?",does-he-like-cheese.mp3,frase
+"Great. I’ll take it.",great-i-ll-take-it.mp3,frase
 "I am nine years old.",i-am-nine-years-old.mp3,frase
+"I am reading a book.",i-am-reading-a-book.mp3,frase
+"I hear with my ears.",i-hear-with-my-ears.mp3,frase
+"It won't rain today.",it-won-t-rain-today.mp3,frase
+"Let's go to the park",let-s-go-to-the-park.mp3,frase
+"Look! It is snowing!",look-it-is-snowing.mp3,frase
+"Really? Is it a cat?",really-is-it-a-cat.mp3,frase
+"Red or green apples?",red-or-green-apples.mp3,frase
+"She plays the piano.",she-plays-the-piano.mp3,frase
+"Thank you very much!",thank-you-very-much.mp3,frase
 "The fish is swimming",the-fish-is-swimming.mp3,frase
 "The lion is sleeping",the-lion-is-sleeping.mp3,frase
 "The monkey is eating",the-monkey-is-eating.mp3,frase
+"There are two socks.",there-are-two-socks.mp3,frase
+"Twelve! Thanks, Dad!",twelve-thanks-dad.mp3,frase
+"We are eating pizza.",we-are-eating-pizza.mp3,frase
+"What time is it now?",what-time-is-it-now.mp3,frase
+"With chocolate cake?",with-chocolate-cake.mp3,frase
+"Do you speak Spanish?",do-you-speak-spanish.mp3,frase
+"Good morning, teacher",good-morning-teacher.mp3,frase
 "He brushes his teeth.",he-brushes-his-teeth.mp3,frase
+"Hello, my name is Ana",hello-my-name-is-ana.mp3,frase
+"How much is this cap?",how-much-is-this-cap.mp3,frase
+"I am eight years old.",i-am-eight-years-old.mp3,frase
 "I have three crayons.",i-have-three-crayons.mp3,frase
+"It is thirty dollars.",it-is-thirty-dollars.mp3,frase
+"It is under the tree.",it-is-under-the-tree.mp3,frase
+"Mia likes red apples.",mia-likes-red-apples.mp3,frase
 "My mom drinks coffee.",my-mom-drinks-coffee.mp3,frase
 "The banana is yellow.",the-banana-is-yellow.mp3,frase
 "The carrot is orange.",the-carrot-is-orange.mp3,frase
+"There are three socks",there-are-three-socks.mp3,frase
 "They are my brothers.",they-are-my-brothers.mp3,frase
+"This is my mom's car.",this-is-my-mom-s-car.mp3,frase
+"What does Cookie eat?",what-does-cookie-eat.mp3,frase
+"Where is my backpack?",where-is-my-backpack.mp3,frase
+"Ben, I have a new pet!",ben-i-have-a-new-pet.mp3,frase
+"Do you like ice cream?",do-you-like-ice-cream.mp3,frase
+"Done! What do we need?",done-what-do-we-need.mp3,frase
+"Hello! My name is Ana.",hello-my-name-is-ana.mp3,frase
+"Hi! Do you have a pet?",hi-do-you-have-a-pet.mp3,frase
+"How much is this ring?",how-much-is-this-ring.mp3,frase
+"How old are you today?",how-old-are-you-today.mp3,frase
+"How old are you, Lily?",how-old-are-you-lily.mp3,frase
+"I always wash my hands",i-always-wash-my-hands.mp3,frase
 "I go to school by bus.",i-go-to-school-by-bus.mp3,frase
+"It is half past three.",it-is-half-past-three.mp3,frase
+"Mom, can I go outside?",mom-can-i-go-outside.mp3,frase
 "My grandpa is sleeping",my-grandpa-is-sleeping.mp3,frase
+"OK, Doctor. Thank you!",ok-doctor-thank-you.mp3,frase
+"She can run very fast.",she-can-run-very-fast.mp3,frase
 "She wakes up at seven.",she-wakes-up-at-seven.mp3,frase
+"Sure! What's his name?",sure-what-s-his-name.mp3,frase
 "The cat is on the bed.",the-cat-is-on-the-bed.mp3,frase
+"The nurse is very nice",the-nurse-is-very-nice.mp3,frase
+"This is Lily's guitar.",this-is-lily-s-guitar.mp3,frase
+"Tom can jump and swim.",tom-can-jump-and-swim.mp3,frase
 "We have a new teacher.",we-have-a-new-teacher.mp3,frase
+"We have lunch at noon.",we-have-lunch-at-noon.mp3,frase
+"What did the key open?",what-did-the-key-open.mp3,frase
+"What was in the tower?",what-was-in-the-tower.mp3,frase
 "When is your birthday?",when-is-your-birthday.mp3,frase
+"Why do you think that?",why-do-you-think-that.mp3,frase
+"Do they live on a farm?",do-they-live-on-a-farm.mp3,frase
+"Does the bus stop here?",does-the-bus-stop-here.mp3,frase
+"Grandma has a big cake.",grandma-has-a-big-cake.mp3,frase
+"Here you go. Thank you!",here-you-go-thank-you.mp3,frase
+"How often do you paint?",how-often-do-you-paint.mp3,frase
+"I am a boy. I am Pedro.",i-am-a-boy-i-am-pedro.mp3,frase
+"I don't like cold soup.",i-don-t-like-cold-soup.mp3,frase
+"Lucy wakes up at seven.",lucy-wakes-up-at-seven.mp3,frase
+"My parrot can say hello",my-parrot-can-say-hello.mp3,frase
+"She ate a big sandwich.",she-ate-a-big-sandwich.mp3,frase
+"She is wearing a dress.",she-is-wearing-a-dress.mp3,frase
+"The hen is in the barn.",the-hen-is-in-the-barn.mp3,frase
+"They watch TV at night.",they-watch-tv-at-night.mp3,frase
+"We don't have any milk.",we-don-t-have-any-milk.mp3,frase
+"We stayed for ten days.",we-stayed-for-ten-days.mp3,frase
+"You are a great sister!",you-are-a-great-sister.mp3,frase
+"And the line is shorter!",and-the-line-is-shorter.mp3,frase
+"Are you listening to me?",are-you-listening-to-me.mp3,frase
+"Can you help me, please?",can-you-help-me-please.mp3,frase
+"Did you see the rainbow?",did-you-see-the-rainbow.mp3,frase
+"Do you have a fever too?",do-you-have-a-fever-too.mp3,frase
+"Do you want dessert too?",do-you-want-dessert-too.mp3,frase
+"Does she have a brother?",does-she-have-a-brother.mp3,frase
+"Ha ha! What did you eat?",ha-ha-what-did-you-eat.mp3,frase
 "How are you? I am tired.",how-are-you-i-am-tired.mp3,frase
+"I am reading a book now.",i-am-reading-a-book-now.mp3,frase
+"I can juggle three balls",i-can-juggle-three-balls.mp3,frase
+"Max is sad. He is alone.",max-is-sad-he-is-alone.mp3,frase
+"Okay. Thank you, doctor.",okay-thank-you-doctor.mp3,frase
+"This comic is very funny",this-comic-is-very-funny.mp3,frase
+"We can win a medal today",we-can-win-a-medal-today.mp3,frase
+"What did she talk about?",what-did-she-talk-about.mp3,frase
+"What is seven plus five?",what-is-seven-plus-five.mp3,frase
+"Who is your best friend?",who-is-your-best-friend.mp3,frase
+"And what did your dad do?",and-what-did-your-dad-do.mp3,frase
+"But I am taller than Ben!",but-i-am-taller-than-ben.mp3,frase
+"Can I have water, please?",can-i-have-water-please.mp3,frase
 "Can you swim? Yes, I can.",can-you-swim-yes-i-can.mp3,frase
+"Did you see any dolphins?",did-you-see-any-dolphins.mp3,frase
+"Do you like chicken soup?",do-you-like-chicken-soup.mp3,frase
+"Do you see the big waves?",do-you-see-the-big-waves.mp3,frase
+"Great! I want it, please.",great-i-want-it-please.mp3,frase
+"Great! What did you make?",great-what-did-you-make.mp3,frase
 "He plays soccer on Monday",he-plays-soccer-on-monday.mp3,frase
+"Hello! What is your name?",hello-what-is-your-name.mp3,frase
+"How many eggs do we need?",how-many-eggs-do-we-need.mp3,frase
+"How much are the waffles?",how-much-are-the-waffles.mp3,frase
+"How often do you feed it?",how-often-do-you-feed-it.mp3,frase
+"I am wearing a red shirt.",i-am-wearing-a-red-shirt.mp3,frase
+"My mom has soup for lunch",my-mom-has-soup-for-lunch.mp3,frase
+"OK, Dad. What time is it?",ok-dad-what-time-is-it.mp3,frase
+"She can’t sing very well.",she-can-t-sing-very-well.mp3,frase
+"Sure! Where is your bike?",sure-where-is-your-bike.mp3,frase
+"Ten hours? That is a lot!",ten-hours-that-is-a-lot.mp3,frase
+"The baby is sleeping now.",the-baby-is-sleeping-now.mp3,frase
 "The fish is in the water.",the-fish-is-in-the-water.mp3,frase
+"Tom is tired. Tom sleeps.",tom-is-tired-tom-sleeps.mp3,frase
+"We arrive at nine o'clock",we-arrive-at-nine-o-clock.mp3,frase
+"Welcome to my farm, Lily!",welcome-to-my-farm-lily.mp3,frase
+"Where does the owl sleep?",where-does-the-owl-sleep.mp3,frase
+"Would you like some cake?",would-you-like-some-cake.mp3,frase
+"A parrot can talk and fly.",a-parrot-can-talk-and-fly.mp3,frase
 "Are you hungry? Yes, I am.",are-you-hungry-yes-i-am.mp3,frase
+"Cool! Is that your guitar?",cool-is-that-your-guitar.mp3,frase
+"Does your dad play guitar?",does-your-dad-play-guitar.mp3,frase
+"Does your sister play too?",does-your-sister-play-too.mp3,frase
+"He doesn't play the piano.",he-doesn-t-play-the-piano.mp3,frase
+"How much flour do we need?",how-much-flour-do-we-need.mp3,frase
+"How much is this blue bag?",how-much-is-this-blue-bag.mp3,frase
+"How much sugar do we need?",how-much-sugar-do-we-need.mp3,frase
+"I don't have a fever today",i-don-t-have-a-fever-today.mp3,frase
+"I played soccer yesterday.",i-played-soccer-yesterday.mp3,frase
+"I want to be an architect.",i-want-to-be-an-architect.mp3,frase
+"It is sunny and hot today.",it-is-sunny-and-hot-today.mp3,frase
+"My kitten sleeps on my bed",my-kitten-sleeps-on-my-bed.mp3,frase
+"No, he is small and brown.",no-he-is-small-and-brown.mp3,frase
+"She goes to school by bus.",she-goes-to-school-by-bus.mp3,frase
+"Sure. What is the problem?",sure-what-is-the-problem.mp3,frase
+"The ball is under the bed.",the-ball-is-under-the-bed.mp3,frase
+"The hens sleep in the barn",the-hens-sleep-in-the-barn.mp3,frase
+"There is a cat on the bed.",there-is-a-cat-on-the-bed.mp3,frase
+"This is my sister's camera",this-is-my-sister-s-camera.mp3,frase
+"We can play outside today.",we-can-play-outside-today.mp3,frase
 "We have breakfast at home.",we-have-breakfast-at-home.mp3,frase
+"We need oxygen to breathe.",we-need-oxygen-to-breathe.mp3,frase
+"We need to buy some bread.",we-need-to-buy-some-bread.mp3,frase
+"We walk the puppy at seven",we-walk-the-puppy-at-seven.mp3,frase
+"Yes, it is cold and windy.",yes-it-is-cold-and-windy.mp3,frase
+"Ben doesn't have a new bike",ben-doesn-t-have-a-new-bike.mp3,frase
+"Ben puts on his sunglasses.",ben-puts-on-his-sunglasses.mp3,frase
+"Can I have a spoon, please?",can-i-have-a-spoon-please.mp3,frase
+"Do you want eggs or cereal?",do-you-want-eggs-or-cereal.mp3,frase
+"Does the hotel have a pool?",does-the-hotel-have-a-pool.mp3,frase
+"He eats breakfast at seven.",he-eats-breakfast-at-seven.mp3,frase
+"He kicks the ball very hard",he-kicks-the-ball-very-hard.mp3,frase
 "He watches TV after school.",he-watches-tv-after-school.mp3,frase
+"How many books do you have?",how-many-books-do-you-have.mp3,frase
+"How many coins do you have?",how-many-coins-do-you-have.mp3,frase
+"How much butter do we need?",how-much-butter-do-we-need.mp3,frase
+"How much is the cherry pie?",how-much-is-the-cherry-pie.mp3,frase
+"I don't eat fries every day",i-don-t-eat-fries-every-day.mp3,frase
+"I sit between Ben and Lily.",i-sit-between-ben-and-lily.mp3,frase
+"I wake up at seven o'clock.",i-wake-up-at-seven-o-clock.mp3,frase
+"I want to visit my grandma.",i-want-to-visit-my-grandma.mp3,frase
+"I want to win a prize today",i-want-to-win-a-prize-today.mp3,frase
+"Leo and Mia go to a picnic.",leo-and-mia-go-to-a-picnic.mp3,frase
+"My dad surfs in the morning",my-dad-surfs-in-the-morning.mp3,frase
+"My dad wants to take a taxi",my-dad-wants-to-take-a-taxi.mp3,frase
+"My sister is older than me.",my-sister-is-older-than-me.mp3,frase
+"Pizza is better than salad!",pizza-is-better-than-salad.mp3,frase
+"She is taking a taxi today.",she-is-taking-a-taxi-today.mp3,frase
+"Sure, Coach! Here it comes!",sure-coach-here-it-comes.mp3,frase
+"The cat sleeps on the sofa.",the-cat-sleeps-on-the-sofa.mp3,frase
+"The chick is behind the hen",the-chick-is-behind-the-hen.mp3,frase
+"The goat is next to the pig",the-goat-is-next-to-the-pig.mp3,frase
+"The zoo is next to the park",the-zoo-is-next-to-the-park.mp3,frase
+"They saw a lion at the zoo.",they-saw-a-lion-at-the-zoo.mp3,frase
+"We are waiting for the bus.",we-are-waiting-for-the-bus.mp3,frase
+"We build a castle with sand",we-build-a-castle-with-sand.mp3,frase
+"What did you eat for lunch?",what-did-you-eat-for-lunch.mp3,frase
+"What is your favorite book?",what-is-your-favorite-book.mp3,frase
+"What's your hamster's name?",what-s-your-hamster-s-name.mp3,frase
+"Where are you going to sit?",where-are-you-going-to-sit.mp3,frase
+"Where do you find the maps?",where-do-you-find-the-maps.mp3,frase
+"Winter is colder than fall.",winter-is-colder-than-fall.mp3,frase
+"Wow! You get up very early!",wow-you-get-up-very-early.mp3,frase
+"Yes, Mom. I am very hungry.",yes-mom-i-am-very-hungry.mp3,frase
+"And where do the hens sleep?",and-where-do-the-hens-sleep.mp3,frase
+"Can I have a glass of water?",can-i-have-a-glass-of-water.mp3,frase
+"Can you help me with my bag?",can-you-help-me-with-my-bag.mp3,frase
+"Count with me. It is twelve.",count-with-me-it-is-twelve.mp3,frase
+"Do you enjoy reading comics?",do-you-enjoy-reading-comics.mp3,frase
 "Do you like dogs? Yes, I do.",do-you-like-dogs-yes-i-do.mp3,frase
+"Does your brother eat salad?",does-your-brother-eat-salad.mp3,frase
+"Does your finger hurt a lot?",does-your-finger-hurt-a-lot.mp3,frase
+"Ha ha! Did you like my gift?",ha-ha-did-you-like-my-gift.mp3,frase
+"He doesn't skate on Sundays.",he-doesn-t-skate-on-sundays.mp3,frase
+"He never eats candy at night",he-never-eats-candy-at-night.mp3,frase
+"Her dad always orders pasta.",her-dad-always-orders-pasta.mp3,frase
+"How many pages does it have?",how-many-pages-does-it-have.mp3,frase
+"I want to buy a gift for Mom",i-want-to-buy-a-gift-for-mom.mp3,frase
+"Knock, knock! It is Grandma!",knock-knock-it-is-grandma.mp3,frase
+"Lily hates getting up early.",lily-hates-getting-up-early.mp3,frase
+"Look outside! It is snowing.",look-outside-it-is-snowing.mp3,frase
+"Red, please. How much is it?",red-please-how-much-is-it.mp3,frase
+"Robots will help us at home.",robots-will-help-us-at-home.mp3,frase
+"She always washes her hands.",she-always-washes-her-hands.mp3,frase
+"She sometimes has a headache",she-sometimes-has-a-headache.mp3,frase
+"She usually walks to school.",she-usually-walks-to-school.mp3,frase
+"The car is behind the house.",the-car-is-behind-the-house.mp3,frase
+"The cat is under the tractor",the-cat-is-under-the-tractor.mp3,frase
+"The goat is next to the pig.",the-goat-is-next-to-the-pig.mp3,frase
+"This is my brother's hamster",this-is-my-brother-s-hamster.mp3,frase
+"We go home at half past five",we-go-home-at-half-past-five.mp3,frase
+"We go home in the afternoon.",we-go-home-in-the-afternoon.mp3,frase
+"What do you want for dinner?",what-do-you-want-for-dinner.mp3,frase
+"What does she read at night?",what-does-she-read-at-night.mp3,frase
+"What is your favorite story?",what-is-your-favorite-story.mp3,frase
+"What time do you have lunch?",what-time-do-you-have-lunch.mp3,frase
+"What time does school start?",what-time-does-school-start.mp3,frase
+"What was your favorite part?",what-was-your-favorite-part.mp3,frase
+"Which is the hottest planet?",which-is-the-hottest-planet.mp3,frase
+"Would you like some ketchup?",would-you-like-some-ketchup.mp3,frase
+"Yes, I do! Now Max is happy.",yes-i-do-now-max-is-happy.mp3,frase
+"Yes, please! I love legends.",yes-please-i-love-legends.mp3,frase
+"You should drink more water.",you-should-drink-more-water.mp3,frase
+"Add a little salt and pepper.",add-a-little-salt-and-pepper.mp3,frase
+"Ben kicks the ball very hard.",ben-kicks-the-ball-very-hard.mp3,frase
+"Can I sit next to the window?",can-i-sit-next-to-the-window.mp3,frase
+"Can you help me with my plan?",can-you-help-me-with-my-plan.mp3,frase
+"Do you drink water every day?",do-you-drink-water-every-day.mp3,frase
+"Do you like chicken and rice?",do-you-like-chicken-and-rice.mp3,frase
+"Do you want fries? Yes, I do.",do-you-want-fries-yes-i-do.mp3,frase
+"Does she eat salad every day?",does-she-eat-salad-every-day.mp3,frase
+"Does your sister play soccer?",does-your-sister-play-soccer.mp3,frase
+"Don't worry. I will help you.",don-t-worry-i-will-help-you.mp3,frase
+"Grandma visits us on Sundays.",grandma-visits-us-on-sundays.mp3,frase
+"Healthy kids sleep nine hours",healthy-kids-sleep-nine-hours.mp3,frase
+"Here is a small blue T-shirt.",here-is-a-small-blue-t-shirt.mp3,frase
+"How many cousins do you have?",how-many-cousins-do-you-have.mp3,frase
+"How often do you go swimming?",how-often-do-you-go-swimming.mp3,frase
+"I am carrying a big suitcase.",i-am-carrying-a-big-suitcase.mp3,frase
+"I borrow two books every week",i-borrow-two-books-every-week.mp3,frase
+"I don't like waiting in line.",i-don-t-like-waiting-in-line.mp3,frase
+"I play soccer every Saturday.",i-play-soccer-every-saturday.mp3,frase
+"I share a room with my sister",i-share-a-room-with-my-sister.mp3,frase
+"Is the station far from here?",is-the-station-far-from-here.mp3,frase
+"Is there a dog in the garden?",is-there-a-dog-in-the-garden.mp3,frase
+"Is your brother sleeping now?",is-your-brother-sleeping-now.mp3,frase
+"Lily is here. Let's call her.",lily-is-here-let-s-call-her.mp3,frase
+"My brother is taller than me.",my-brother-is-taller-than-me.mp3,frase
+"My dad watches the race on TV",my-dad-watches-the-race-on-tv.mp3,frase
+"My kitten doesn't like water.",my-kitten-doesn-t-like-water.mp3,frase
+"No, it's my brother's guitar.",no-it-s-my-brother-s-guitar.mp3,frase
+"Oh, nice! Was it interesting?",oh-nice-was-it-interesting.mp3,frase
+"OK! I'm going to start today.",ok-i-m-going-to-start-today.mp3,frase
+"Orange juice, please. No ice.",orange-juice-please-no-ice.mp3,frase
+"Sharks are faster than seals.",sharks-are-faster-than-seals.mp3,frase
+"Summer is hotter than spring.",summer-is-hotter-than-spring.mp3,frase
+"The cows are behind the barn.",the-cows-are-behind-the-barn.mp3,frase
+"The kids play with their dog.",the-kids-play-with-their-dog.mp3,frase
+"The puppy sleeps on the sofa.",the-puppy-sleeps-on-the-sofa.mp3,frase
+"The sheep is between two cows",the-sheep-is-between-two-cows.mp3,frase
+"The teacher has the backpack!",the-teacher-has-the-backpack.mp3,frase
+"There are bees on the flowers",there-are-bees-on-the-flowers.mp3,frase
+"They are playing video games.",they-are-playing-video-games.mp3,frase
+"We never see snow in our city",we-never-see-snow-in-our-city.mp3,frase
+"What are you doing right now?",what-are-you-doing-right-now.mp3,frase
+"When do you play video games?",when-do-you-play-video-games.mp3,frase
+"Where do you find the comics?",where-do-you-find-the-comics.mp3,frase
+"Where does your grandma live?",where-does-your-grandma-live.mp3,frase
+"Where does your turtle sleep?",where-does-your-turtle-sleep.mp3,frase
 "Who is she? She is my sister.",who-is-she-she-is-my-sister.mp3,frase
+"Will people live on the moon?",will-people-live-on-the-moon.mp3,frase
+"You mustn't touch the hot pan",you-mustn-t-touch-the-hot-pan.mp3,frase
+"And what did you do every day?",and-what-did-you-do-every-day.mp3,frase
+"And what do you want to drink?",and-what-do-you-want-to-drink.mp3,frase
+"At four o'clock, after school.",at-four-o-clock-after-school.mp3,frase
+"Can I pay with a card, please?",can-i-pay-with-a-card-please.mp3,frase
+"Did you have fun at the party?",did-you-have-fun-at-the-party.mp3,frase
+"Does she want to play outside?",does-she-want-to-play-outside.mp3,frase
+"Great! The kids love swimming.",great-the-kids-love-swimming.mp3,frase
+"He watched a movie last night.",he-watched-a-movie-last-night.mp3,frase
+"Hello! Are you ready to order?",hello-are-you-ready-to-order.mp3,frase
+"Hi there! What would you like?",hi-there-what-would-you-like.mp3,frase
+"How many hats are in the cart?",how-many-hats-are-in-the-cart.mp3,frase
+"How much do these shorts cost?",how-much-do-these-shorts-cost.mp3,frase
+"Hurry! We are late for school.",hurry-we-are-late-for-school.mp3,frase
+"I don't play tennis on Mondays",i-don-t-play-tennis-on-mondays.mp3,frase
+"I need some coins for the bus.",i-need-some-coins-for-the-bus.mp3,frase
+"I was at the museum yesterday.",i-was-at-the-museum-yesterday.mp3,frase
+"I'd like an ice cream, please.",i-d-like-an-ice-cream-please.mp3,frase
+"It is a teddy bear! I love it!",it-is-a-teddy-bear-i-love-it.mp3,frase
+"It is rainy. Take an umbrella.",it-is-rainy-take-an-umbrella.mp3,frase
+"Lily loves her little brother.",lily-loves-her-little-brother.mp3,frase
+"Me too. Let's sit in the back.",me-too-let-s-sit-in-the-back.mp3,frase
+"Mom and Zoe go to town by car.",mom-and-zoe-go-to-town-by-car.mp3,frase
+"My shoes are next to the door.",my-shoes-are-next-to-the-door.mp3,frase
+"She is dancing in the kitchen.",she-is-dancing-in-the-kitchen.mp3,frase
+"Shh! The baby is sleeping now.",shh-the-baby-is-sleeping-now.mp3,frase
+"That was the worst movie ever!",that-was-the-worst-movie-ever.mp3,frase
+"The Garcia family loves music.",the-garcia-family-loves-music.mp3,frase
+"The kids fly kites in the park",the-kids-fly-kites-in-the-park.mp3,frase
+"The puppy doesn't like shampoo",the-puppy-doesn-t-like-shampoo.mp3,frase
+"The twins love their new drum.",the-twins-love-their-new-drum.mp3,frase
+"There aren’t any cookies left.",there-aren-t-any-cookies-left.mp3,frase
+"There is a park near my house.",there-is-a-park-near-my-house.mp3,frase
+"Today I am playing basketball.",today-i-am-playing-basketball.mp3,frase
+"We are waiting for our flight.",we-are-waiting-for-our-flight.mp3,frase
+"We don't want to be late again",we-don-t-want-to-be-late-again.mp3,frase
+"We have pancakes for breakfast",we-have-pancakes-for-breakfast.mp3,frase
+"Were your friends excited too?",were-your-friends-excited-too.mp3,frase
+"What do you eat for breakfast?",what-do-you-eat-for-breakfast.mp3,frase
+"When do you go to the library?",when-do-you-go-to-the-library.mp3,frase
+"Where did you find the magnet?",where-did-you-find-the-magnet.mp3,frase
+"Where did you go last weekend?",where-did-you-go-last-weekend.mp3,frase
+"Who did you see at the museum?",who-did-you-see-at-the-museum.mp3,frase
+"Yes. Do you have chicken soup?",yes-do-you-have-chicken-soup.mp3,frase
+"A lifeguard can swim very well.",a-lifeguard-can-swim-very-well.mp3,frase
+"A snail is slower than a turtle",a-snail-is-slower-than-a-turtle.mp3,frase
+"A whale is bigger than a shark.",a-whale-is-bigger-than-a-shark.mp3,frase
+"Ben is cold. He needs a jacket.",ben-is-cold-he-needs-a-jacket.mp3,frase
+"Ben isn't sleeping on the plane",ben-isn-t-sleeping-on-the-plane.mp3,frase
+"Dad is looking at the price now",dad-is-looking-at-the-price-now.mp3,frase
+"Do you want to ride the subway?",do-you-want-to-ride-the-subway.mp3,frase
+"Do you want to take the subway?",do-you-want-to-take-the-subway.mp3,frase
+"Good afternoon! Can I help you?",good-afternoon-can-i-help-you.mp3,frase
+"He doesn't drink soda at dinner",he-doesn-t-drink-soda-at-dinner.mp3,frase
+"Hello, Ben. What is the matter?",hello-ben-what-is-the-matter.mp3,frase
+"I promise I will clean my room.",i-promise-i-will-clean-my-room.mp3,frase
+"I want to buy some new sandals.",i-want-to-buy-some-new-sandals.mp3,frase
+"If it rains, we will stay home.",if-it-rains-we-will-stay-home.mp3,frase
+"It is cold. Put on your jacket.",it-is-cold-put-on-your-jacket.mp3,frase
+"Look! The plane is landing now.",look-the-plane-is-landing-now.mp3,frase
+"My dad bakes cookies on Sundays",my-dad-bakes-cookies-on-sundays.mp3,frase
+"My mom is talking on the phone.",my-mom-is-talking-on-the-phone.mp3,frase
+"No, I don't. But I cough a lot.",no-i-don-t-but-i-cough-a-lot.mp3,frase
+"Not much. I usually drink soda.",not-much-i-usually-drink-soda.mp3,frase
+"Not yet. I need help with math.",not-yet-i-need-help-with-math.mp3,frase
+"Oh no! The dog eats the cheese!",oh-no-the-dog-eats-the-cheese.mp3,frase
+"Okay, I can play a game inside.",okay-i-can-play-a-game-inside.mp3,frase
+"Okay. Your food is coming soon.",okay-your-food-is-coming-soon.mp3,frase
+"People in Mexico speak Spanish.",people-in-mexico-speak-spanish.mp3,frase
+"She is going to learn Japanese.",she-is-going-to-learn-japanese.mp3,frase
+"Shh! The movie is starting now.",shh-the-movie-is-starting-now.mp3,frase
+"The chicks hide behind the hen.",the-chicks-hide-behind-the-hen.mp3,frase
+"The park is next to the school.",the-park-is-next-to-the-school.mp3,frase
+"Their band practices on Fridays",their-band-practices-on-fridays.mp3,frase
+"Then I can build a sand castle!",then-i-can-build-a-sand-castle.mp3,frase
+"There are many fish in the sea.",there-are-many-fish-in-the-sea.mp3,frase
+"They don't live near the beach.",they-don-t-live-near-the-beach.mp3,frase
+"Today is hotter than yesterday.",today-is-hotter-than-yesterday.mp3,frase
+"We buy food at the supermarket.",we-buy-food-at-the-supermarket.mp3,frase
+"We have a new toy for hamsters.",we-have-a-new-toy-for-hamsters.mp3,frase
+"We went to the zoo last Sunday.",we-went-to-the-zoo-last-sunday.mp3,frase
+"What is your puppy's name? Max.",what-is-your-puppy-s-name-max.mp3,frase
+"You mustn't touch the hot oven!",you-mustn-t-touch-the-hot-oven.mp3,frase
+"You should eat more vegetables.",you-should-eat-more-vegetables.mp3,frase
+"Yum! Did Grandma feed the hens?",yum-did-grandma-feed-the-hens.mp3,frase
+"Ana is at home with her brother.",ana-is-at-home-with-her-brother.mp3,frase
+"Ben plays chess with his grandpa",ben-plays-chess-with-his-grandpa.mp3,frase
+"Can I pour the mix into the pan?",can-i-pour-the-mix-into-the-pan.mp3,frase
+"Do you like chocolate ice cream?",do-you-like-chocolate-ice-cream.mp3,frase
+"Does your brother like cartoons?",does-your-brother-like-cartoons.mp3,frase
+"Drink water and go to bed early.",drink-water-and-go-to-bed-early.mp3,frase
+"Good morning! It is the morning.",good-morning-it-is-the-morning.mp3,frase
+"How old are you today? I am ten!",how-old-are-you-today-i-am-ten.mp3,frase
+"I am hungry. Can I see the menu?",i-am-hungry-can-i-see-the-menu.mp3,frase
+"I can swim. I am a good swimmer.",i-can-swim-i-am-a-good-swimmer.mp3,frase
+"I didn't go to school yesterday.",i-didn-t-go-to-school-yesterday.mp3,frase
+"I saw a big turtle at the beach.",i-saw-a-big-turtle-at-the-beach.mp3,frase
+"I see Ben every day. I like him.",i-see-ben-every-day-i-like-him.mp3,frase
+"Is it dangerous for turtles too?",is-it-dangerous-for-turtles-too.mp3,frase
+"Is your brother taller than you?",is-your-brother-taller-than-you.mp3,frase
+"Last week I went to the dentist.",last-week-i-went-to-the-dentist.mp3,frase
+"Lily rides her bike in the park.",lily-rides-her-bike-in-the-park.mp3,frase
+"Lucky you! Was the weather good?",lucky-you-was-the-weather-good.mp3,frase
+"Mom is paying with her card now.",mom-is-paying-with-her-card-now.mp3,frase
+"My brother's robot is very cool.",my-brother-s-robot-is-very-cool.mp3,frase
+"My dog never sleeps on the sofa.",my-dog-never-sleeps-on-the-sofa.mp3,frase
+"My parents are very proud of me.",my-parents-are-very-proud-of-me.mp3,frase
+"Now I feel excited, not nervous!",now-i-feel-excited-not-nervous.mp3,frase
+"Of course. Look! That is Saturn.",of-course-look-that-is-saturn.mp3,frase
+"OK. Can you kick the ball to me?",ok-can-you-kick-the-ball-to-me.mp3,frase
+"OK. What about the Ferris wheel?",ok-what-about-the-ferris-wheel.mp3,frase
+"Our teacher gave us a big smile.",our-teacher-gave-us-a-big-smile.mp3,frase
+"Right now he is reading a comic.",right-now-he-is-reading-a-comic.mp3,frase
+"Small, please. It is for my son.",small-please-it-is-for-my-son.mp3,frase
+"The dog is between the two cats.",the-dog-is-between-the-two-cats.mp3,frase
+"The library is very quiet today.",the-library-is-very-quiet-today.mp3,frase
+"The plane is landing in New York",the-plane-is-landing-in-new-york.mp3,frase
+"There are five pigs on the farm.",there-are-five-pigs-on-the-farm.mp3,frase
+"They aren't playing in the park.",they-aren-t-playing-in-the-park.mp3,frase
+"Twenty? Wow! Did you play games?",twenty-wow-did-you-play-games.mp3,frase
+"Was the water cold? Yes, it was.",was-the-water-cold-yes-it-was.mp3,frase
+"We don't have to buy honey today",we-don-t-have-to-buy-honey-today.mp3,frase
+"We have lunch at twelve o'clock.",we-have-lunch-at-twelve-o-clock.mp3,frase
+"We must wear a helmet on a bike.",we-must-wear-a-helmet-on-a-bike.mp3,frase
+"We need to buy two tickets first",we-need-to-buy-two-tickets-first.mp3,frase
+"We stay in a hotel every summer.",we-stay-in-a-hotel-every-summer.mp3,frase
+"We take the stairs every morning",we-take-the-stairs-every-morning.mp3,frase
+"What are you doing in your room?",what-are-you-doing-in-your-room.mp3,frase
+"What kind of movies do you like?",what-kind-of-movies-do-you-like.mp3,frase
+"Who reads the newspaper at home?",who-reads-the-newspaper-at-home.mp3,frase
+"Yes, it does. It is on the roof.",yes-it-does-it-is-on-the-roof.mp3,frase
+"Yes, my mom is going to help me.",yes-my-mom-is-going-to-help-me.mp3,frase
+"You should drink water every day",you-should-drink-water-every-day.mp3,frase
+"Your books are in your backpack.",your-books-are-in-your-backpack.mp3,frase
+"Ben plays chess with his grandpa.",ben-plays-chess-with-his-grandpa.mp3,frase
+"Ben, what do you do after school?",ben-what-do-you-do-after-school.mp3,frase
+"Dad is making pancakes right now.",dad-is-making-pancakes-right-now.mp3,frase
+"Dad plays the guitar every night.",dad-plays-the-guitar-every-night.mp3,frase
+"First mix the flour and the sugar",first-mix-the-flour-and-the-sugar.mp3,frase
+"Great! I love lunch at the beach!",great-i-love-lunch-at-the-beach.mp3,frase
+"Great! Is this your first flight?",great-is-this-your-first-flight.mp3,frase
+"Great! What time do you practice?",great-what-time-do-you-practice.mp3,frase
+"He is wearing a jacket and a cap.",he-is-wearing-a-jacket-and-a-cap.mp3,frase
+"Her mom usually eats a big salad.",her-mom-usually-eats-a-big-salad.mp3,frase
+"How many legs does a parrot have?",how-many-legs-does-a-parrot-have.mp3,frase
+"I always brush my teeth at night.",i-always-brush-my-teeth-at-night.mp3,frase
+"Is it raining in your city today?",is-it-raining-in-your-city-today.mp3,frase
+"It is Monday. Sam goes to school.",it-is-monday-sam-goes-to-school.mp3,frase
+"Lily paints pictures with her mom",lily-paints-pictures-with-her-mom.mp3,frase
+"Lily, do you want to play soccer?",lily-do-you-want-to-play-soccer.mp3,frase
+"My brother has an allergy to cats",my-brother-has-an-allergy-to-cats.mp3,frase
+"My grandpa reads with his glasses",my-grandpa-reads-with-his-glasses.mp3,frase
+"My name is Max. Do you like dogs?",my-name-is-max-do-you-like-dogs.mp3,frase
+"No, it is a dog. His name is Max.",no-it-is-a-dog-his-name-is-max.mp3,frase
+"Not always. I usually drink soda.",not-always-i-usually-drink-soda.mp3,frase
+"Not very well. I have a headache.",not-very-well-i-have-a-headache.mp3,frase
+"Now it is sunny. Look, a rainbow!",now-it-is-sunny-look-a-rainbow.mp3,frase
+"On Saturday, there is a big race.",on-saturday-there-is-a-big-race.mp3,frase
+"One day people will live on Mars.",one-day-people-will-live-on-mars.mp3,frase
+"Our flight leaves at ten o'clock.",our-flight-leaves-at-ten-o-clock.mp3,frase
+"People in Brazil speak Portuguese",people-in-brazil-speak-portuguese.mp3,frase
+"School starts at half past seven.",school-starts-at-half-past-seven.mp3,frase
+"She has to chop the onions first.",she-has-to-chop-the-onions-first.mp3,frase
+"She is usually healthy and happy.",she-is-usually-healthy-and-happy.mp3,frase
+"She starts work at seven o'clock.",she-starts-work-at-seven-o-clock.mp3,frase
+"Thank you! Where are the animals?",thank-you-where-are-the-animals.mp3,frase
+"Thank you. Where is the elevator?",thank-you-where-is-the-elevator.mp3,frase
+"The cat sleeps under the tractor.",the-cat-sleeps-under-the-tractor.mp3,frase
+"The library is behind the school.",the-library-is-behind-the-school.mp3,frase
+"The movie starts at seven thirty.",the-movie-starts-at-seven-thirty.mp3,frase
+"The pilot is walking to the plane",the-pilot-is-walking-to-the-plane.mp3,frase
+"The train is faster than the bus.",the-train-is-faster-than-the-bus.mp3,frase
+"The weather is cooler in the fall",the-weather-is-cooler-in-the-fall.mp3,frase
+"There aren't any boots in my size",there-aren-t-any-boots-in-my-size.mp3,frase
+"There is a big field in the park.",there-is-a-big-field-in-the-park.mp3,frase
+"Today is the best day of my life!",today-is-the-best-day-of-my-life.mp3,frase
+"Was the guide nice? Yes, she was.",was-the-guide-nice-yes-she-was.mp3,frase
+"We are waiting for our flight now",we-are-waiting-for-our-flight-now.mp3,frase
+"We went to the beach last summer.",we-went-to-the-beach-last-summer.mp3,frase
+"What did you eat for lunch today?",what-did-you-eat-for-lunch-today.mp3,frase
+"When do you surf? In the morning.",when-do-you-surf-in-the-morning.mp3,frase
+"Who invented the first telephone?",who-invented-the-first-telephone.mp3,frase
+"Will people visit Saturn one day?",will-people-visit-saturn-one-day.mp3,frase
+"Wow! How long did you stay there?",wow-how-long-did-you-stay-there.mp3,frase
+"Yes, but first put on your boots.",yes-but-first-put-on-your-boots.mp3,frase
+"Yes, please. I want three apples.",yes-please-i-want-three-apples.mp3,frase
+"Yes! I can show you on my laptop.",yes-i-can-show-you-on-my-laptop.mp3,frase
+"Yes! Pancakes with honey, please!",yes-pancakes-with-honey-please.mp3,frase
+"You must ask an adult to help you",you-must-ask-an-adult-to-help-you.mp3,frase
+"You shouldn't eat too much candy.",you-shouldn-t-eat-too-much-candy.mp3,frase
+"You shouldn't eat too much sugar.",you-shouldn-t-eat-too-much-sugar.mp3,frase
+"Ben studied English for two hours.",ben-studied-english-for-two-hours.mp3,frase
+"Ben, what did you do last weekend?",ben-what-did-you-do-last-weekend.mp3,frase
+"Brasília is the capital of Brazil.",brasilia-is-the-capital-of-brazil.mp3,frase
+"Can you paint a picture of my dog?",can-you-paint-a-picture-of-my-dog.mp3,frase
+"Could you open the window, please?",could-you-open-the-window-please.mp3,frase
+"Do you like the beach or the pool?",do-you-like-the-beach-or-the-pool.mp3,frase
 "Does he play soccer? Yes, he does.",does-he-play-soccer-yes-he-does.mp3,frase
+"Does your brother play the violin?",does-your-brother-play-the-violin.mp3,frase
+"First, they go to the supermarket.",first-they-go-to-the-supermarket.mp3,frase
+"Good job! Now I will heat the pan.",good-job-now-i-will-heat-the-pan.mp3,frase
+"Good morning, Ben! Are you hungry?",good-morning-ben-are-you-hungry.mp3,frase
+"He is always happy in the morning.",he-is-always-happy-in-the-morning.mp3,frase
+"Hello, Ben. How do you feel today?",hello-ben-how-do-you-feel-today.mp3,frase
+"Here you are. Thank you very much!",here-you-are-thank-you-very-much.mp3,frase
+"I always feed them at six o'clock.",i-always-feed-them-at-six-o-clock.mp3,frase
+"I don't like basketball very much.",i-don-t-like-basketball-very-much.mp3,frase
+"I hope robots will do my homework!",i-hope-robots-will-do-my-homework.mp3,frase
+"I rode a horse for the first time!",i-rode-a-horse-for-the-first-time.mp3,frase
+"I think it will be sunny tomorrow.",i-think-it-will-be-sunny-tomorrow.mp3,frase
+"I think summer is the best season.",i-think-summer-is-the-best-season.mp3,frase
+"I was at the museum with my class.",i-was-at-the-museum-with-my-class.mp3,frase
+"I'm not going to watch TV tonight.",i-m-not-going-to-watch-tv-tonight.mp3,frase
+"In the first row, next to Grandma.",in-the-first-row-next-to-grandma.mp3,frase
+"It rains a lot here in the summer.",it-rains-a-lot-here-in-the-summer.mp3,frase
+"It snows a lot here in the winter.",it-snows-a-lot-here-in-the-winter.mp3,frase
+"Look! Lily is riding the carousel.",look-lily-is-riding-the-carousel.mp3,frase
+"My dad didn't watch TV last night.",my-dad-didn-t-watch-tv-last-night.mp3,frase
+"My sister rides her bike every day",my-sister-rides-her-bike-every-day.mp3,frase
+"Pour the milk slowly into the bowl",pour-the-milk-slowly-into-the-bowl.mp3,frase
+"She watches cartoons after school.",she-watches-cartoons-after-school.mp3,frase
+"The farmer grows corn and potatoes",the-farmer-grows-corn-and-potatoes.mp3,frase
+"The ice cream costs three dollars.",the-ice-cream-costs-three-dollars.mp3,frase
+"The sheep is between the two cows.",the-sheep-is-between-the-two-cows.mp3,frase
+"This is Tom. Tom is a little frog.",this-is-tom-tom-is-a-little-frog.mp3,frase
+"This was the best year of my life!",this-was-the-best-year-of-my-life.mp3,frase
+"Tom sees a duck. The duck can fly!",tom-sees-a-duck-the-duck-can-fly.mp3,frase
+"We enjoy laughing at silly movies.",we-enjoy-laughing-at-silly-movies.mp3,frase
+"We sometimes camp in the mountains",we-sometimes-camp-in-the-mountains.mp3,frase
+"We sometimes eat pizza on Fridays.",we-sometimes-eat-pizza-on-fridays.mp3,frase
+"What flavor does your sister want?",what-flavor-does-your-sister-want.mp3,frase
+"What time do you feed the animals?",what-time-do-you-feed-the-animals.mp3,frase
+"Where is your passport? In my bag.",where-is-your-passport-in-my-bag.mp3,frase
+"Wow! Did she bring the fire truck?",wow-did-she-bring-the-fire-truck.mp3,frase
+"Yes, it is. I am a little nervous.",yes-it-is-i-am-a-little-nervous.mp3,frase
+"Yes, please. Where are the comics?",yes-please-where-are-the-comics.mp3,frase
+"You mustn't swim alone in the sea.",you-mustn-t-swim-alone-in-the-sea.mp3,frase
+"A boy has a cold. He sneezes a lot.",a-boy-has-a-cold-he-sneezes-a-lot.mp3,frase
+"A girl says: Hi! What is your name?",a-girl-says-hi-what-is-your-name.mp3,frase
+"Almost. I am a little nervous, Mom.",almost-i-am-a-little-nervous-mom.mp3,frase
+"An elephant is bigger than a mouse.",an-elephant-is-bigger-than-a-mouse.mp3,frase
+"Ben hates sitting in the first row.",ben-hates-sitting-in-the-first-row.mp3,frase
+"Ben, put on your sunscreen, please.",ben-put-on-your-sunscreen-please.mp3,frase
+"Could I borrow your pencil, please?",could-i-borrow-your-pencil-please.mp3,frase
+"Could you give me a napkin, please?",could-you-give-me-a-napkin-please.mp3,frase
+"Could you pass me a napkin, please?",could-you-pass-me-a-napkin-please.mp3,frase
+"Dad bought ice cream for everybody.",dad-bought-ice-cream-for-everybody.mp3,frase
+"Dad caught a big fish in the river.",dad-caught-a-big-fish-in-the-river.mp3,frase
+"Fruit is better for you than candy.",fruit-is-better-for-you-than-candy.mp3,frase
+"How many people are in your family?",how-many-people-are-in-your-family.mp3,frase
+"I always use sunscreen at the beach",i-always-use-sunscreen-at-the-beach.mp3,frase
+"I have a headache and I feel tired.",i-have-a-headache-and-i-feel-tired.mp3,frase
+"I have to finish my homework first.",i-have-to-finish-my-homework-first.mp3,frase
+"I love eating popcorn at the movies",i-love-eating-popcorn-at-the-movies.mp3,frase
+"I usually close the window at night",i-usually-close-the-window-at-night.mp3,frase
+"I was hungry, so I made a sandwich.",i-was-hungry-so-i-made-a-sandwich.mp3,frase
+"I went to the beach with my family.",i-went-to-the-beach-with-my-family.mp3,frase
+"I'd like a cheese sandwich, please.",i-d-like-a-cheese-sandwich-please.mp3,frase
+"Is she between the corn plants? No!",is-she-between-the-corn-plants-no.mp3,frase
+"It is four dollars and fifty cents.",it-is-four-dollars-and-fifty-cents.mp3,frase
+"Lily, did you finish your homework?",lily-did-you-finish-your-homework.mp3,frase
+"Look out the window. It is raining.",look-out-the-window-it-is-raining.mp3,frase
+"Marco is from Italy. He is Italian.",marco-is-from-italy-he-is-italian.mp3,frase
+"Maybe we will discover a new planet",maybe-we-will-discover-a-new-planet.mp3,frase
+"My brother plays tennis on Mondays.",my-brother-plays-tennis-on-mondays.mp3,frase
+"My dad drinks coffee every morning.",my-dad-drinks-coffee-every-morning.mp3,frase
+"No, thanks. I want to ride my bike.",no-thanks-i-want-to-ride-my-bike.mp3,frase
+"OK! Which train do we need to take?",ok-which-train-do-we-need-to-take.mp3,frase
+"OK. If I see you, I will feel calm.",ok-if-i-see-you-i-will-feel-calm.mp3,frase
+"OK. Where should I put the bottles?",ok-where-should-i-put-the-bottles.mp3,frase
+"One cup. Can you measure it for me?",one-cup-can-you-measure-it-for-me.mp3,frase
+"Solar energy is good for the planet",solar-energy-is-good-for-the-planet.mp3,frase
+"The owl is on the roof of the barn.",the-owl-is-on-the-roof-of-the-barn.mp3,frase
+"There are some apples on the table.",there-are-some-apples-on-the-table.mp3,frase
+"There are three books on the table.",there-are-three-books-on-the-table.mp3,frase
+"They sleep in the little red house.",they-sleep-in-the-little-red-house.mp3,frase
+"This balloon is bigger than my head",this-balloon-is-bigger-than-my-head.mp3,frase
+"This line is longer than that line.",this-line-is-longer-than-that-line.mp3,frase
+"We are staying in a hotel this week",we-are-staying-in-a-hotel-this-week.mp3,frase
+"We don't have any cherry pie today.",we-don-t-have-any-cherry-pie-today.mp3,frase
+"We go to the beach at nine o'clock.",we-go-to-the-beach-at-nine-o-clock.mp3,frase
+"We need some new sandals for summer",we-need-some-new-sandals-for-summer.mp3,frase
+"We usually eat fruit and vegetables",we-usually-eat-fruit-and-vegetables.mp3,frase
+"Welcome to the top of the mountain!",welcome-to-the-top-of-the-mountain.mp3,frase
+"What time is it? It is ten o'clock.",what-time-is-it-it-is-ten-o-clock.mp3,frase
+"Wow, a present! Thank you, Grandma!",wow-a-present-thank-you-grandma.mp3,frase
+"Yes, I do. I have a little hamster.",yes-i-do-i-have-a-little-hamster.mp3,frase
+"Are you traveling to New York today?",are-you-traveling-to-new-york-today.mp3,frase
+"Cereal, please. And a glass of milk.",cereal-please-and-a-glass-of-milk.mp3,frase
+"Dad, can we ride the roller coaster?",dad-can-we-ride-the-roller-coaster.mp3,frase
+"Do you have any brothers or sisters?",do-you-have-any-brothers-or-sisters.mp3,frase
+"Does your dad cook pasta on Sundays?",does-your-dad-cook-pasta-on-sundays.mp3,frase
+"Don't be nervous. You will be great!",don-t-be-nervous-you-will-be-great.mp3,frase
+"Everybody is quiet. This is awesome!",everybody-is-quiet-this-is-awesome.mp3,frase
+"Gravity keeps our feet on the ground",gravity-keeps-our-feet-on-the-ground.mp3,frase
+"Her friend Ben runs in the race too.",her-friend-ben-runs-in-the-race-too.mp3,frase
+"Hot chocolate is better on cold days",hot-chocolate-is-better-on-cold-days.mp3,frase
+"I always wash my hands before lunch.",i-always-wash-my-hands-before-lunch.mp3,frase
+"I think cars will fly in the future.",i-think-cars-will-fly-in-the-future.mp3,frase
+"I think robots will help us in space",i-think-robots-will-help-us-in-space.mp3,frase
+"I want to take the train to the city",i-want-to-take-the-train-to-the-city.mp3,frase
+"I watched a movie and laughed a lot.",i-watched-a-movie-and-laughed-a-lot.mp3,frase
+"Last year my uncle traveled to Egypt",last-year-my-uncle-traveled-to-egypt.mp3,frase
+"Lily and her dad go to the pet shop.",lily-and-her-dad-go-to-the-pet-shop.mp3,frase
+"Lily paints with her mom on Sundays.",lily-paints-with-her-mom-on-sundays.mp3,frase
+"Lily runs in the park every morning.",lily-runs-in-the-park-every-morning.mp3,frase
+"My aunt is going to travel to Egypt.",my-aunt-is-going-to-travel-to-egypt.mp3,frase
+"My friends play soccer after school.",my-friends-play-soccer-after-school.mp3,frase
+"My grandparents are coming to see me",my-grandparents-are-coming-to-see-me.mp3,frase
+"My mom is carrying two big suitcases",my-mom-is-carrying-two-big-suitcases.mp3,frase
+"OK, tomato soup and a salad, please.",ok-tomato-soup-and-a-salad-please.mp3,frase
+"Should I brush my teeth after lunch?",should-i-brush-my-teeth-after-lunch.mp3,frase
+"The vet checks the puppy every month",the-vet-checks-the-puppy-every-month.mp3,frase
+"We should stretch before we exercise",we-should-stretch-before-we-exercise.mp3,frase
+"Where does the farmer keep the corn?",where-does-the-farmer-keep-the-corn.mp3,frase
+"Will we see the comet? Yes, we will.",will-we-see-the-comet-yes-we-will.mp3,frase
+"Ben goes to the library every Friday.",ben-goes-to-the-library-every-friday.mp3,frase
+"Ben, what kind of movies do you like?",ben-what-kind-of-movies-do-you-like.mp3,frase
+"Can I have a chocolate donut, please?",can-i-have-a-chocolate-donut-please.mp3,frase
+"Can I look through the big telescope?",can-i-look-through-the-big-telescope.mp3,frase
+"Did the experiment work? Yes, it did.",did-the-experiment-work-yes-it-did.mp3,frase
+"Do you have any coins in your wallet?",do-you-have-any-coins-in-your-wallet.mp3,frase
+"Do you have any money in your wallet?",do-you-have-any-money-in-your-wallet.mp3,frase
+"Do you think robots will cook for us?",do-you-think-robots-will-cook-for-us.mp3,frase
+"Don't worry. Platform 3 is near here.",don-t-worry-platform-3-is-near-here.mp3,frase
+"Good evening! Are you ready to order?",good-evening-are-you-ready-to-order.mp3,frase
+"Hi, Ben! Where were you this morning?",hi-ben-where-were-you-this-morning.mp3,frase
+"I don't feel well. I have a headache.",i-don-t-feel-well-i-have-a-headache.mp3,frase
+"I don't play music. I paint pictures.",i-don-t-play-music-i-paint-pictures.mp3,frase
+"I don't think it will snow in Brazil.",i-don-t-think-it-will-snow-in-brazil.mp3,frase
+"I don't want this hat. It is too big.",i-don-t-want-this-hat-it-is-too-big.mp3,frase
+"I love watching hero movies. And you?",i-love-watching-hero-movies-and-you.mp3,frase
+"I paint every Sunday with my grandma.",i-paint-every-sunday-with-my-grandma.mp3,frase
+"I want to take the train to the city.",i-want-to-take-the-train-to-the-city.mp3,frase
+"If you study, you will pass the test.",if-you-study-you-will-pass-the-test.mp3,frase
+"It opened the door of the tall tower.",it-opened-the-door-of-the-tall-tower.mp3,frase
+"Last week my family went on vacation.",last-week-my-family-went-on-vacation.mp3,frase
+"My brother is resting on the sofa now",my-brother-is-resting-on-the-sofa-now.mp3,frase
+"My brother loves playing video games.",my-brother-loves-playing-video-games.mp3,frase
+"My cousin is going to study in France",my-cousin-is-going-to-study-in-france.mp3,frase
+"My goal is to learn English this year",my-goal-is-to-learn-english-this-year.mp3,frase
+"Not really. I heard an owl all night!",not-really-i-heard-an-owl-all-night.mp3,frase
+"Our teacher teaches English and math.",our-teacher-teaches-english-and-math.mp3,frase
+"Penguins are birds but they can't fly",penguins-are-birds-but-they-can-t-fly.mp3,frase
+"She didn't eat the broccoli at lunch.",she-didn-t-eat-the-broccoli-at-lunch.mp3,frase
+"She eats seeds and carrots every day.",she-eats-seeds-and-carrots-every-day.mp3,frase
+"She said: study hard and help people!",she-said-study-hard-and-help-people.mp3,frase
+"Should I take this pill after dinner?",should-i-take-this-pill-after-dinner.mp3,frase
+"The actor is very funny in this movie",the-actor-is-very-funny-in-this-movie.mp3,frase
+"The family eats the cake on the sofa.",the-family-eats-the-cake-on-the-sofa.mp3,frase
+"The kids are swimming in the pool now",the-kids-are-swimming-in-the-pool-now.mp3,frase
+"The next train leaves at six fifteen.",the-next-train-leaves-at-six-fifteen.mp3,frase
+"These cookies are great. I love them!",these-cookies-are-great-i-love-them.mp3,frase
+"We always arrive at the airport early",we-always-arrive-at-the-airport-early.mp3,frase
+"We will get our diplomas on the stage",we-will-get-our-diplomas-on-the-stage.mp3,frase
+"We woke up early and saw the sunrise.",we-woke-up-early-and-saw-the-sunrise.mp3,frase
+"Were you at the museum last Saturday?",were-you-at-the-museum-last-saturday.mp3,frase
+"Were you tired after the soccer game?",were-you-tired-after-the-soccer-game.mp3,frase
+"Who is that man? He is the librarian.",who-is-that-man-he-is-the-librarian.mp3,frase
+"Yes, I did! And I played in the sand.",yes-i-did-and-i-played-in-the-sand.mp3,frase
+"Yes, I did. I finished it last night.",yes-i-did-i-finished-it-last-night.mp3,frase
+"Yes, we did! We saw them from a boat.",yes-we-did-we-saw-them-from-a-boat.mp3,frase
+"Yes! What did you make for breakfast?",yes-what-did-you-make-for-breakfast.mp3,frase
+"Yesterday we saw a seal on the beach.",yesterday-we-saw-a-seal-on-the-beach.mp3,frase
+"You should thank your teachers today.",you-should-thank-your-teachers-today.mp3,frase
+"Are you going to learn a new language?",are-you-going-to-learn-a-new-language.mp3,frase
+"Are you going to see the Eiffel Tower?",are-you-going-to-see-the-eiffel-tower.mp3,frase
+"Australia is a country and a continent",australia-is-a-country-and-a-continent.mp3,frase
+"Ben, are you ready for the graduation?",ben-are-you-ready-for-the-graduation.mp3,frase
+"Ben, we need to buy our tickets first.",ben-we-need-to-buy-our-tickets-first.mp3,frase
+"But astronauts will go to Mars, right?",but-astronauts-will-go-to-mars-right.mp3,frase
+"Can you see the moon behind the trees?",can-you-see-the-moon-behind-the-trees.mp3,frase
+"Did she send the email to the teacher?",did-she-send-the-email-to-the-teacher.mp3,frase
+"Does Lily like beans? No, she doesn't.",does-lily-like-beans-no-she-doesn-t.mp3,frase
+"Great! I want a comic and two stories.",great-i-want-a-comic-and-two-stories.mp3,frase
+"Happy birthday, Lily! This is for you.",happy-birthday-lily-this-is-for-you.mp3,frase
+"Hi, Ben! Do you play soccer every day?",hi-ben-do-you-play-soccer-every-day.mp3,frase
+"I am going to eat more fruit this week",i-am-going-to-eat-more-fruit-this-week.mp3,frase
+"I like dogs because they are friendly.",i-like-dogs-because-they-are-friendly.mp3,frase
+"I love watching movies with my family.",i-love-watching-movies-with-my-family.mp3,frase
+"I was very tired so I slept in the car",i-was-very-tired-so-i-slept-in-the-car.mp3,frase
+"I'm traveling to Miami with my family.",i-m-traveling-to-miami-with-my-family.mp3,frase
+"Is she behind the pigs? No, she isn't.",is-she-behind-the-pigs-no-she-isn-t.mp3,frase
+"Leo likes bananas. Bananas are yellow.",leo-likes-bananas-bananas-are-yellow.mp3,frase
+"Max was a firefighter in a small town.",max-was-a-firefighter-in-a-small-town.mp3,frase
+"My brother doesn't have a fever today.",my-brother-doesn-t-have-a-fever-today.mp3,frase
+"My sister collects shells on the sand.",my-sister-collects-shells-on-the-sand.mp3,frase
+"My sister is going to study at college",my-sister-is-going-to-study-at-college.mp3,frase
+"Next year we are going to visit Japan.",next-year-we-are-going-to-visit-japan.mp3,frase
+"No, she doesn't. She likes basketball.",no-she-doesn-t-she-likes-basketball.mp3,frase
+"No, we don't. But we have tomato soup.",no-we-don-t-but-we-have-tomato-soup.mp3,frase
+"Not now. The waves are very big today.",not-now-the-waves-are-very-big-today.mp3,frase
+"Spring is warmer than winter in Brazil",spring-is-warmer-than-winter-in-brazil.mp3,frase
+"The museum was full of kids yesterday.",the-museum-was-full-of-kids-yesterday.mp3,frase
+"The nurse gives the medicine at eight.",the-nurse-gives-the-medicine-at-eight.mp3,frase
+"The station is near my grandma's house",the-station-is-near-my-grandma-s-house.mp3,frase
+"There are hamsters, parrots, and fish.",there-are-hamsters-parrots-and-fish.mp3,frase
+"There is too much plastic in the ocean",there-is-too-much-plastic-in-the-ocean.mp3,frase
+"This summer is hotter than last summer",this-summer-is-hotter-than-last-summer.mp3,frase
+"Tonight we will see a comet in the sky",tonight-we-will-see-a-comet-in-the-sky.mp3,frase
+"Water is a liquid, but ice is a solid.",water-is-a-liquid-but-ice-is-a-solid.mp3,frase
+"We don't like talking during the movie",we-don-t-like-talking-during-the-movie.mp3,frase
+"We feed the goldfish at eight o'clock.",we-feed-the-goldfish-at-eight-o-clock.mp3,frase
+"We will stay home if it rains tomorrow",we-will-stay-home-if-it-rains-tomorrow.mp3,frase
+"Welcome to our class! Please sit here.",welcome-to-our-class-please-sit-here.mp3,frase
+"Well done! Did you take a video of it?",well-done-did-you-take-a-video-of-it.mp3,frase
+"What are you going to do this weekend?",what-are-you-going-to-do-this-weekend.mp3,frase
+"What does a lifeguard do at the beach?",what-does-a-lifeguard-do-at-the-beach.mp3,frase
+"What is the weather like? It is windy.",what-is-the-weather-like-it-is-windy.mp3,frase
+"Why do we have to clean it, Ms. Clark?",why-do-we-have-to-clean-it-ms-clark.mp3,frase
+"Because all the guests will look at me.",because-all-the-guests-will-look-at-me.mp3,frase
+"Because they are better for the planet.",because-they-are-better-for-the-planet.mp3,frase
+"Can we take the subway after the train?",can-we-take-the-subway-after-the-train.mp3,frase
+"Did you pick strawberries? Yes, we did.",did-you-pick-strawberries-yes-we-did.mp3,frase
+"Do you have any vanilla cupcakes today?",do-you-have-any-vanilla-cupcakes-today.mp3,frase
+"Everybody is laughing at the silly hero",everybody-is-laughing-at-the-silly-hero.mp3,frase
+"Good morning, Lily! Did you sleep well?",good-morning-lily-did-you-sleep-well.mp3,frase
+"Hello, Lily. How are you feeling today?",hello-lily-how-are-you-feeling-today.mp3,frase
+"I feel proud because I worked very hard",i-feel-proud-because-i-worked-very-hard.mp3,frase
+"I loved it! I read the book before bed.",i-loved-it-i-read-the-book-before-bed.mp3,frase
+"I was nervous but my speech was amazing",i-was-nervous-but-my-speech-was-amazing.mp3,frase
+"I'd like a strawberry ice cream, please",i-d-like-a-strawberry-ice-cream-please.mp3,frase
+"Inside the box, there is a funny comic.",inside-the-box-there-is-a-funny-comic.mp3,frase
+"It is rainy today. Ben has an umbrella.",it-is-rainy-today-ben-has-an-umbrella.mp3,frase
+"It is snowing on the mountain right now",it-is-snowing-on-the-mountain-right-now.mp3,frase
+"It's ten o'clock now. We need to hurry!",it-s-ten-o-clock-now-we-need-to-hurry.mp3,frase
+"Lily carried the heavy box to her room.",lily-carried-the-heavy-box-to-her-room.mp3,frase
+"Lily is swimming in the pool right now.",lily-is-swimming-in-the-pool-right-now.mp3,frase
+"Lily wrote a letter to her best friend.",lily-wrote-a-letter-to-her-best-friend.mp3,frase
+"Mr. Brown has a farm with many animals.",mr-brown-has-a-farm-with-many-animals.mp3,frase
+"My aunt came to our house two days ago.",my-aunt-came-to-our-house-two-days-ago.mp3,frase
+"My family is going to travel to Mexico!",my-family-is-going-to-travel-to-mexico.mp3,frase
+"My mouse always eats cheese. Every day!",my-mouse-always-eats-cheese-every-day.mp3,frase
+"My sister hates sitting near the screen",my-sister-hates-sitting-near-the-screen.mp3,frase
+"Our team practices on Saturday mornings",our-team-practices-on-saturday-mornings.mp3,frase
+"Really? I wasn't at school. I was sick.",really-i-wasn-t-at-school-i-was-sick.mp3,frase
+"Taste the soup. Does it need more salt?",taste-the-soup-does-it-need-more-salt.mp3,frase
+"Thank you! How many books can I borrow?",thank-you-how-many-books-can-i-borrow.mp3,frase
+"The bus stopped in front of the school.",the-bus-stopped-in-front-of-the-school.mp3,frase
+"The last train leaves at eleven o'clock",the-last-train-leaves-at-eleven-o-clock.mp3,frase
+"The train is crossing a long bridge now",the-train-is-crossing-a-long-bridge-now.mp3,frase
+"There are many old fossils in this room",there-are-many-old-fossils-in-this-room.mp3,frase
+"There is a beautiful view from our room",there-is-a-beautiful-view-from-our-room.mp3,frase
+"We invited twenty friends to the party.",we-invited-twenty-friends-to-the-party.mp3,frase
+"We need to hurry. The train is leaving!",we-need-to-hurry-the-train-is-leaving.mp3,frase
+"We played soccer in the park yesterday.",we-played-soccer-in-the-park-yesterday.mp3,frase
+"What time did you go to bed last night?",what-time-did-you-go-to-bed-last-night.mp3,frase
+"Wow! Are you going to see the pyramids?",wow-are-you-going-to-see-the-pyramids.mp3,frase
+"Yes! And we're going to eat real tacos.",yes-and-we-re-going-to-eat-real-tacos.mp3,frase
+"Yes! I want to win a big prize for Ben.",yes-i-want-to-win-a-big-prize-for-ben.mp3,frase
+"Yes. I want to show you the big museum.",yes-i-want-to-show-you-the-big-museum.mp3,frase
+"Yesterday I was sick so I stayed in bed",yesterday-i-was-sick-so-i-stayed-in-bed.mp3,frase
+"Behind the shelf, there is a little box.",behind-the-shelf-there-is-a-little-box.mp3,frase
+"Did you buy anything at the museum shop?",did-you-buy-anything-at-the-museum-shop.mp3,frase
+"Don't share your password with strangers",don-t-share-your-password-with-strangers.mp3,frase
+"He never eats candy. He doesn't like it.",he-never-eats-candy-he-doesn-t-like-it.mp3,frase
+"I want to be a programmer when I grow up",i-want-to-be-a-programmer-when-i-grow-up.mp3,frase
+"I will be happy if you come to my party.",i-will-be-happy-if-you-come-to-my-party.mp3,frase
+"I'd like a strawberry milkshake, please.",i-d-like-a-strawberry-milkshake-please.mp3,frase
+"I'm so happy! Did you eat a lot of cake?",i-m-so-happy-did-you-eat-a-lot-of-cake.mp3,frase
+"In the backpack: two pencils and a book.",in-the-backpack-two-pencils-and-a-book.mp3,frase
+"It was rainy, so we played games inside.",it-was-rainy-so-we-played-games-inside.mp3,frase
+"Last summer we saw a whale from the boat",last-summer-we-saw-a-whale-from-the-boat.mp3,frase
+"Lily likes eating popcorn at the movies.",lily-likes-eating-popcorn-at-the-movies.mp3,frase
+"Of course! The biggest cake in the city!",of-course-the-biggest-cake-in-the-city.mp3,frase
+"She brushes her teeth and has breakfast.",she-brushes-her-teeth-and-has-breakfast.mp3,frase
+"That is a great job! Why do you like it?",that-is-a-great-job-why-do-you-like-it.mp3,frase
+"The chef tried a new recipe last Friday.",the-chef-tried-a-new-recipe-last-friday.mp3,frase
+"The dentist says I should eat less sugar",the-dentist-says-i-should-eat-less-sugar.mp3,frase
+"The mechanic fixed our car in two hours.",the-mechanic-fixed-our-car-in-two-hours.mp3,frase
+"The sun is the closest star to the Earth",the-sun-is-the-closest-star-to-the-earth.mp3,frase
+"There aren't any red hats in this store.",there-aren-t-any-red-hats-in-this-store.mp3,frase
+"Today he finds an old map in a big book.",today-he-finds-an-old-map-in-a-big-book.mp3,frase
+"We are going to visit Canada next winter",we-are-going-to-visit-canada-next-winter.mp3,frase
+"We don't have to go to school on Sunday.",we-don-t-have-to-go-to-school-on-sunday.mp3,frase
+"We must protect the animals of the ocean",we-must-protect-the-animals-of-the-ocean.mp3,frase
+"We stayed home because it was very cold.",we-stayed-home-because-it-was-very-cold.mp3,frase
+"Why? You practiced your speech all week.",why-you-practiced-your-speech-all-week.mp3,frase
+"Yes, but the rooster woke me up at five!",yes-but-the-rooster-woke-me-up-at-five.mp3,frase
+"Yes! But I hate sitting near the screen.",yes-but-i-hate-sitting-near-the-screen.mp3,frase
+"Yes. It is colder here than in the city.",yes-it-is-colder-here-than-in-the-city.mp3,frase
+"You shouldn't play video games all night",you-shouldn-t-play-video-games-all-night.mp3,frase
+"A long time ago, a kind queen lived here.",a-long-time-ago-a-kind-queen-lived-here.mp3,frase
+"Are you going to visit your grandparents?",are-you-going-to-visit-your-grandparents.mp3,frase
+"Are you traveling with your family today?",are-you-traveling-with-your-family-today.mp3,frase
+"Ben enjoys drinking soda during the movie",ben-enjoys-drinking-soda-during-the-movie.mp3,frase
+"Can I have a hamburger and fries, please?",can-i-have-a-hamburger-and-fries-please.mp3,frase
+"Cool! Is the museum far from the station?",cool-is-the-museum-far-from-the-station.mp3,frase
+"Did you watch the rocket video yesterday?",did-you-watch-the-rocket-video-yesterday.mp3,frase
+"Do you like watching movies with friends?",do-you-like-watching-movies-with-friends.mp3,frase
+"Good evening! Welcome to the Sunny Hotel.",good-evening-welcome-to-the-sunny-hotel.mp3,frase
+"Grandpa and Ben are at the train station.",grandpa-and-ben-are-at-the-train-station.mp3,frase
+"Great! You should wear your gloves first.",great-you-should-wear-your-gloves-first.mp3,frase
+"I didn't see any bears but I heard an owl",i-didn-t-see-any-bears-but-i-heard-an-owl.mp3,frase
+"I want to be a vet because I love animals",i-want-to-be-a-vet-because-i-love-animals.mp3,frase
+"Is this your camera, Dad? Yes, it's mine.",is-this-your-camera-dad-yes-it-s-mine.mp3,frase
+"It was cold, so we sat near the campfire.",it-was-cold-so-we-sat-near-the-campfire.mp3,frase
+"Lily won first prize at the science fair.",lily-won-first-prize-at-the-science-fair.mp3,frase
+"Look, Grandpa! Our train is arriving now!",look-grandpa-our-train-is-arriving-now.mp3,frase
+"Look! The train is going into the tunnel.",look-the-train-is-going-into-the-tunnel.mp3,frase
+"Max climbed a long ladder very carefully.",max-climbed-a-long-ladder-very-carefully.mp3,frase
+"Mom puts sunscreen on Ben and his sister.",mom-puts-sunscreen-on-ben-and-his-sister.mp3,frase
+"My brother wants a pretzel and a lemonade",my-brother-wants-a-pretzel-and-a-lemonade.mp3,frase
+"My dad reads the newspaper every morning.",my-dad-reads-the-newspaper-every-morning.mp3,frase
+"My grandpa always wakes up before the sun",my-grandpa-always-wakes-up-before-the-sun.mp3,frase
+"Next year I am going to visit my grandma.",next-year-i-am-going-to-visit-my-grandma.mp3,frase
+"Oh no! I will pick up all the bags I see.",oh-no-i-will-pick-up-all-the-bags-i-see.mp3,frase
+"OK, strawberries, please. How much is it?",ok-strawberries-please-how-much-is-it.mp3,frase
+"She sometimes bakes cookies on Saturdays.",she-sometimes-bakes-cookies-on-saturdays.mp3,frase
+"That sounds fun! What time does it start?",that-sounds-fun-what-time-does-it-start.mp3,frase
+"That's right. Does the hotel have a pool?",that-s-right-does-the-hotel-have-a-pool.mp3,frase
+"The kids wash their puppy every Saturday.",the-kids-wash-their-puppy-every-saturday.mp3,frase
+"The robot will stop if the battery is low",the-robot-will-stop-if-the-battery-is-low.mp3,frase
+"The statue wasn't very big. It was small!",the-statue-wasn-t-very-big-it-was-small.mp3,frase
+"Then you have to study science very hard!",then-you-have-to-study-science-very-hard.mp3,frase
+"There are many dinosaurs in the big room.",there-are-many-dinosaurs-in-the-big-room.mp3,frase
+"There will be a new bridge over the river",there-will-be-a-new-bridge-over-the-river.mp3,frase
+"They are on the shelf next to the window.",they-are-on-the-shelf-next-to-the-window.mp3,frase
+"Wash your hands with soap before you eat.",wash-your-hands-with-soap-before-you-eat.mp3,frase
+"Well done, Ben! The ocean says thank you.",well-done-ben-the-ocean-says-thank-you.mp3,frase
+"Would you like some honey on your waffle?",would-you-like-some-honey-on-your-waffle.mp3,frase
+"Yes, I am! Where are you traveling today?",yes-i-am-where-are-you-traveling-today.mp3,frase
+"Yesterday I swam in the ocean with my dad",yesterday-i-swam-in-the-ocean-with-my-dad.mp3,frase
+"You can borrow three books for two weeks.",you-can-borrow-three-books-for-two-weeks.mp3,frase
+"You must wash your hands before you cook.",you-must-wash-your-hands-before-you-cook.mp3,frase
+"Ana gives him medicine and a cup of water.",ana-gives-him-medicine-and-a-cup-of-water.mp3,frase
+"Ana is a nurse. She works at the hospital.",ana-is-a-nurse-she-works-at-the-hospital.mp3,frase
+"Are you going to play soccer after school?",are-you-going-to-play-soccer-after-school.mp3,frase
+"Ben likes cats, but his sister likes dogs.",ben-likes-cats-but-his-sister-likes-dogs.mp3,frase
+"Ben wore a superhero costume to the party.",ben-wore-a-superhero-costume-to-the-party.mp3,frase
+"Ben, what are you going to do on vacation?",ben-what-are-you-going-to-do-on-vacation.mp3,frase
+"Flour, milk, two eggs, and a little sugar.",flour-milk-two-eggs-and-a-little-sugar.mp3,frase
+"Grandma made the best lemon cake yesterday",grandma-made-the-best-lemon-cake-yesterday.mp3,frase
+"Grandpa has a big brown bull and ten hens.",grandpa-has-a-big-brown-bull-and-ten-hens.mp3,frase
+"Hi! We have a reservation for four people.",hi-we-have-a-reservation-for-four-people.mp3,frase
+"Hurry up! The passengers are boarding now.",hurry-up-the-passengers-are-boarding-now.mp3,frase
+"I play the guitar. It's my favorite hobby.",i-play-the-guitar-it-s-my-favorite-hobby.mp3,frase
+"I think art is the best subject at school.",i-think-art-is-the-best-subject-at-school.mp3,frase
+"In soccer practice, he was tired and slow.",in-soccer-practice-he-was-tired-and-slow.mp3,frase
+"In the fall, the leaves are on the ground.",in-the-fall-the-leaves-are-on-the-ground.mp3,frase
+"Is your sister sitting next to the window?",is-your-sister-sitting-next-to-the-window.mp3,frase
+"My friends were at the beach last weekend.",my-friends-were-at-the-beach-last-weekend.mp3,frase
+"My grandpa was an artist when he was young",my-grandpa-was-an-artist-when-he-was-young.mp3,frase
+"My mom cooked pasta for dinner last night.",my-mom-cooked-pasta-for-dinner-last-night.mp3,frase
+"My sister wants to sit next to the window.",my-sister-wants-to-sit-next-to-the-window.mp3,frase
+"Of course. Would you like a cone or a cup?",of-course-would-you-like-a-cone-or-a-cup.mp3,frase
+"On Friday, Lily's class was at the museum.",on-friday-lily-s-class-was-at-the-museum.mp3,frase
+"Our team practices every Saturday morning.",our-team-practices-every-saturday-morning.mp3,frase
+"Sure! And then can I ride the horse again?",sure-and-then-can-i-ride-the-horse-again.mp3,frase
+"The Ferris wheel is higher than the trees.",the-ferris-wheel-is-higher-than-the-trees.mp3,frase
+"The ice will melt if you put it in the sun",the-ice-will-melt-if-you-put-it-in-the-sun.mp3,frase
+"The key is on the table, next to the lamp.",the-key-is-on-the-table-next-to-the-lamp.mp3,frase
+"The passengers are boarding the plane now.",the-passengers-are-boarding-the-plane-now.mp3,frase
+"We don't have to buy flour. We have a lot.",we-don-t-have-to-buy-flour-we-have-a-lot.mp3,frase
+"Welcome back, Lily! How was your vacation?",welcome-back-lily-how-was-your-vacation.mp3,frase
+"What are you going to be when you grow up?",what-are-you-going-to-be-when-you-grow-up.mp3,frase
+"When do you go to the library? On Fridays.",when-do-you-go-to-the-library-on-fridays.mp3,frase
+"Will people live on other planets one day?",will-people-live-on-other-planets-one-day.mp3,frase
+"Wonderful. Are you going to go to college?",wonderful-are-you-going-to-go-to-college.mp3,frase
+"Yes. Two hamburgers and one salad, please.",yes-two-hamburgers-and-one-salad-please.mp3,frase
+"Yuki is from Japan and she speaks Japanese",yuki-is-from-japan-and-she-speaks-japanese.mp3,frase
+"A small turtle looks at Lily. She loves it!",a-small-turtle-looks-at-lily-she-loves-it.mp3,frase
+"Ben and his sister build a big sand castle.",ben-and-his-sister-build-a-big-sand-castle.mp3,frase
+"Ben borrows the comic and reads it at home.",ben-borrows-the-comic-and-reads-it-at-home.mp3,frase
+"Ben finds the passport! It is in Dad's cap.",ben-finds-the-passport-it-is-in-dad-s-cap.mp3,frase
+"Ben is laughing too. Then the movie starts.",ben-is-laughing-too-then-the-movie-starts.mp3,frase
+"Canada is colder than Brazil in the winter.",canada-is-colder-than-brazil-in-the-winter.mp3,frase
+"Did you climb the big tree behind the barn?",did-you-climb-the-big-tree-behind-the-barn.mp3,frase
+"Don't worry. You should look at Dad and me.",don-t-worry-you-should-look-at-dad-and-me.mp3,frase
+"Excuse me, are you the pilot of this plane?",excuse-me-are-you-the-pilot-of-this-plane.mp3,frase
+"Excuse me. I am looking for a blue T-shirt.",excuse-me-i-am-looking-for-a-blue-t-shirt.mp3,frase
+"Good point. Will people still go to school?",good-point-will-people-still-go-to-school.mp3,frase
+"Grandma made a strawberry pie after dinner.",grandma-made-a-strawberry-pie-after-dinner.mp3,frase
+"I am going to wear a blue ribbon in my hair",i-am-going-to-wear-a-blue-ribbon-in-my-hair.mp3,frase
+"I think cars will fly over the skyscrapers!",i-think-cars-will-fly-over-the-skyscrapers.mp3,frase
+"I will. And you should bring me a souvenir!",i-will-and-you-should-bring-me-a-souvenir.mp3,frase
+"If the battery is low, the robot will stop.",if-the-battery-is-low-the-robot-will-stop.mp3,frase
+"In 1969, two astronauts walked on the moon.",in-1969-two-astronauts-walked-on-the-moon.mp3,frase
+"Is this legend about a dragon or a unicorn?",is-this-legend-about-a-dragon-or-a-unicorn.mp3,frase
+"Last weekend we visited Grandpa on his farm",last-weekend-we-visited-grandpa-on-his-farm.mp3,frase
+"Lily ran fast, but she didn't win the race.",lily-ran-fast-but-she-didn-t-win-the-race.mp3,frase
+"Lily reads the menu. She doesn't want soup.",lily-reads-the-menu-she-doesn-t-want-soup.mp3,frase
+"Lily took a photo of the canoe on the river",lily-took-a-photo-of-the-canoe-on-the-river.mp3,frase
+"Mmm, it smells great! Can I add some honey?",mmm-it-smells-great-can-i-add-some-honey.mp3,frase
+"Mom plays the piano. Her piano is very old.",mom-plays-the-piano-her-piano-is-very-old.mp3,frase
+"My cousin made a robot and it danced for us",my-cousin-made-a-robot-and-it-danced-for-us.mp3,frase
+"My little sister is riding the carousel now",my-little-sister-is-riding-the-carousel-now.mp3,frase
+"Now a little crab lives next to the castle!",now-a-little-crab-lives-next-to-the-castle.mp3,frase
+"Now she is eating pancakes with her family.",now-she-is-eating-pancakes-with-her-family.mp3,frase
+"OK, doctor. I will go to bed early tonight.",ok-doctor-i-will-go-to-bed-early-tonight.mp3,frase
+"OK, Grandpa. I left them next to the fence.",ok-grandpa-i-left-them-next-to-the-fence.mp3,frase
+"OK! Can we drink hot chocolate at the café?",ok-can-we-drink-hot-chocolate-at-the-cafe.mp3,frase
+"On Saturday Grandpa got up at five o'clock.",on-saturday-grandpa-got-up-at-five-o-clock.mp3,frase
+"Orange juice for the kids and water for me.",orange-juice-for-the-kids-and-water-for-me.mp3,frase
+"That sounds amazing! Send me some pictures.",that-sounds-amazing-send-me-some-pictures.mp3,frase
+"The bus stopped at the red light yesterday.",the-bus-stopped-at-the-red-light-yesterday.mp3,frase
+"The map says: ""Look behind the blue shelf.""",the-map-says-look-behind-the-blue-shelf.mp3,frase
+"The mechanic fixed our car and we went home",the-mechanic-fixed-our-car-and-we-went-home.mp3,frase
+"The phone is ringing. It is the front desk.",the-phone-is-ringing-it-is-the-front-desk.mp3,frase
+"The singer smiled at us and we waved at her",the-singer-smiled-at-us-and-we-waved-at-her.mp3,frase
+"The wizard told the children a funny story.",the-wizard-told-the-children-a-funny-story.mp3,frase
+"There is a new cartoon about a silly robot.",there-is-a-new-cartoon-about-a-silly-robot.mp3,frase
+"They didn't win, but they played very well.",they-didn-t-win-but-they-played-very-well.mp3,frase
+"This is the most beautiful beach in Brazil.",this-is-the-most-beautiful-beach-in-brazil.mp3,frase
+"This is the tallest skyscraper in the city.",this-is-the-tallest-skyscraper-in-the-city.mp3,frase
+"Today is the most important day of the year",today-is-the-most-important-day-of-the-year.mp3,frase
+"Today the weather is better than yesterday.",today-the-weather-is-better-than-yesterday.mp3,frase
+"We are going to clean the beach on Saturday",we-are-going-to-clean-the-beach-on-saturday.mp3,frase
+"Yes, I did! We slept in tents near a river.",yes-i-did-we-slept-in-tents-near-a-river.mp3,frase
+"""Can I have a waffle with honey?"" asks Lily.",can-i-have-a-waffle-with-honey-asks-lily.mp3,frase
+"All the guests came to the party last night.",all-the-guests-came-to-the-party-last-night.mp3,frase
+"Because I love drawing houses and buildings.",because-i-love-drawing-houses-and-buildings.mp3,frase
+"Can you send me the video of the experiment?",can-you-send-me-the-video-of-the-experiment.mp3,frase
+"Did you see Saturn last night? No, I didn't.",did-you-see-saturn-last-night-no-i-didn-t.mp3,frase
+"Did your brother play video games yesterday?",did-your-brother-play-video-games-yesterday.mp3,frase
+"Good choice. Please be quiet in the library.",good-choice-please-be-quiet-in-the-library.mp3,frase
+"I like winter better. I love making snowmen!",i-like-winter-better-i-love-making-snowmen.mp3,frase
+"It was great! We went to the beach in Bahia.",it-was-great-we-went-to-the-beach-in-bahia.mp3,frase
+"It was sunny, but it rained on the last day.",it-was-sunny-but-it-rained-on-the-last-day.mp3,frase
+"It won't rain tonight. We can see the stars!",it-won-t-rain-tonight-we-can-see-the-stars.mp3,frase
+"Last weekend we visited Grandpa on his farm.",last-weekend-we-visited-grandpa-on-his-farm.mp3,frase
+"Lily is a great dancer. Everybody loves her.",lily-is-a-great-dancer-everybody-loves-her.mp3,frase
+"My favorite legend is about a magic unicorn.",my-favorite-legend-is-about-a-magic-unicorn.mp3,frase
+"No, it isn't. It is two stops on the subway.",no-it-isn-t-it-is-two-stops-on-the-subway.mp3,frase
+"Our teacher always helps us with our dreams.",our-teacher-always-helps-us-with-our-dreams.mp3,frase
+"Sure. Now I will mix everything in the bowl.",sure-now-i-will-mix-everything-in-the-bowl.mp3,frase
+"Thank you! Oh, look! My mom is waving at me.",thank-you-oh-look-my-mom-is-waving-at-me.mp3,frase
+"The movie is awesome. Everybody is clapping!",the-movie-is-awesome-everybody-is-clapping.mp3,frase
+"There are a lot of stars in the sky tonight.",there-are-a-lot-of-stars-in-the-sky-tonight.mp3,frase
+"This book is more interesting than that one.",this-book-is-more-interesting-than-that-one.mp3,frase
+"Two days ago, we saw dolphins from the boat.",two-days-ago-we-saw-dolphins-from-the-boat.mp3,frase
+"We are going to clean the beach on Saturday.",we-are-going-to-clean-the-beach-on-saturday.mp3,frase
+"We didn't see the movie because it was late.",we-didn-t-see-the-movie-because-it-was-late.mp3,frase
+"Yes, we do. This silver ring is very pretty.",yes-we-do-this-silver-ring-is-very-pretty.mp3,frase
+"You will need many skills for your dream job",you-will-need-many-skills-for-your-dream-job.mp3,frase
+"Zoe runs and hurts her foot. She can't walk!",zoe-runs-and-hurts-her-foot-she-can-t-walk.mp3,frase
+"At midnight. I played video games until late.",at-midnight-i-played-video-games-until-late.mp3,frase
+"Ben didn't bring his umbrella, so he got wet.",ben-didn-t-bring-his-umbrella-so-he-got-wet.mp3,frase
+"Ben wants to be an engineer. I will help him.",ben-wants-to-be-an-engineer-i-will-help-him.mp3,frase
+"Cool! I am going to stay in Brazil this year.",cool-i-am-going-to-stay-in-brazil-this-year.mp3,frase
+"Drink water and sleep nine hours every night.",drink-water-and-sleep-nine-hours-every-night.mp3,frase
+"First we went to the park, then we ate pizza.",first-we-went-to-the-park-then-we-ate-pizza.mp3,frase
+"Good idea! We have lunch at half past twelve.",good-idea-we-have-lunch-at-half-past-twelve.mp3,frase
+"How often do you see the doctor? Once a year.",how-often-do-you-see-the-doctor-once-a-year.mp3,frase
+"I blew out the candles and everybody clapped.",i-blew-out-the-candles-and-everybody-clapped.mp3,frase
+"I didn't find the compass, but Lily found it.",i-didn-t-find-the-compass-but-lily-found-it.mp3,frase
+"My English is much better now than last year.",my-english-is-much-better-now-than-last-year.mp3,frase
+"My grandpa is the oldest person in my family.",my-grandpa-is-the-oldest-person-in-my-family.mp3,frase
+"My uncle worked as a chef in a big restaurant",my-uncle-worked-as-a-chef-in-a-big-restaurant.mp3,frase
+"The blue whale is the biggest animal on Earth",the-blue-whale-is-the-biggest-animal-on-earth.mp3,frase
+"The mountain is more beautiful than the city.",the-mountain-is-more-beautiful-than-the-city.mp3,frase
+"The movie wasn't long, but it was very funny.",the-movie-wasn-t-long-but-it-was-very-funny.mp3,frase
+"The officer helped an old lady with her bags.",the-officer-helped-an-old-lady-with-her-bags.mp3,frase
+"The queen gave the brave knight a golden key.",the-queen-gave-the-brave-knight-a-golden-key.mp3,frase
+"The queen lost her crown but a fairy found it",the-queen-lost-her-crown-but-a-fairy-found-it.mp3,frase
+"Then he saw more lights. There were hundreds!",then-he-saw-more-lights-there-were-hundreds.mp3,frase
+"This is the most beautiful place in the world",this-is-the-most-beautiful-place-in-the-world.mp3,frase
+"Turtles eat vegetables. They don't eat candy.",turtles-eat-vegetables-they-don-t-eat-candy.mp3,frase
+"We are going to recycle the bottles and cans.",we-are-going-to-recycle-the-bottles-and-cans.mp3,frase
+"We ate fish and drank coconut water for lunch",we-ate-fish-and-drank-coconut-water-for-lunch.mp3,frase
+"Welcome home, Lily! Did you have fun at camp?",welcome-home-lily-did-you-have-fun-at-camp.mp3,frase
+"What are you doing now? I am calling Grandma.",what-are-you-doing-now-i-am-calling-grandma.mp3,frase
+"What did you make in science class last week?",what-did-you-make-in-science-class-last-week.mp3,frase
+"When is your birthday and where is the party?",when-is-your-birthday-and-where-is-the-party.mp3,frase
+"Yes, but maybe robots will help the teachers.",yes-but-maybe-robots-will-help-the-teachers.mp3,frase
+"Yesterday Lily swam in the ocean for an hour.",yesterday-lily-swam-in-the-ocean-for-an-hour.mp3,frase
+"At night we heard a funny noise near the tent.",at-night-we-heard-a-funny-noise-near-the-tent.mp3,frase
+"Ben is helping. He is looking under the seats.",ben-is-helping-he-is-looking-under-the-seats.mp3,frase
+"Dad isn't sleeping. He is reading a newspaper.",dad-isn-t-sleeping-he-is-reading-a-newspaper.mp3,frase
+"Did the astronauts take photos of the planets?",did-the-astronauts-take-photos-of-the-planets.mp3,frase
+"Finally, she saw it next to a famous painting.",finally-she-saw-it-next-to-a-famous-painting.mp3,frase
+"First we fed the hens. Then we milked the cow.",first-we-fed-the-hens-then-we-milked-the-cow.mp3,frase
+"Grandma loves flowers. It is the perfect gift!",grandma-loves-flowers-it-is-the-perfect-gift.mp3,frase
+"Ha ha! He does that every day. Are you hungry?",ha-ha-he-does-that-every-day-are-you-hungry.mp3,frase
+"I don't want to take the bus. It is very slow.",i-don-t-want-to-take-the-bus-it-is-very-slow.mp3,frase
+"I rode a horse for the first time and loved it",i-rode-a-horse-for-the-first-time-and-loved-it.mp3,frase
+"I visited the dentist and she cleaned my teeth",i-visited-the-dentist-and-she-cleaned-my-teeth.mp3,frase
+"I wore a superhero costume. Everybody laughed!",i-wore-a-superhero-costume-everybody-laughed.mp3,frase
+"In the blue bin. We are going to recycle them.",in-the-blue-bin-we-are-going-to-recycle-them.mp3,frase
+"Lily, what do you want to be when you grow up?",lily-what-do-you-want-to-be-when-you-grow-up.mp3,frase
+"Lily's family eats at a restaurant on Sundays.",lily-s-family-eats-at-a-restaurant-on-sundays.mp3,frase
+"Look! I found the biggest bottle on the beach!",look-i-found-the-biggest-bottle-on-the-beach.mp3,frase
+"Many years ago people didn't have the internet",many-years-ago-people-didn-t-have-the-internet.mp3,frase
+"My laptop has a big screen and a new keyboard.",my-laptop-has-a-big-screen-and-a-new-keyboard.mp3,frase
+"No, I don't. I play on Tuesdays and Saturdays.",no-i-don-t-i-play-on-tuesdays-and-saturdays.mp3,frase
+"Oh, the fog is coming. We need to go down now.",oh-the-fog-is-coming-we-need-to-go-down-now.mp3,frase
+"Once upon a time a kind king lived in a castle",once-upon-a-time-a-kind-king-lived-in-a-castle.mp3,frase
+"Oops! Ben trips. Popcorn is flying everywhere!",oops-ben-trips-popcorn-is-flying-everywhere.mp3,frase
+"The astronauts will fly to the moon next year.",the-astronauts-will-fly-to-the-moon-next-year.mp3,frase
+"The fairy was tired, so she slept in a flower.",the-fairy-was-tired-so-she-slept-in-a-flower.mp3,frase
+"The kids ran on the sand and made a sandcastle",the-kids-ran-on-the-sand-and-made-a-sandcastle.mp3,frase
+"The lemonade costs two dollars and fifty cents",the-lemonade-costs-two-dollars-and-fifty-cents.mp3,frase
+"The magic show is more exciting than the movie",the-magic-show-is-more-exciting-than-the-movie.mp3,frase
+"The roller coaster is faster than the carousel",the-roller-coaster-is-faster-than-the-carousel.mp3,frase
+"The sunset is more beautiful from the mountain",the-sunset-is-more-beautiful-from-the-mountain.mp3,frase
+"The zoo is next to the park. Zoe sees a zebra!",the-zoo-is-next-to-the-park-zoe-sees-a-zebra.mp3,frase
+"Then she blew out the candles and made a wish.",then-she-blew-out-the-candles-and-made-a-wish.mp3,frase
+"This is the most beautiful coral in the ocean.",this-is-the-most-beautiful-coral-in-the-ocean.mp3,frase
+"Tomorrow will be the happiest day of the year!",tomorrow-will-be-the-happiest-day-of-the-year.mp3,frase
+"We found the way back because we had a compass",we-found-the-way-back-because-we-had-a-compass.mp3,frase
+"We sang a song and then I blew out the candles",we-sang-a-song-and-then-i-blew-out-the-candles.mp3,frase
+"We slept in a tent near the river last weekend",we-slept-in-a-tent-near-the-river-last-weekend.mp3,frase
+"Wow! The view is amazing. But it is very cold!",wow-the-view-is-amazing-but-it-is-very-cold.mp3,frase
+"Yes, I bought a postcard of a famous painting.",yes-i-bought-a-postcard-of-a-famous-painting.mp3,frase
+"Yes, I think they will. Maybe in twenty years.",yes-i-think-they-will-maybe-in-twenty-years.mp3,frase
+"Yes, they were. But Leo was tired after lunch.",yes-they-were-but-leo-was-tired-after-lunch.mp3,frase
+"Yes! It will be clean and quiet. I can't wait!",yes-it-will-be-clean-and-quiet-i-can-t-wait.mp3,frase
+"Yes. Some turtles think plastic bags are food.",yes-some-turtles-think-plastic-bags-are-food.mp3,frase
+"""Thank you, teachers. You helped us every day.""",thank-you-teachers-you-helped-us-every-day.mp3,frase
+"After that, we watched a movie and went to bed.",after-that-we-watched-a-movie-and-went-to-bed.mp3,frase
+"At night, we danced and sang songs on the sand.",at-night-we-danced-and-sang-songs-on-the-sand.mp3,frase
+"Dad smiled and said, ""They are fireflies, Ben!""",dad-smiled-and-said-they-are-fireflies-ben.mp3,frase
+"Did you see the rocket on the screen yesterday?",did-you-see-the-rocket-on-the-screen-yesterday.mp3,frase
+"Does she like hats? We have some new hats here.",does-she-like-hats-we-have-some-new-hats-here.mp3,frase
+"Hello, Ben! Happy birthday! How was your party?",hello-ben-happy-birthday-how-was-your-party.mp3,frase
+"Her name was Captain Rosa. She was really nice.",her-name-was-captain-rosa-she-was-really-nice.mp3,frase
+"I don't think so. It is very far and very cold.",i-don-t-think-so-it-is-very-far-and-very-cold.mp3,frase
+"I have to study math and art. I like them both!",i-have-to-study-math-and-art-i-like-them-both.mp3,frase
+"I like this city because it has a lot of parks.",i-like-this-city-because-it-has-a-lot-of-parks.mp3,frase
+"I opened my gifts after the guests ate the cake",i-opened-my-gifts-after-the-guests-ate-the-cake.mp3,frase
+"I think the future city will be green and quiet",i-think-the-future-city-will-be-green-and-quiet.mp3,frase
+"Mom bought balloons and cupcakes for the party.",mom-bought-balloons-and-cupcakes-for-the-party.mp3,frase
+"Mom called the dentist and made an appointment.",mom-called-the-dentist-and-made-an-appointment.mp3,frase
+"That's so cool! I want to be a firefighter too.",that-s-so-cool-i-want-to-be-a-firefighter-too.mp3,frase
+"The ancient coins. They were tiny and very old.",the-ancient-coins-they-were-tiny-and-very-old.mp3,frase
+"The printer didn't work because it had no paper",the-printer-didn-t-work-because-it-had-no-paper.mp3,frase
+"The roller coaster is faster than the carousel.",the-roller-coaster-is-faster-than-the-carousel.mp3,frase
+"The scientist is doing an experiment in the lab",the-scientist-is-doing-an-experiment-in-the-lab.mp3,frase
+"They finish the race together. Everybody claps!",they-finish-the-race-together-everybody-claps.mp3,frase
+"We drank coconut water because it was very hot.",we-drank-coconut-water-because-it-was-very-hot.mp3,frase
+"Where is the library? It is next to the school.",where-is-the-library-it-is-next-to-the-school.mp3,frase
+"Yes, it was amazing! There was a huge dinosaur.",yes-it-was-amazing-there-was-a-huge-dinosaur.mp3,frase
+"Yes, please. I'm looking for a gift for my mom.",yes-please-i-m-looking-for-a-gift-for-my-mom.mp3,frase
+"You have a fever. You should rest in bed today.",you-have-a-fever-you-should-rest-in-bed-today.mp3,frase
+"You should invite all your friends to the party",you-should-invite-all-your-friends-to-the-party.mp3,frase
+"""Wait, Grandpa! We need to take the blue train!""",wait-grandpa-we-need-to-take-the-blue-train.mp3,frase
+"After that, do you want to play the target game?",after-that-do-you-want-to-play-the-target-game.mp3,frase
+"At four thirty. Do you want to get some popcorn?",at-four-thirty-do-you-want-to-get-some-popcorn.mp3,frase
+"At night, she goes home. She is tired but happy.",at-night-she-goes-home-she-is-tired-but-happy.mp3,frase
+"Ben's family goes to the beach at eight o'clock.",ben-s-family-goes-to-the-beach-at-eight-o-clock.mp3,frase
+"Chocolate is my favorite. Can I have two scoops?",chocolate-is-my-favorite-can-i-have-two-scoops.mp3,frase
+"Dad caught three fish and we ate them for dinner",dad-caught-three-fish-and-we-ate-them-for-dinner.mp3,frase
+"First we fed the hens and then we milked the cow",first-we-fed-the-hens-and-then-we-milked-the-cow.mp3,frase
+"He carried the cat down and gave it to the girl.",he-carried-the-cat-down-and-gave-it-to-the-girl.mp3,frase
+"Hmm, you are too short for it. Look at the sign.",hmm-you-are-too-short-for-it-look-at-the-sign.mp3,frase
+"I am sure you will build amazing things one day.",i-am-sure-you-will-build-amazing-things-one-day.mp3,frase
+"I made a little car with a battery and a magnet.",i-made-a-little-car-with-a-battery-and-a-magnet.mp3,frase
+"I think cars will drive themselves in the future",i-think-cars-will-drive-themselves-in-the-future.mp3,frase
+"It was rainy so we played games inside the house",it-was-rainy-so-we-played-games-inside-the-house.mp3,frase
+"Last Sunday the paintings were really beautiful.",last-sunday-the-paintings-were-really-beautiful.mp3,frase
+"Leo doesn't play the guitar. He plays the drums!",leo-doesn-t-play-the-guitar-he-plays-the-drums.mp3,frase
+"Lily and Ben are at the amusement park with Dad.",lily-and-ben-are-at-the-amusement-park-with-dad.mp3,frase
+"Lily wanted a pink cake, but she got a blue one.",lily-wanted-a-pink-cake-but-she-got-a-blue-one.mp3,frase
+"One morning, he found an old bottle in the sand.",one-morning-he-found-an-old-bottle-in-the-sand.mp3,frase
+"One morning, Pepper the goat is not in the barn.",one-morning-pepper-the-goat-is-not-in-the-barn.mp3,frase
+"So the treasure was books! That's a nice legend.",so-the-treasure-was-books-that-s-a-nice-legend.mp3,frase
+"The dinosaur at the museum was huge and very old",the-dinosaur-at-the-museum-was-huge-and-very-old.mp3,frase
+"The rooster woke us up very early in the morning",the-rooster-woke-us-up-very-early-in-the-morning.mp3,frase
+"The train to the city. It leaves at ten fifteen.",the-train-to-the-city-it-leaves-at-ten-fifteen.mp3,frase
+"Yes, but your body needs it. Do you drink water?",yes-but-your-body-needs-it-do-you-drink-water.mp3,frase
+"A red train is arriving. Grandpa wants to get on.",a-red-train-is-arriving-grandpa-wants-to-get-on.mp3,frase
+"After school she plays. At nine, she goes to bed.",after-school-she-plays-at-nine-she-goes-to-bed.mp3,frase
+"Ben didn't bring his flashlight, so he used mine.",ben-didn-t-bring-his-flashlight-so-he-used-mine.mp3,frase
+"Do they eat pancakes for breakfast? Yes, they do.",do-they-eat-pancakes-for-breakfast-yes-they-do.mp3,frase
+"Great. If you do that, you will feel better soon.",great-if-you-do-that-you-will-feel-better-soon.mp3,frase
+"I want to be a chef. My dad is going to teach me.",i-want-to-be-a-chef-my-dad-is-going-to-teach-me.mp3,frase
+"I'm a little nervous. I'm going to give a speech.",i-m-a-little-nervous-i-m-going-to-give-a-speech.mp3,frase
+"Last night we didn't see any bears in the forest.",last-night-we-didn-t-see-any-bears-in-the-forest.mp3,frase
+"Last summer we went to the beach with our cousins",last-summer-we-went-to-the-beach-with-our-cousins.mp3,frase
+"Lily orders pancakes for lunch. Everybody laughs!",lily-orders-pancakes-for-lunch-everybody-laughs.mp3,frase
+"Lily wanted a pink cupcake but she got a blue one",lily-wanted-a-pink-cupcake-but-she-got-a-blue-one.mp3,frase
+"Look! The dolphins are swimming next to our boat.",look-the-dolphins-are-swimming-next-to-our-boat.mp3,frase
+"My brother made a huge sandcastle near the water.",my-brother-made-a-huge-sandcastle-near-the-water.mp3,frase
+"My sister jumped over the waves and laughed a lot",my-sister-jumped-over-the-waves-and-laughed-a-lot.mp3,frase
+"No, she didn't. Can you help her after breakfast?",no-she-didn-t-can-you-help-her-after-breakfast.mp3,frase
+"No. Jupiter is the biggest. Saturn is the second.",no-jupiter-is-the-biggest-saturn-is-the-second.mp3,frase
+"On Friday, there were a lot of clouds in the sky.",on-friday-there-were-a-lot-of-clouds-in-the-sky.mp3,frase
+"One day, a wizard gave the dragon a magic violin.",one-day-a-wizard-gave-the-dragon-a-magic-violin.mp3,frase
+"The baker tried a new cake and everybody loved it",the-baker-tried-a-new-cake-and-everybody-loved-it.mp3,frase
+"The builder carried heavy boxes all day yesterday",the-builder-carried-heavy-boxes-all-day-yesterday.mp3,frase
+"The cleaner put it there when he cleaned the box.",the-cleaner-put-it-there-when-he-cleaned-the-box.mp3,frase
+"The firefighters were very brave. We thanked them",the-firefighters-were-very-brave-we-thanked-them.mp3,frase
+"The old statue wasn't heavy so two men carried it",the-old-statue-wasn-t-heavy-so-two-men-carried-it.mp3,frase
+"The Sahara is the biggest hot desert in the world",the-sahara-is-the-biggest-hot-desert-in-the-world.mp3,frase
+"Were you at the museum with your class yesterday?",were-you-at-the-museum-with-your-class-yesterday.mp3,frase
+"At half past four, they go home. What a great day!",at-half-past-four-they-go-home-what-a-great-day.mp3,frase
+"Because plastic is very dangerous for sea animals.",because-plastic-is-very-dangerous-for-sea-animals.mp3,frase
+"Ben and Sam love going to the movies on Saturdays.",ben-and-sam-love-going-to-the-movies-on-saturdays.mp3,frase
+"Ben ate three pancakes for breakfast this morning.",ben-ate-three-pancakes-for-breakfast-this-morning.mp3,frase
+"Ben didn't bring his flashlight so I gave him mine",ben-didn-t-bring-his-flashlight-so-i-gave-him-mine.mp3,frase
+"Ben wants the balloon. It is bigger than his head!",ben-wants-the-balloon-it-is-bigger-than-his-head.mp3,frase
+"Ben wore a superhero costume and ate two lollipops",ben-wore-a-superhero-costume-and-ate-two-lollipops.mp3,frase
+"Hmm, she doesn't wear hats. Do you have any rings?",hmm-she-doesn-t-wear-hats-do-you-have-any-rings.mp3,frase
+"I like summer better. I love swimming in the lake.",i-like-summer-better-i-love-swimming-in-the-lake.mp3,frase
+"I love the beach, but my dad doesn't like the sun.",i-love-the-beach-but-my-dad-doesn-t-like-the-sun.mp3,frase
+"In twenty years I will be thirty. Maybe I will go!",in-twenty-years-i-will-be-thirty-maybe-i-will-go.mp3,frase
+"Jupiter is the biggest planet in our solar system.",jupiter-is-the-biggest-planet-in-our-solar-system.mp3,frase
+"Last summer we went to the beach with our cousins.",last-summer-we-went-to-the-beach-with-our-cousins.mp3,frase
+"Last summer, Lily and her dad went on a boat trip.",last-summer-lily-and-her-dad-went-on-a-boat-trip.mp3,frase
+"Not very good. I have a headache and I feel tired.",not-very-good-i-have-a-headache-and-i-feel-tired.mp3,frase
+"She wins! She can choose a balloon or a toy robot.",she-wins-she-can-choose-a-balloon-or-a-toy-robot.mp3,frase
+"Some penguins live in the coldest places on Earth.",some-penguins-live-in-the-coldest-places-on-earth.mp3,frase
+"The blue whale is the biggest animal in the world.",the-blue-whale-is-the-biggest-animal-in-the-world.mp3,frase
+"The Ferris wheel is higher than the roller coaster",the-ferris-wheel-is-higher-than-the-roller-coaster.mp3,frase
+"The firefighters rescued a little cat from a tree.",the-firefighters-rescued-a-little-cat-from-a-tree.mp3,frase
+"The magic show is more exciting than the carousel.",the-magic-show-is-more-exciting-than-the-carousel.mp3,frase
+"This time, the rocket flew very high into the sky!",this-time-the-rocket-flew-very-high-into-the-sky.mp3,frase
+"We didn't swim in the pond because it was too cold",we-didn-t-swim-in-the-pond-because-it-was-too-cold.mp3,frase
+"We watched the stars with a telescope after dinner",we-watched-the-stars-with-a-telescope-after-dinner.mp3,frase
+"What did you build for the science fair last week?",what-did-you-build-for-the-science-fair-last-week.mp3,frase
+"Which season do you like better, summer or winter?",which-season-do-you-like-better-summer-or-winter.mp3,frase
+"Yes, but it rained, so we played inside the house.",yes-but-it-rained-so-we-played-inside-the-house.mp3,frase
+"Yes, but you are still too short. Maybe next year!",yes-but-you-are-still-too-short-maybe-next-year.mp3,frase
+"Yes, here it is. You are staying for three nights.",yes-here-it-is-you-are-staying-for-three-nights.mp3,frase
+"A cone, please. Could you put some cherries on top?",a-cone-please-could-you-put-some-cherries-on-top.mp3,frase
+"Ben is carrying a big bag of popcorn and two sodas.",ben-is-carrying-a-big-bag-of-popcorn-and-two-sodas.mp3,frase
+"Ben reads the sign: ""This train goes to the beach.""",ben-reads-the-sign-this-train-goes-to-the-beach.mp3,frase
+"Don't worry. The nurse will check your temperature.",don-t-worry-the-nurse-will-check-your-temperature.mp3,frase
+"Ha! I don't think so. You will still have to do it.",ha-i-don-t-think-so-you-will-still-have-to-do-it.mp3,frase
+"Her first try is bad, but her second try is better.",her-first-try-is-bad-but-her-second-try-is-better.mp3,frase
+"In the summer, it is warmer. Kids swim in the lake.",in-the-summer-it-is-warmer-kids-swim-in-the-lake.mp3,frase
+"Last summer, Ben went to the beach with his family.",last-summer-ben-went-to-the-beach-with-his-family.mp3,frase
+"This purple bag is cheaper. It is eighteen dollars.",this-purple-bag-is-cheaper-it-is-eighteen-dollars.mp3,frase
+"We aren't going to climb the volcano. It's too hot!",we-aren-t-going-to-climb-the-volcano-it-s-too-hot.mp3,frase
+"We built a campfire and told stories under the moon",we-built-a-campfire-and-told-stories-under-the-moon.mp3,frase
+"We didn't swim in the pond because it was too cold.",we-didn-t-swim-in-the-pond-because-it-was-too-cold.mp3,frase
+"We watched the sunset because it was very beautiful",we-watched-the-sunset-because-it-was-very-beautiful.mp3,frase
+"We were very excited because it was our first visit",we-were-very-excited-because-it-was-our-first-visit.mp3,frase
+"We will speak English well if we practice every day",we-will-speak-english-well-if-we-practice-every-day.mp3,frase
+"Wow, I can see its rings! Is it the biggest planet?",wow-i-can-see-its-rings-is-it-the-biggest-planet.mp3,frase
+"Yes, but be careful. You mustn't touch the hot pan.",yes-but-be-careful-you-mustn-t-touch-the-hot-pan.mp3,frase
+"Ben and Lily put up balloons, and Mom made cupcakes.",ben-and-lily-put-up-balloons-and-mom-made-cupcakes.mp3,frase
+"He took his flashlight, but he didn't find anything.",he-took-his-flashlight-but-he-didn-t-find-anything.mp3,frase
+"I was happy because all my friends came to my party.",i-was-happy-because-all-my-friends-came-to-my-party.mp3,frase
+"Last weekend, Ben and Lily stayed at Grandpa's farm.",last-weekend-ben-and-lily-stayed-at-grandpa-s-farm.mp3,frase
+"Leo can't play the piano, but he can play the drums.",leo-can-t-play-the-piano-but-he-can-play-the-drums.mp3,frase
+"Of course. These are the best pancakes in the world!",of-course-these-are-the-best-pancakes-in-the-world.mp3,frase
+"Once upon a time, a kind king lived in a big castle.",once-upon-a-time-a-kind-king-lived-in-a-big-castle.mp3,frase
+"Only a little. My mom speaks it well. She's Mexican.",only-a-little-my-mom-speaks-it-well-she-s-mexican.mp3,frase
+"Really? I think there will be more trains and bikes.",really-i-think-there-will-be-more-trains-and-bikes.mp3,frase
+"The officer stopped the cars and helped the children",the-officer-stopped-the-cars-and-helped-the-children.mp3,frase
+"The scientist looked at a tiny bug with a microscope",the-scientist-looked-at-a-tiny-bug-with-a-microscope.mp3,frase
+"They gave the pig a bath, and they got very wet too!",they-gave-the-pig-a-bath-and-they-got-very-wet-too.mp3,frase
+"They have some money: twenty dollars and some coins.",they-have-some-money-twenty-dollars-and-some-coins.mp3,frase
+"They want to take the ten o'clock train to the city.",they-want-to-take-the-ten-o-clock-train-to-the-city.mp3,frase
+"We picked blueberries and Grandma made jam with them",we-picked-blueberries-and-grandma-made-jam-with-them.mp3,frase
+"Welcome to the castle! Do you want to hear a legend?",welcome-to-the-castle-do-you-want-to-hear-a-legend.mp3,frase
+"When she was little, she wanted to be a firefighter.",when-she-was-little-she-wanted-to-be-a-firefighter.mp3,frase
+"""First, we have to wash our hands,"" she says to Lily.",first-we-have-to-wash-our-hands-she-says-to-lily.mp3,frase
+"At night, Ben saw a little green light near the tent.",at-night-ben-saw-a-little-green-light-near-the-tent.mp3,frase
+"Ben drops his water bottle. Lily stops and helps him.",ben-drops-his-water-bottle-lily-stops-and-helps-him.mp3,frase
+"Dolphins are some of the smartest animals in the sea.",dolphins-are-some-of-the-smartest-animals-in-the-sea.mp3,frase
+"Everybody is laughing. A man says, ""Can I have some?""",everybody-is-laughing-a-man-says-can-i-have-some.mp3,frase
+"I like funny movies. I love laughing with my friends.",i-like-funny-movies-i-love-laughing-with-my-friends.mp3,frase
+"Now everybody is boarding the plane. Dad is laughing.",now-everybody-is-boarding-the-plane-dad-is-laughing.mp3,frase
+"Oh, that's too expensive. I only have twenty dollars.",oh-that-s-too-expensive-i-only-have-twenty-dollars.mp3,frase
+"Pepper is on the tractor! She loves the sun up there.",pepper-is-on-the-tractor-she-loves-the-sun-up-there.mp3,frase
+"Sam, what do you think the city will be like in 2070?",sam-what-do-you-think-the-city-will-be-like-in-2070.mp3,frase
+"She had an idea: a rocket made of a bottle and water.",she-had-an-idea-a-rocket-made-of-a-bottle-and-water.mp3,frase
+"Soon, Robo's eyes turned on. Solar energy is amazing!",soon-robo-s-eyes-turned-on-solar-energy-is-amazing.mp3,frase
+"Thanks, Grandma! It was awesome. Twenty friends came!",thanks-grandma-it-was-awesome-twenty-friends-came.mp3,frase
+"The brave knight found the treasure near an old tower",the-brave-knight-found-the-treasure-near-an-old-tower.mp3,frase
+"The fog is worse than the rain. I can't see anything!",the-fog-is-worse-than-the-rain-i-can-t-see-anything.mp3,frase
+"The waiter says sorry and brings the right food. Yum!",the-waiter-says-sorry-and-brings-the-right-food-yum.mp3,frase
+"There was a letter inside. A girl named Ana wrote it.",there-was-a-letter-inside-a-girl-named-ana-wrote-it.mp3,frase
+"They built a campfire and cooked hot dogs for dinner.",they-built-a-campfire-and-cooked-hot-dogs-for-dinner.mp3,frase
+"Yes, she was. She had a golden crown and a magic key.",yes-she-was-she-had-a-golden-crown-and-a-magic-key.mp3,frase
+"""Breakfast is closing in ten minutes!"" says the clerk.",breakfast-is-closing-in-ten-minutes-says-the-clerk.mp3,frase
+"After that everybody danced at the party in the castle",after-that-everybody-danced-at-the-party-in-the-castle.mp3,frase
+"Ah, I see. Kids your age should sleep about ten hours.",ah-i-see-kids-your-age-should-sleep-about-ten-hours.mp3,frase
+"Dolphins are some of the smartest animals in the world",dolphins-are-some-of-the-smartest-animals-in-the-world.mp3,frase
+"Grandma was so surprised that she laughed and laughed.",grandma-was-so-surprised-that-she-laughed-and-laughed.mp3,frase
+"It's beautiful! Mom loves purple. I'd like it, please.",it-s-beautiful-mom-loves-purple-i-d-like-it-please.mp3,frase
+"Last Saturday was Grandma's birthday. She was seventy!",last-saturday-was-grandma-s-birthday-she-was-seventy.mp3,frase
+"One week later, he was the fastest player on the team!",one-week-later-he-was-the-fastest-player-on-the-team.mp3,frase
+"The firefighters rescued a little cat from a tall tree",the-firefighters-rescued-a-little-cat-from-a-tall-tree.mp3,frase
+"The unicorn ran into the forest because it heard music",the-unicorn-ran-into-the-forest-because-it-heard-music.mp3,frase
+"We weren't at home because we were at Grandma's house.",we-weren-t-at-home-because-we-were-at-grandma-s-house.mp3,frase
+"We weren't bored at the museum because it was amazing.",we-weren-t-bored-at-the-museum-because-it-was-amazing.mp3,frase
+"You are very good at drawing. What about your brother?",you-are-very-good-at-drawing-what-about-your-brother.mp3,frase
+"Ben always ate fries and played video games until late.",ben-always-ate-fries-and-played-video-games-until-late.mp3,frase
+"Ben walked to the yellow house and knocked on the door.",ben-walked-to-the-yellow-house-and-knocked-on-the-door.mp3,frase
+"His coach said, ""You should eat better and sleep more.""",his-coach-said-you-should-eat-better-and-sleep-more.mp3,frase
+"How often do you go to the amusement park? Once a year.",how-often-do-you-go-to-the-amusement-park-once-a-year.mp3,frase
+"Last month, Lily joined the science club at her school.",last-month-lily-joined-the-science-club-at-her-school.mp3,frase
+"Lily read a book, watched some videos, and tried again.",lily-read-a-book-watched-some-videos-and-tried-again.mp3,frase
+"Lily, did you finish your project for the science fair?",lily-did-you-finish-your-project-for-the-science-fair.mp3,frase
+"My sister studied hard for her science test last night.",my-sister-studied-hard-for-her-science-test-last-night.mp3,frase
+"OK. And if it is sunny, the city will use solar energy.",ok-and-if-it-is-sunny-the-city-will-use-solar-energy.mp3,frase
+"On Sundays, they play for Grandma. She sings with them.",on-sundays-they-play-for-grandma-she-sings-with-them.mp3,frase
+"The ancient coins weren't big but they were interesting",the-ancient-coins-weren-t-big-but-they-were-interesting.mp3,frase
+"The blue train arrives. Now they are going to the city.",the-blue-train-arrives-now-they-are-going-to-the-city.mp3,frase
+"The famous painting was wonderful but it was very small",the-famous-painting-was-wonderful-but-it-was-very-small.mp3,frase
+"The first rocket didn't fly. It fell after two seconds.",the-first-rocket-didn-t-fly-it-fell-after-two-seconds.mp3,frase
+"The theater is dark. Ben can't see the seats very well.",the-theater-is-dark-ben-can-t-see-the-seats-very-well.mp3,frase
+"When the dragon played the violin, he stopped sneezing.",when-the-dragon-played-the-violin-he-stopped-sneezing.mp3,frase
+"Yes. They live near the biggest waterfall in the south.",yes-they-live-near-the-biggest-waterfall-in-the-south.mp3,frase
+"A magician came to the party and everybody laughed a lot",a-magician-came-to-the-party-and-everybody-laughed-a-lot.mp3,frase
+"He drinks more water now, and he eats fruit for a snack.",he-drinks-more-water-now-and-he-eats-fruit-for-a-snack.mp3,frase
+"I was very happy because all my friends came to my party",i-was-very-happy-because-all-my-friends-came-to-my-party.mp3,frase
+"In the fall, the leaves are orange and the wind is cool.",in-the-fall-the-leaves-are-orange-and-the-wind-is-cool.mp3,frase
+"Now the turtle lives in Lily's room. Its name is Speedy!",now-the-turtle-lives-in-lily-s-room-its-name-is-speedy.mp3,frase
+"The ancient coins were tiny, but they were made of gold.",the-ancient-coins-were-tiny-but-they-were-made-of-gold.mp3,frase
+"The family invited all her friends, but it was a secret.",the-family-invited-all-her-friends-but-it-was-a-secret.mp3,frase
+"The friendly dragon flew over the castle and waved hello",the-friendly-dragon-flew-over-the-castle-and-waved-hello.mp3,frase
+"The kids followed its footprints through the sunflowers.",the-kids-followed-its-footprints-through-the-sunflowers.mp3,frase
+"We cooked hot dogs on the campfire. They were delicious.",we-cooked-hot-dogs-on-the-campfire-they-were-delicious.mp3,frase
+"After breakfast, they swim in the pool. What a great day!",after-breakfast-they-swim-in-the-pool-what-a-great-day.mp3,frase
+"Because it started to rain, so we went back to the tents.",because-it-started-to-rain-so-we-went-back-to-the-tents.mp3,frase
+"Good idea! It is slower, but it is higher than the trees.",good-idea-it-is-slower-but-it-is-higher-than-the-trees.mp3,frase
+"I swam in the ocean and made sandcastles with my brother.",i-swam-in-the-ocean-and-made-sandcastles-with-my-brother.mp3,frase
+"In the spring, the mountain is green and full of flowers.",in-the-spring-the-mountain-is-green-and-full-of-flowers.mp3,frase
+"Last weekend, Ben and his dad went camping in the forest.",last-weekend-ben-and-his-dad-went-camping-in-the-forest.mp3,frase
+"My friends are great singers. I listen to them every day.",my-friends-are-great-singers-i-listen-to-them-every-day.mp3,frase
+"Not at first. It didn't move, so I asked my dad for help.",not-at-first-it-didn-t-move-so-i-asked-my-dad-for-help.mp3,frase
+"The waiter brings a donut and a milkshake. That is wrong!",the-waiter-brings-a-donut-and-a-milkshake-that-is-wrong.mp3,frase
+"They buy the flowers, and the clerk gives them a receipt.",they-buy-the-flowers-and-the-clerk-gives-them-a-receipt.mp3,frase
+"You shouldn't drink soda every day. Water is much better.",you-shouldn-t-drink-soda-every-day-water-is-much-better.mp3,frase
+"A long time ago, a friendly dragon lived next to a castle.",a-long-time-ago-a-friendly-dragon-lived-next-to-a-castle.mp3,frase
+"Ask the flight attendant. She is checking the tickets now.",ask-the-flight-attendant-she-is-checking-the-tickets-now.mp3,frase
+"Don't worry. The flight is short, and the view is amazing.",don-t-worry-the-flight-is-short-and-the-view-is-amazing.mp3,frase
+"First the wizard opened his book and then he made a potion",first-the-wizard-opened-his-book-and-then-he-made-a-potion.mp3,frase
+"He is right! What do you have to study to be an architect?",he-is-right-what-do-you-have-to-study-to-be-an-architect.mp3,frase
+"Here is your key. You are in room 512, on the fifth floor.",here-is-your-key-you-are-in-room-512-on-the-fifth-floor.mp3,frase
+"I made pancakes with the strawberries we picked yesterday.",i-made-pancakes-with-the-strawberries-we-picked-yesterday.mp3,frase
+"Lily is playing the target game. She wants to win a prize.",lily-is-playing-the-target-game-she-wants-to-win-a-prize.mp3,frase
+"The family is at the airport. They are traveling to Miami.",the-family-is-at-the-airport-they-are-traveling-to-miami.mp3,frase
+"The friendly dragon flew over the mountains every morning.",the-friendly-dragon-flew-over-the-mountains-every-morning.mp3,frase
+"The king invited him to play at a big party in the castle.",the-king-invited-him-to-play-at-a-big-party-in-the-castle.mp3,frase
+"""Could you check our order, please?"" Grandpa asks politely.",could-you-check-our-order-please-grandpa-asks-politely.mp3,frase
+"""Where is my passport?"" Dad asks. He is looking in his bag.",where-is-my-passport-dad-asks-he-is-looking-in-his-bag.mp3,frase
+"Dad called a marine scientist. ""We will help it,"" she said.",dad-called-a-marine-scientist-we-will-help-it-she-said.mp3,frase
+"Dad is carrying the suitcases. Mom is checking the tickets.",dad-is-carrying-the-suitcases-mom-is-checking-the-tickets.mp3,frase
+"Good morning, class! Today we are going to clean the beach.",good-morning-class-today-we-are-going-to-clean-the-beach.mp3,frase
+"In the future, we won't need a keyboard. We will just talk!",in-the-future-we-won-t-need-a-keyboard-we-will-just-talk.mp3,frase
+"Let's make pancakes, Ben! First, we have to wash our hands.",let-s-make-pancakes-ben-first-we-have-to-wash-our-hands.mp3,frase
+"Oh no! We need to take the stairs with all these suitcases!",oh-no-we-need-to-take-the-stairs-with-all-these-suitcases.mp3,frase
+"The guide was very happy, and she gave Lily a little medal.",the-guide-was-very-happy-and-she-gave-lily-a-little-medal.mp3,frase
+"The guide was worried. The dinosaur egg was not in its box!",the-guide-was-worried-the-dinosaur-egg-was-not-in-its-box.mp3,frase
+"The next day, the girl brought cookies to the fire station.",the-next-day-the-girl-brought-cookies-to-the-fire-station.mp3,frase
+"The unicorn didn't climb the tower because it was too high.",the-unicorn-didn-t-climb-the-tower-because-it-was-too-high.mp3,frase
+"When Grandma opened the door, everybody shouted ""Surprise!""",when-grandma-opened-the-door-everybody-shouted-surprise.mp3,frase
+"Yes, I ate three pieces. Mom made it, and it was delicious!",yes-i-ate-three-pieces-mom-made-it-and-it-was-delicious.mp3,frase
+"Yes. We walked up a mountain, but we didn't get to the top.",yes-we-walked-up-a-mountain-but-we-didn-t-get-to-the-top.mp3,frase
+"""I'd like a hamburger and a lemonade, please,"" says Grandpa.",i-d-like-a-hamburger-and-a-lemonade-please-says-grandpa.mp3,frase
+"After that, everybody danced, and the dragon was very happy.",after-that-everybody-danced-and-the-dragon-was-very-happy.mp3,frase
+"Ben, guess what! A firefighter visited our school yesterday.",ben-guess-what-a-firefighter-visited-our-school-yesterday.mp3,frase
+"Grandpa and Lily are at the snack bar. They are very hungry.",grandpa-and-lily-are-at-the-snack-bar-they-are-very-hungry.mp3,frase
+"Max and his team jumped into the truck and drove there fast.",max-and-his-team-jumped-into-the-truck-and-drove-there-fast.mp3,frase
+"Today is graduation day. All the families are at the school.",today-is-graduation-day-all-the-families-are-at-the-school.mp3,frase
+"""Thank you, Ben. Today I will make you the biggest pancakes!""",thank-you-ben-today-i-will-make-you-the-biggest-pancakes.mp3,frase
+"A red scarf costs twenty-five dollars. That is too expensive!",a-red-scarf-costs-twenty-five-dollars-that-is-too-expensive.mp3,frase
+"Ben wrote in his diary, ""This was the best night of my life.""",ben-wrote-in-his-diary-this-was-the-best-night-of-my-life.mp3,frase
+"Lily and Ben are at the mall. Tomorrow is Grandma's birthday.",lily-and-ben-are-at-the-mall-tomorrow-is-grandma-s-birthday.mp3,frase
+"She thinks her friends will love the pictures of the parrots.",she-thinks-her-friends-will-love-the-pictures-of-the-parrots.mp3,frase
+"Sure. What flavor? We have vanilla, chocolate and strawberry.",sure-what-flavor-we-have-vanilla-chocolate-and-strawberry.mp3,frase
+"Yes, she did. We climbed into the truck and touched the hose.",yes-she-did-we-climbed-into-the-truck-and-touched-the-hose.mp3,frase
+"Exactly. And after the ceremony, we are going to have a party.",exactly-and-after-the-ceremony-we-are-going-to-have-a-party.mp3,frase
+"First, the knight opened the door. Then he found the treasure.",first-the-knight-opened-the-door-then-he-found-the-treasure.mp3,frase
+"He found a problem with the battery, and we fixed it together.",he-found-a-problem-with-the-battery-and-we-fixed-it-together.mp3,frase
+"I usually take the stairs, but today I am taking the elevator.",i-usually-take-the-stairs-but-today-i-am-taking-the-elevator.mp3,frase
+"Now it is Lily's turn. She is writing about the Amazon jungle.",now-it-is-lily-s-turn-she-is-writing-about-the-amazon-jungle.mp3,frase
+"Welcome to the observatory! Tonight we will look at the stars.",welcome-to-the-observatory-tonight-we-will-look-at-the-stars.mp3,frase
+"At the new school, the teacher gave every kid a piece of paper.",at-the-new-school-the-teacher-gave-every-kid-a-piece-of-paper.mp3,frase
+"Lily has to give a speech. She feels nervous, but she is ready.",lily-has-to-give-a-speech-she-feels-nervous-but-she-is-ready.mp3,frase
+"The scientist carefully took the bag off. The dolphin was free!",the-scientist-carefully-took-the-bag-off-the-dolphin-was-free.mp3,frase
+"Lily looked everywhere: under the tables and behind the statues.",lily-looked-everywhere-under-the-tables-and-behind-the-statues.mp3,frase
+"Lily's class has a postcard club with kids from other countries.",lily-s-class-has-a-postcard-club-with-kids-from-other-countries.mp3,frase
+"After that, Grandma made a strawberry pie for her little helpers.",after-that-grandma-made-a-strawberry-pie-for-her-little-helpers.mp3,frase
+"Suddenly, they saw a young dolphin with a plastic bag on its fin.",suddenly-they-saw-a-young-dolphin-with-a-plastic-bag-on-its-fin.mp3,frase
+"Lily is hurrying. The elevator is very slow. She takes the stairs.",lily-is-hurrying-the-elevator-is-very-slow-she-takes-the-stairs.mp3,frase
+"The news said, ""A comet will pass near the Earth on Friday night.""",the-news-said-a-comet-will-pass-near-the-earth-on-friday-night.mp3,frase
+"It swam back to its family. It was the happiest moment of the trip.",it-swam-back-to-its-family-it-was-the-happiest-moment-of-the-trip.mp3,frase
+"Omar lives in Egypt. He rides a camel in the desert with his uncle.",omar-lives-in-egypt-he-rides-a-camel-in-the-desert-with-his-uncle.mp3,frase
+"She talked about her job. Last week she rescued a dog from a river!",she-talked-about-her-job-last-week-she-rescued-a-dog-from-a-river.mp3,frase
+"The letter said: ""I live in the yellow house, and I love dolphins!""",the-letter-said-i-live-in-the-yellow-house-and-i-love-dolphins.mp3,frase
+"Today is a winter day. The guide is making a snowman with the kids.",today-is-a-winter-day-the-guide-is-making-a-snowman-with-the-kids.mp3,frase
+"He wants to be a firefighter. He thinks they are the bravest people.",he-wants-to-be-a-firefighter-he-thinks-they-are-the-bravest-people.mp3,frase
+"I'm sorry, the elevator isn't working right now. A man is fixing it.",i-m-sorry-the-elevator-isn-t-working-right-now-a-man-is-fixing-it.mp3,frase
+"Ana opened it. They became friends and watched the dolphins together.",ana-opened-it-they-became-friends-and-watched-the-dolphins-together.mp3,frase
+"Books! Every Sunday, the queen gave them to the children of the town.",books-every-sunday-the-queen-gave-them-to-the-children-of-the-town.mp3,frase
+"Grandma cuts the lemons. ""You mustn't use the knife alone,"" she says.",grandma-cuts-the-lemons-you-mustn-t-use-the-knife-alone-she-says.mp3,frase
+"In the year 2080, Ben lives in a skyscraper with a robot called Robo.",in-the-year-2080-ben-lives-in-a-skyscraper-with-a-robot-called-robo.mp3,frase
+"Then Ben sees some pretty flowers. They are cheaper: fifteen dollars.",then-ben-sees-some-pretty-flowers-they-are-cheaper-fifteen-dollars.mp3,frase
+"Every morning, Lily wakes up at seven. But today she is sleeping late.",every-morning-lily-wakes-up-at-seven-but-today-she-is-sleeping-late.mp3,frase
+"Every morning, Robo makes breakfast and says, ""I will help you today!""",every-morning-robo-makes-breakfast-and-says-i-will-help-you-today.mp3,frase
+"Every time he sneezed, he made a little fire. The people were worried.",every-time-he-sneezed-he-made-a-little-fire-the-people-were-worried.mp3,frase
+"Lily gives Ben the balloon. Now they are riding the carousel together.",lily-gives-ben-the-balloon-now-they-are-riding-the-carousel-together.mp3,frase
+"""Last year, I could only say hello. Now I can tell stories in English!""",last-year-i-could-only-say-hello-now-i-can-tell-stories-in-english.mp3,frase
+"Everybody tastes it. ""Next time, you will make it alone!"" says Grandma.",everybody-tastes-it-next-time-you-will-make-it-alone-says-grandma.mp3,frase
+"Her parents are very proud of her. Next year, she will learn even more!",her-parents-are-very-proud-of-her-next-year-she-will-learn-even-more.mp3,frase
+"The wall was full of dreams: singers, artists, doctors, and astronauts.",the-wall-was-full-of-dreams-singers-artists-doctors-and-astronauts.mp3,frase
+"""I think it is the most beautiful wall in the school,"" said the teacher.",i-think-it-is-the-most-beautiful-wall-in-the-school-said-the-teacher.mp3,frase
+"Finally, they found the pig in the mud near the pond. It was very happy!",finally-they-found-the-pig-in-the-mud-near-the-pond-it-was-very-happy.mp3,frase
+"Grandpa said, ""Don't worry. I think the wind will take the clouds away.""",grandpa-said-don-t-worry-i-think-the-wind-will-take-the-clouds-away.mp3,frase
+"Lily wrote, ""I am going to be a programmer. I will make games for kids.""",lily-wrote-i-am-going-to-be-a-programmer-i-will-make-games-for-kids.mp3,frase
+"Now Lily never uses plastic bags. She says, ""We must protect the ocean.""",now-lily-never-uses-plastic-bags-she-says-we-must-protect-the-ocean.mp3,frase
+"One day, Robo stopped in the middle of the kitchen. His battery was low!",one-day-robo-stopped-in-the-middle-of-the-kitchen-his-battery-was-low.mp3,frase
+"So Ben made a plan. He is going to eat vegetables and go to bed at nine.",so-ben-made-a-plan-he-is-going-to-eat-vegetables-and-go-to-bed-at-nine.mp3,frase
+"Ben was very excited. He wanted to watch it with his grandpa's telescope.",ben-was-very-excited-he-wanted-to-watch-it-with-his-grandpa-s-telescope.mp3,frase
+"Ben carried him to the balcony. ""If the sun shines, you will feel better.""",ben-carried-him-to-the-balcony-if-the-sun-shines-you-will-feel-better.mp3,frase
+"Ben wrote, ""I want to be a chef. My dad is going to teach me his recipes.""",ben-wrote-i-want-to-be-a-chef-my-dad-is-going-to-teach-me-his-recipes.mp3,frase
+"Everybody claps. The principal gives Lily the trophy for the best student.",everybody-claps-the-principal-gives-lily-the-trophy-for-the-best-student.mp3,frase
+"Grandma has an old recipe for lemon cake. It's the best cake in the family.",grandma-has-an-old-recipe-for-lemon-cake-it-s-the-best-cake-in-the-family.mp3,frase
+"I'm sorry, we don't have any cherries today. But we have some strawberries.",i-m-sorry-we-don-t-have-any-cherries-today-but-we-have-some-strawberries.mp3,frase
+"Lily measures the flour and the sugar. Then she mixes them with three eggs.",lily-measures-the-flour-and-the-sugar-then-she-mixes-them-with-three-eggs.mp3,frase
+"On Saturday morning, the little pig was not in its pen. The fence was open!",on-saturday-morning-the-little-pig-was-not-in-its-pen-the-fence-was-open.mp3,frase
+"The cake bakes in the oven for forty minutes. The kitchen smells wonderful.",the-cake-bakes-in-the-oven-for-forty-minutes-the-kitchen-smells-wonderful.mp3,frase
+"Kenji is from Japan. He wrote, ""I am going to climb Mount Fuji with my dad.""",kenji-is-from-japan-he-wrote-i-am-going-to-climb-mount-fuji-with-my-dad.mp3,frase
+"Chloe is French. Her card says, ""Paris is the most beautiful city in the world!""",chloe-is-french-her-card-says-paris-is-the-most-beautiful-city-in-the-world.mp3,frase
+"In the winter, it is colder than in the other seasons. There is snow everywhere.",in-the-winter-it-is-colder-than-in-the-other-seasons-there-is-snow-everywhere.mp3,frase
+"One afternoon, a girl called the fire station. Her cat was stuck in a tall tree.",one-afternoon-a-girl-called-the-fire-station-her-cat-was-stuck-in-a-tall-tree.mp3,frase
+"At ten o'clock, the sky was clear. They saw the comet with its long, bright tail!",at-ten-o-clock-the-sky-was-clear-they-saw-the-comet-with-its-long-bright-tail.mp3,frase
+"""Write your dream job and your plan,"" she said. ""We are going to put them on the wall.""",write-your-dream-job-and-your-plan-she-said-we-are-going-to-put-them-on-the-wall.mp3,frase
