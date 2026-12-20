@@ -65,7 +65,7 @@ button:disabled { cursor: default; }
 /* map */
 .map { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 /* top bar stays fixed while the rest scrolls; the board fills the space left on screen */
-.map-header { position: sticky; top: 0; z-index: 6; display: flex; flex-direction: column; gap: 8px; margin: calc(-1 * max(16px, env(safe-area-inset-top))) -16px 0; padding: max(12px, env(safe-area-inset-top)) 16px 10px; background: #7a5cffcc; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 0 0 24px 24px; box-shadow: 0 6px 20px #0002; }
+.map-header { position: sticky; top: 0; z-index: 6; display: flex; flex-direction: column; gap: 8px; margin: calc(-1 * max(16px, env(safe-area-inset-top))) -16px 0; padding: max(12px, calc(env(safe-area-inset-top) + 14px)) 16px 10px; background: #7a5cffcc; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 0 0 24px 24px; box-shadow: 0 6px 20px #0002; }
 .map-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .player-chip { background: #fff; border-radius: 999px; padding: 6px 14px 6px 8px; font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 0 #0002; }
 .player-chip span { font-size: 1.6rem; }
@@ -101,7 +101,7 @@ button:disabled { cursor: default; }
 .world-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .world-nav .icon-btn:disabled { opacity: .3; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.chip { background: #fff; color: var(--ink); font-weight: 800; padding: 6px 12px; border-radius: 999px; font-size: 1.1rem; box-shadow: 0 4px 0 #0002; min-height: 44px; display: flex; align-items: center; }
+.chip { background: #fff; color: var(--ink); font-weight: 800; padding: 6px 12px; border-radius: 999px; font-size: 1.1rem; box-shadow: 0 4px 0 #0002; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; line-height: 1; font-variant-numeric: tabular-nums; }
 .chip.stars { color: #e6a100; }
 .chip.streak { color: #e65100; }
 .practice-btn { align-self: center; background: #fff; color: var(--ink); font-weight: 800; font-size: 1.2rem; padding: 10px 22px; border-radius: 18px; box-shadow: 0 5px 0 #0002; display: flex; gap: 10px; align-items: center; }
@@ -351,14 +351,14 @@ img.edit-avatar { width: 64px; height: 64px; }
 @media (max-height: 760px) { .node-label { font-size: .8rem; margin-top: 4px; } .node-stars { font-size: .9rem; } .node-mascot { top: -42px; } }
 
 /* compact map header: one slim bar so the board gets the space */
-.map-header { gap: 6px; padding: max(8px, env(safe-area-inset-top)) 12px 8px; border-radius: 0 0 20px 20px; }
+.map-header { gap: 6px; padding: max(8px, calc(env(safe-area-inset-top) + 14px)) 12px 8px; border-radius: 0 0 20px 20px; }
 .map-top { flex-wrap: nowrap; gap: 8px; }
 .map-header .player-chip { padding: 3px 12px 3px 4px; font-size: .95rem; min-width: 0; max-width: 45%; box-shadow: 0 3px 0 #0002; }
 .map-header .player-chip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .map-header .chip-avatar { font-size: 1.3rem; flex: none; }
 .map-header img.chip-avatar { width: 26px; height: 26px; }
 .map-header .chips { flex-wrap: nowrap; gap: 6px; }
-.map-header .chip { min-height: 34px; padding: 2px 10px; font-size: .95rem; box-shadow: 0 3px 0 #0002; }
+.map-header .chip { min-height: 36px; min-width: 36px; padding: 2px 9px; font-size: .95rem; box-shadow: 0 3px 0 #0002; flex: none; }
 .map-header .icon-btn { width: 34px; height: 34px; font-size: 1rem; flex: none; }
 .map-header .world-title { gap: 8px; }
 .map-header .world-title > span { font-size: 1.6rem; }
@@ -645,3 +645,9 @@ img.edit-avatar { width: 64px; height: 64px; }
 /* The kid's own avatar reacts next to the mascot in the answer bar. */
 .fb-avatar { font-size: 38px; flex: none; border-radius: 50%; box-shadow: 0 0 0 3px #fff; }
 .feedback .fb-avatar { margin: 0 0 -18px -30px; align-self: center; z-index: 1; } /* sits on the mascot's corner, takes no extra width */
+/* streak + points share one pill (icon and number on the same line) */
+.chip.duo { padding: 2px 4px; gap: 0; }
+.chip.duo > span, .chip.duo > button { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; background: none; border: 0; font: inherit; font-weight: 900; line-height: 1; min-height: 32px; cursor: pointer; }
+.chip.duo .streak { color: #c2410c; cursor: default; }
+.chip.duo .coins { color: #b26a00; }
+.chip.duo > i { width: 2px; height: 18px; border-radius: 2px; background: #eee9ff; }

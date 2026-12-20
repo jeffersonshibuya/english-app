@@ -31,8 +31,11 @@ export function TopBar({ profile, sound, onToggleSound, onSwitch, onMedals, onPr
         <Avatar value={profile.avatar} profileId={profile.id} className="chip-avatar" /> {profile.name}
       </button>
       <div className="chips">
-        <div className="chip streak" title="Dias seguidos jogando">🔥 {streak(profile.days)}</div>
-        <button className="chip coins" onClick={onPrizes} title="Meus pontos">🪙 {profile.points ?? 0}</button>
+        <div className="chip duo">
+          <span className="streak" title="Dias seguidos jogando"><span aria-hidden="true">🔥</span>{streak(profile.days)}</span>
+          <i aria-hidden="true" />
+          <button className="coins" onClick={onPrizes} title="Meus pontos"><span aria-hidden="true">🪙</span>{profile.points ?? 0}</button>
+        </div>
         {onSaveAvatar && <button className="chip shop-chip" onClick={() => setShop(true)} title="Loja de visual: monte seu avatar">✨</button>}
         <button className="chip" onClick={onMedals} title="Medalhas">🏅</button>
         <button className="chip" onClick={onToggleSound} title={sound ? 'Desligar efeitos' : 'Ligar efeitos'} aria-label="Efeitos sonoros">
