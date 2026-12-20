@@ -9,9 +9,9 @@
 // Until a server is set (settings.sync), records just wait in the outbox.
 
 const KEY = 'englishQuest.sync'
-const LISTS = { days: 60, medals: 0, missions: 120, stories: 0, homeDays: 60 } // 0 = no limit
-const MAPS = ['srs', 'mistakes', 'puzzles', 'activity', 'records'] // activity: per day and device (src/lib/activity.js); records: best arcade scores
-const SETS = ['lastPlayed', 'extras', 'recent', 'cred'] // cred: player's password hash (src/lib/password.js)
+const LISTS = { days: 60, medals: 0, missions: 120, stories: 0, homeDays: 60, levelsPassed: 0 } // levelsPassed: levels whose test the child passed // 0 = no limit
+const MAPS = ['srs', 'mistakes', 'puzzles', 'activity', 'records', 'exams'] // exams: best result of each level test // activity: per day and device (src/lib/activity.js); records: best arcade scores
+const SETS = ['lastPlayed', 'extras', 'recent', 'cred', 'level'] // level: the level the child is playing now // cred: player's password hash (src/lib/password.js)
 const COUNTERS = ['played', 'practiced']
 const SETTINGS = ['rewards', 'family', 'parentPin', 'familyInfo'] // parentPin: hash of the parents' PIN
 
@@ -131,7 +131,7 @@ function lwwKey(e) {
   return null
 }
 
-const blank = (id) => ({ id, name: '?', avatar: '🙂', stars: {}, mistakes: {}, played: 0, lastPlayed: null, days: [], medals: [], puzzles: {}, missions: [], redeemed: [], extras: null, srs: {}, recent: [], stories: [], homeDays: [], points: 0, pointsTotal: 0 })
+const blank = (id) => ({ id, name: '?', avatar: '🙂', stars: {}, mistakes: {}, played: 0, lastPlayed: null, days: [], medals: [], puzzles: {}, missions: [], redeemed: [], extras: null, srs: {}, recent: [], stories: [], homeDays: [], level: 'L1', levelsPassed: [], exams: {}, points: 0, pointsTotal: 0 })
 
 // Apply records from other devices to a save. lww holds the time of the latest change per value.
 export function applyEvents(state, events, lww = {}) {

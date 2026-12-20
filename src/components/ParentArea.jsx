@@ -4,8 +4,8 @@ import Avatar from './Avatar'
 import { deletePhoto } from '../photo/photoStore'
 import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
 import { streak } from '../lib/storage'
-import { LEVELS, INDEX } from '../data/levels/index.js'
-const WORLDS = LEVELS[0].worlds
+import { LEVELS, INDEX, levelById } from '../data/levels/index.js'
+import { levelUnlocked, levelReady, levelStars, lessonsOf, placesDone } from '../lib/levels'
 import { weekReport } from '../lib/activity'
 import './ParentArea.css'
 
@@ -225,7 +225,7 @@ function Dashboard({ state, setState, cloud }) {
       <div className="pa-content">
         {tab === 'kids' &&
           (kid ? (
-            <KidDetail p={kid} onBack={() => setKidId(null)} onCred={(cred) => editKid(kid.id, (x) => ({ ...x, cred }))} onRemove={() => removeKid(kid.id)} />
+            <KidDetail p={kid} onBack={() => setKidId(null)} onCred={(cred) => editKid(kid.id, (x) => ({ ...x, cred }))} onRemove={() => removeKid(kid.id)} onLevel={(level) => editKid(kid.id, (x) => ({ ...x, level }))} />
           ) : (
             <KidsTab kids={kids} onOpen={(id) => { setKidId(id); window.scrollTo?.({ top: 0 }) }} />
           ))}
@@ -298,7 +298,7 @@ function KidsTab({ kids, onOpen }) {
   )
 }
 
-function KidDetail({ p, onBack, onCred, onRemove }) {
+function KidDetail({ p, onBack, onCred, onRemove, onLevel }) {
   const days = streak(p.days ?? [])
   const earned = p.pointsTotal ?? 0
   const spent = (p.redeemed ?? []).reduce((n, r) => n + (r.cost ?? 0), 0)
@@ -334,9 +334,34 @@ function KidDetail({ p, onBack, onCred, onRemove }) {
         </div>
       </Section>
 
-      <Section title="🗺️ Progresso nos lugares">
+      <Section title="🧭 Níveis" note="O nível muda sozinho quando a criança passa na prova. Se ela já sabe o conteúdo, vocês podem colocá-la em outro nível aqui.">
         <div className="pa-worlds">
-          {WORLDS.map((w) => {
+          {LEVELS.filter(levelReady).map((lv) => {
+            const lessons = lessonsOf(lv).length
+            const ex = p.exams?.[lv.id]
+            const passed = (p.levelsPassed ?? []).includes(lv.id)
+            const isCur = (p.level ?? 'L1') === lv.id
+            return (
+              <div key={lv.id} className="pa-world">
+                <span className="pa-world-emoji">{levelUnlocked(p, lv) ? lv.badge : '🔒'}</span>
+                <div>
+                  <small>Nível {lv.order} · {lv.title} ({lv.cefr}){isCur ? ' · agora' : ''}</small>
+                  <div className="reward-bar"><span style={{ width: `${(levelStars(p, lv) / (lessons * 3)) * 100}%` }} /></div>
+                  <small className="pa-world-n">
+                    {placesDone(p, lv)}/{lv.worlds.length} lugares · ★{levelStars(p, lv)}
+                    {ex ? ` · prova: melhor ${Math.round(ex.best * 100)}% em ${ex.tries} ${ex.tries === 1 ? 'tentativa' : 'tentativas'}${passed ? ' ✓' : ''}` : ''}
+                  </small>
+                </div>
+                {!isCur && <button className="btn btn-ghost pa-level-btn" onClick={() => onLevel(lv.id)}>Colocar aqui</button>}
+              </div>
+            )
+          })}
+        </div>
+      </Section>
+
+      <Section title={`🗺️ Lugares do Nível ${levelById(p.level).order}`}>
+        <div className="pa-worlds">
+          {levelById(p.level).worlds.map((w) => {
             const done = w.levels.filter((l) => (p.stars?.[l.id] ?? 0) > 0).length
             const got = w.levels.reduce((n, l) => n + (p.stars?.[l.id] ?? 0), 0)
             return (

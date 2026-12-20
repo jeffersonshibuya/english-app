@@ -140,3 +140,4 @@
 .pa-week-kid { gap: 10px; }
 .pa-week-kid .pa-dot { width: 18px; height: 18px; font-size: .6rem; }
 .pa-avatar.small { width: 30px; height: 30px; font-size: 1.4rem; }
+.pa-level-btn { flex: 0 0 auto; font-size: .8rem; padding: 6px 10px; border-radius: 12px; background: #efeaff; color: #5b3fd9; border-color: #d9cfff; }

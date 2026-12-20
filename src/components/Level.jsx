@@ -23,10 +23,11 @@ import Mascot from './Mascot'
 import Avatar from './Avatar'
 import { isLook } from '../lib/avatarLook'
 import { pick, sample, shuffle } from '../lib/util'
-import { INDEX, ALL_WORDS, LEVELS, gapFull } from '../data/levels/index.js'
-const WORLDS = LEVELS[0].worlds
+import { INDEX, ALL_WORDS, LEVELS, gapFull, levelContent } from '../data/levels/index.js'
+import { levelStars } from '../lib/levels'
 import { dueKeys } from '../lib/srs'
 import { speak } from '../lib/speech'
+import { useDifficulty } from '../lib/difficulty'
 
 const PRAISE = ['Muito bem!', 'Incrível!', 'Mandou bem!', 'Perfeito!', 'Uhuul!', 'Great job!', 'Awesome!']
 const TRY = ['Quase!', 'Tudo bem, vamos de novo depois!', 'Não desista!']
@@ -51,9 +52,17 @@ export function miniQueue(kind, pool, i = 0) {
 }
 
 const keyOf = (c) => c.kind === 'dialogueq' ? `${c.item.dialogue.title}: ${c.item.q.q}` : c.kind === 'dialogue' ? c.item.id : c.kind === 'build' ? c.item.words.join(' ') + (c.item.end ?? '') : MINI.includes(c.kind) ? 'game' : c.kind === 'storyq' ? `${c.item.story.id}:${c.item.q.q}` : c.kind === 'storyread' ? c.item.id : (c.kind === 'sentence' || c.kind === 'dictation' ? c.item.words.join(' ') : c.kind === 'gap' ? gapFull(c.item) : c.item.en)
-const wordOptions = (item, pool) => shuffle([item, ...pick(pool.filter((w) => w.en !== item.en && w.emoji !== item.emoji), 3)])
+// Options for a word: the right one plus n-1 others with different pictures.
+// similar (harder levels): prefer words that look alike (same first letter or close length).
+export function wordOptions(item, pool, n = 3, similar = false) {
+  const others = pool.filter((w) => w.en !== item.en && w.emoji !== item.emoji)
+  if (!similar) return shuffle([item, ...pick(others, n - 1)])
+  const close = (w) => (w.en[0]?.toLowerCase() === item.en[0]?.toLowerCase() ? 2 : 0) + (Math.abs(w.en.length - item.en.length) <= 1 ? 1 : 0)
+  const ranked = shuffle(others).sort((a, b) => close(b) - close(a))
+  return shuffle([item, ...ranked.slice(0, n - 1)])
+}
 
-function buildQueue(level, mode = 'normal') {
+function buildQueue(level, mode = 'normal', diff = {}) {
   const pool = shuffle(level.pool)
   const sentences = shuffle(level.sentences ?? [])
   const gaps = shuffle(level.gaps ?? [])
@@ -64,7 +73,8 @@ function buildQueue(level, mode = 'normal') {
   const plan = level.plan.map((k, i) => {
     if (mode === 'easy') return k === 'type' ? 'tiles' : k === 'dictation' ? 'sentence' : k
     if (mode === 'hard') return k === 'tiles' ? 'type' : k === 'sentence' && i % 2 ? 'dictation' : k === 'listen' && i % 3 === 2 ? 'type' : k
-    return k
+    // higher levels spell with the keyboard instead of letter tiles
+    return diff.typing && k === 'tiles' ? 'type' : k
   })
   return plan.map((kind, i) => {
     if (kind === 'sentence' || kind === 'dictation') return { kind, item: sentences[s++ % sentences.length], key: `${i}` }
@@ -76,7 +86,7 @@ function buildQueue(level, mode = 'normal') {
     if ((kind === 'tiles' || kind === 'complete' || kind === 'fix') && (!single(item) || item.en.length < 3)) kind = 'listen'
     if (kind === 'type' && mode === 'hard' && !single(item)) kind = 'listen'
     if (kind === 'verb' && !item.anim) kind = 'listen'
-    return { kind, item, options: wordOptions(item, [...level.pool, ...(level.review ?? [])]), key: `${i}` }
+    return { kind, item, options: wordOptions(item, [...level.pool, ...(level.review ?? [])], diff.choices ?? 3, diff.similar), key: `${i}` }
   })
 }
 
@@ -86,7 +96,6 @@ export const storyQueue = (story) => [
   ...story.questions.map((q, i) => ({ kind: 'storyq', item: { story, q }, options: shuffle(q.options), key: `q${i}` })),
 ]
 
-const totalStars = (profile) => Object.values(profile?.stars ?? {}).reduce((a, b) => a + b, 0)
 // One challenge for a known word, sentence or grammar item (practice and reviews).
 function challengeFor(k, i) {
   const { type, item } = INDEX[k]
@@ -109,32 +118,68 @@ export function buildPractice(mistakes) {
 
 // Daily mission: first the reviews that are due today (spaced review), then mixed challenges
 // from the levels the child has already played, 8 in total.
-export function buildMission(profile) {
+export function buildMission(profile, lv) {
   const due = dueKeys(profile.srs).filter((k) => INDEX[k]).slice(0, 6)
-  const rest = buildMixed(profile).slice(0, Math.max(2, 8 - due.length))
+  const rest = buildMixed(profile, lv).slice(0, Math.max(2, 8 - due.length))
   return [...due.map((k, i) => ({ ...challengeFor(k, i), review: true })), ...rest].map((c, i) => ({ ...c, key: `${i}` }))
 }
 export const dueCount = (profile) => dueKeys(profile.srs).filter((k) => INDEX[k]).length
 
-function buildMixed(profile) {
-  let levels = WORLDS.flatMap((w) => w.levels).filter((l) => profile.stars[l.id])
-  if (!levels.length) levels = [WORLDS[0].levels[0]]
-  const words = levels.flatMap((l) => l.pool)
-  const sentences = levels.flatMap((l) => l.sentences ?? [])
-  const gaps = levels.flatMap((l) => l.gaps ?? [])
+// Mixed challenges from lessons already played: mostly from the current level,
+// about 1 in 3 from levels before it (so nothing learned is forgotten).
+function buildMixed(profile, lv = LEVELS[0]) {
+  const played = (l) => profile.stars[l.id]
+  let cur = lv.worlds.flatMap((w) => w.levels).filter(played)
+  if (!cur.length) cur = [lv.worlds[0].levels[0]]
+  const old = LEVELS.filter((x) => x.order < lv.order).flatMap((x) => x.worlds.flatMap((w) => w.levels)).filter(played)
+  const from = (i) => (old.length && i % 3 === 2 ? old : cur)
+  const words = (i) => from(i).flatMap((l) => l.pool)
+  const sentences = (i) => from(i).flatMap((l) => l.sentences ?? [])
+  const gaps = (i) => from(i).flatMap((l) => l.gaps ?? [])
   const plan = ['listen', 'type', 'gap', 'sentence', 'build', 'dictation', 'type']
   return plan.map((kind, i) => {
-    if (kind === 'build') return { ...grammarRound(LEVELS[0].grammar, totalStars(profile), 1)[0], key: `${i}` }
-    if ((kind === 'sentence' || kind === 'dictation') && sentences.length) return { kind, item: sample(sentences), key: `${i}` }
-    if (kind === 'gap' && gaps.length) return { kind, item: sample(gaps), key: `${i}` }
-    const item = sample(words)
+    if (kind === 'build' && lv.grammar?.length) return { ...grammarRound(lv.grammar, levelStars(profile, lv), 1)[0], key: `${i}` }
+    if ((kind === 'sentence' || kind === 'dictation') && sentences(i).length) return { kind, item: sample(sentences(i)), key: `${i}` }
+    if (kind === 'gap' && gaps(i).length) return { kind, item: sample(gaps(i)), key: `${i}` }
+    const ws = words(i)
+    const item = sample(ws)
     const k = kind === 'type' || kind === 'listen' ? kind : 'listen'
-    return { kind: k, item, options: wordOptions(item, words.length >= 4 ? words : ALL_WORDS), key: `${i}` }
+    return { kind: k, item, options: wordOptions(item, ws.length >= 4 ? ws : ALL_WORDS, lv.difficulty?.choices ?? 3, lv.difficulty?.similar), key: `${i}` }
   })
 }
 
+// The level test ("Prova do nível"): 20 questions over the whole level, every skill.
+// No second chances inside the test; the score is the share of right answers.
+export function buildExam(lv) {
+  const { words, sentences, gaps } = levelContent(lv)
+  const singles = words.filter((w) => single(w) && w.en.length >= 3)
+  const d = lv.difficulty ?? {}
+  const wq = (kind, item, i) => ({ kind, item, options: wordOptions(item, words, d.choices ?? 3, d.similar), key: `${i}` })
+  const ws = shuffle(words)
+  const ss = shuffle(singles)
+  const out = []
+  ws.slice(0, 4).forEach((it) => out.push(wq('listen', it)))
+  ss.slice(0, 3).forEach((it) => out.push(wq('type', it)))
+  if (ss[3]) out.push(wq('complete', ss[3]))
+  if (ss[4]) out.push(wq('fix', ss[4]))
+  shuffle(gaps).slice(0, 4).forEach((it) => out.push({ kind: 'gap', item: it }))
+  // only the grammar steps the level teaches (Level 1's ladder goes further, for the games room)
+  const steps = lv.grammar?.slice(0, lv.exam.grammarSteps ?? lv.grammar.length) ?? []
+  if (steps.length) grammarRound(steps, 999, 3).filter((c) => c.kind === 'build').slice(0, 2).forEach((c) => out.push(c))
+  const sn = shuffle(sentences)
+  sn.slice(0, 2).forEach((it) => out.push({ kind: 'sentence', item: it }))
+  if (sn[2]) out.push({ kind: 'dictation', item: sn[2] })
+  let queue = shuffle(out)
+  const dlg = lv.dialogues?.length ? sample(lv.dialogues) : null
+  if (dlg) queue = [...queue, { kind: 'dialogue', item: dlg }, ...dlg.questions.slice(0, 2).map((q) => ({ kind: 'dialogueq', item: { dialogue: dlg, q }, options: shuffle(q.options) }))]
+  return queue.map((c, i) => ({ ...c, key: `${i}` }))
+}
+// Questions that count in the score (listening to the dialogue does not).
+export const examQuestions = (queue) => queue.filter((c) => c.kind !== 'dialogue' && c.kind !== 'storyread').length
+
 export default function Level({ level, initialQueue, mode = 'normal', onExit, onFinish, onAnswer, avatar }) {
-  const [queue, setQueue] = useState(() => initialQueue ?? buildQueue(level, mode))
+  const diff = useDifficulty()
+  const [queue, setQueue] = useState(() => initialQueue ?? buildQueue(level, mode, diff))
   const [idx, setIdx] = useState(0)
   const [errors, setErrors] = useState(0)
   const [missed, setMissed] = useState([]) // keys answered wrong
@@ -164,10 +209,10 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
         setErrors((e) => e + 1)
         setMissed((m) => [...m, key])
         // try it again at the end (only once)
-        setQueue((q) => (q[idx].retry ? q : [...q, { ...q[idx], retry: true, key: `${q[idx].key}r` }]))
+        if (!level.noRetry) setQueue((q) => (q[idx].retry ? q : [...q, { ...q[idx], retry: true, key: `${q[idx].key}r` }]))
       }
     },
-    [idx, queue, errors, missed, hits, onFinish, onAnswer]
+    [idx, queue, errors, missed, hits, onFinish, onAnswer, level.noRetry]
   )
 
   const next = useCallback(() => {

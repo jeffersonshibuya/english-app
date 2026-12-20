@@ -50,6 +50,26 @@ export const PUZZLES = {
   },
 }
 
+// Places of the newer levels have no hand-drawn scene: one is made from the place itself
+// (sky and ground by its theme, its picture in the middle, its decorations and words around).
+const THEME_COLORS = {
+  start: [['#b39ddb', '#ede7f6'], ['#80cbc4', '#00897b']], forest: [['#4fc3f7', '#b3e5fc'], ['#66bb6a', '#2e7d32']],
+  home: [['#ffab91', '#ffe0b2'], ['#a5d6a7', '#558b2f']], food: [['#f8bbd0', '#fff9c4'], ['#81c784', '#388e3c']],
+  school: [['#90caf9', '#e3f2fd'], ['#ffe082', '#ffb300']], day: [['#ffcc80', '#fff3e0'], ['#ce93d8', '#7b1fa2']],
+  night: [['#1a237e', '#3949ab'], ['#26a69a', '#004d40']], weather: [['#81d4fa', '#e1f5fe'], ['#aed581', '#689f38']],
+  town: [['#ffe0b2', '#fff8e1'], ['#b0bec5', '#546e7a']],
+}
+const SPOTS = [[60, 60, 46], [245, 55, 44], [45, 240, 56], [250, 245, 56], [150, 270, 40], [100, 120, 36], [215, 120, 36]]
+const cache = {}
+export function puzzleFor(world) {
+  if (PUZZLES[world.id]) return PUZZLES[world.id]
+  if (cache[world.id]) return cache[world.id]
+  const [sky, ground] = THEME_COLORS[world.theme] ?? THEME_COLORS.start
+  const emojis = [...(world.deco ?? []), ...world.levels[0].pool.map((w) => w.emoji)].filter((e, i, a) => a.indexOf(e) === i)
+  const items = [[world.placeEmoji, 150, 160, 110], ...SPOTS.map(([x, y, size], i) => [emojis[i % emojis.length], x, y, size])]
+  return (cache[world.id] = { title: world.place, sky, ground, horizon: 180, items })
+}
+
 export const worldStars = (profile, world) => world.levels.reduce((n, l) => n + (profile.stars[l.id] ?? 0), 0)
 
 export function puzzleState(profile, world) {

@@ -4,7 +4,7 @@ const KEY = 'englishQuest.v1'
 const empty = () => ({ profiles: [], activeId: null, settings: { sound: true, rewards: null } })
 
 // Older saves are upgraded in place, so nobody loses progress.
-const base = (p) => ({ stars: {}, mistakes: {}, played: 0, lastPlayed: null, days: [], medals: [], puzzles: {}, missions: [], redeemed: [], extras: null, srs: {}, recent: [], stories: [], homeDays: [], ...p })
+const base = (p) => ({ stars: {}, mistakes: {}, played: 0, lastPlayed: null, days: [], medals: [], puzzles: {}, missions: [], redeemed: [], extras: null, srs: {}, recent: [], stories: [], homeDays: [], level: 'L1', levelsPassed: [], exams: {}, ...p })
 // Saves from before points existed get the points their stars and missions would have earned.
 const upgrade = (p) => {
   const q = base(p)

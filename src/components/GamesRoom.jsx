@@ -6,7 +6,7 @@ import { canListen } from '../challenges/SayWord'
 
 export const GAMES = [
   { kind: 'explore3d', icon: '🏠', title: 'Explorar em 3D', desc: 'Gire a casinha (quarto, cozinha, escola, hospital) e encontre os objetos da lista' },
-  { kind: 'rush', icon: '⏱️', title: 'Corrida contra o tempo', desc: 'Arraste e toque rápido: 60 segundos!' },
+  { kind: 'rush', icon: '⏱️', title: 'Corrida contra o tempo', desc: 'Arraste e toque rápido, contra o relógio!' },
   { kind: 'spellbee', icon: '🐝', title: 'Soletração', desc: 'Ouça, escreva e suba os degraus' },
   { kind: 'memory', icon: '🧠', title: 'Jogo da memória', desc: 'Ache os pares e veja como se escreve' },
   { kind: 'wordsearch', icon: '🔎', title: 'Caça-palavras', desc: 'Encontre as palavras escondidas' },
@@ -20,14 +20,14 @@ export const GAMES = [
 ]
 
 // Free play with the words of the chosen world.
-export default function GamesRoom({ world, onPlay, onPuzzle, puzzleInfo, onBack, stories = [], storiesDone = [], onStory, home, homeDone, onHomeDone, tabs }) {
+export default function GamesRoom({ world, level, onPlay, onPuzzle, puzzleInfo, onBack, stories = [], storiesDone = [], onStory, home, homeDone, onHomeDone, tabs }) {
   const [gate, setGate] = useState(false)
   return (
     <div className="games-room">
       <div className="lhead games-head">
         <button className="lhead-back" onClick={onBack} aria-label="Voltar para a jornada">‹</button>
         <div className="lhead-title">
-          <small>Palavras de {world.place}</small>
+          <small>{level ? `Nível ${level.order} · ` : ""}Palavras de {world.place}</small>
           <h1>Sala de jogos</h1>
         </div>
         <span className="lhead-stars" aria-hidden="true">🎮</span>

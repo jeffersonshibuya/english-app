@@ -19,4 +19,6 @@ export default {
   grammar: GRAMMAR_STEPS,
   stories: STORIES,
   dialogues: DIALOGUES,
+  // the test uses only the first 4 grammar steps (present, can, there is, -ing); the rest of the ladder is extra practice
+  exam: { grammarSteps: 4 },
 }

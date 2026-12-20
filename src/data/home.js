@@ -23,8 +23,9 @@ export const HOME_MISSIONS = [
 ]
 
 // Same mission all day for each child, a different one tomorrow.
-export function homeMission(profileId, day) {
+// list: the missions of the level being played (level.homeMissions), or these general ones.
+export function homeMission(profileId, day, list = HOME_MISSIONS) {
   let h = 0
   for (const c of `${profileId}${day}`) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return HOME_MISSIONS[h % HOME_MISSIONS.length]
+  return list[h % list.length]
 }

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import PuzzleScene from './PuzzleScene'
 import Mascot from './Mascot'
-import { PIECES, PUZZLES, puzzleState, puzzleWords } from '../data/puzzles'
+import { PIECES, puzzleFor, puzzleState, puzzleWords } from '../data/puzzles'
 import Pic from './Pic'
 import { speak } from '../lib/speech'
 import { shuffle } from '../lib/util'
@@ -15,7 +15,7 @@ const ORDER = [4, 0, 8, 2, 6, 1, 7, 3, 5]
 
 export default function Puzzle({ worlds, worldIdx, setWorldIdx, profile, onPlace, onBack }) {
   const world = worlds[worldIdx]
-  const pz = PUZZLES[world.id]
+  const pz = puzzleFor(world)
   const st = puzzleState(profile, world)
   const earnedIds = ORDER.slice(0, st.earned)
   const tray = useMemo(() => shuffle(earnedIds.filter((i) => !st.placed.includes(i))), [world.id, st.earned, st.placed.length]) // eslint-disable-line
@@ -61,7 +61,7 @@ export default function Puzzle({ worlds, worldIdx, setWorldIdx, profile, onPlace
         <div className="world-title">
           <span>{world.emoji}</span>
           <div>
-            <small>Mundo {worldIdx + 1}</small>
+            <small>Lugar {worldIdx + 1}</small>
             <b>{pz.title}</b>
             <small>{st.done ? 'Completo!' : `${st.placed.length} de ${PIECES} peças no lugar`}</small>
           </div>
@@ -72,7 +72,7 @@ export default function Puzzle({ worlds, worldIdx, setWorldIdx, profile, onPlace
       <div className="puzzle-main">
         <motion.div className={`puzzle-board ${st.done ? 'done' : ''}`} key={world.id} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
           {st.done ? (
-            <PuzzleScene worldId={world.id} className="puzzle-full" />
+            <PuzzleScene world={world} className="puzzle-full" />
           ) : (
             Array.from({ length: PIECES }, (_, i) => (
               <motion.button
@@ -84,7 +84,7 @@ export default function Puzzle({ worlds, worldIdx, setWorldIdx, profile, onPlace
               >
                 {st.placed.includes(i) ? (
                   <motion.div initial={{ scale: 1.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="piece-fill">
-                    <PuzzleScene worldId={world.id} viewBox={cell(i)} />
+                    <PuzzleScene world={world} viewBox={cell(i)} />
                   </motion.div>
                 ) : (
                   <span className="slot-clue">

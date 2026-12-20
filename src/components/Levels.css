@@ -1,0 +1,60 @@
+/* Levels: the level badge on the journey, the "Níveis" road, the castle (level test) and the ceremony. */
+
+/* Level badge in the journey header (tap it to see all levels) */
+.jt-level { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 10px 4px 4px; border: 0; border-radius: 999px; background: #ffffff26; color: #fff; cursor: pointer; text-align: left; }
+.jt-level .jt-badge { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; font-size: 1.4rem; box-shadow: 0 3px 0 #3b198c4d; }
+.jt-level small { display: block; font-size: .65rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.jt-level b { display: block; font-size: 1.3rem; font-weight: 900; line-height: 1.05; white-space: nowrap; }
+.jt-level .jt-more { font-size: 1.6rem; font-weight: 900; opacity: .8; }
+
+/* Castle at the end of the trail */
+.exam-node .tnode-face { background: linear-gradient(180deg, #3949ab 0 52%, #1a237e 52% 100%); }
+.exam-stop .tcard b { color: #1a237e; }
+
+/* "Níveis" road */
+.levels-screen { gap: 12px; }
+.lv-road { display: flex; flex-direction: column; gap: 12px; padding-bottom: 96px; }
+.lv-card { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 22px; background: #fff; color: #2a1b5e; box-shadow: 0 5px 0 #3b198c33; border: 3px solid transparent; }
+.lv-card.current { border-color: var(--lv); box-shadow: 0 5px 0 #3b198c33, 0 0 0 5px color-mix(in srgb, var(--lv) 25%, transparent); }
+.lv-card.viewing:not(.current) { border-color: #b9a8ff; }
+.lv-card.locked { background: #f1eef9; color: #7a6fa3; }
+.lv-badge { position: relative; flex: 0 0 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--lv) 18%, #fff); font-size: 2rem; }
+.lv-card.locked .lv-badge { background: #e4def5; filter: grayscale(1); }
+.lv-badge i { position: absolute; right: -2px; bottom: -2px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #2fb36d; color: #fff; font-style: normal; font-weight: 900; font-size: .85rem; border: 2px solid #fff; }
+.lv-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.lv-tag { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .72rem; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; color: #5b3fd9; }
+.lv-card.locked .lv-tag { color: #8d84b3; }
+.lv-now, .lv-ok { padding: 2px 8px; border-radius: 999px; font-size: .66rem; letter-spacing: .03em; }
+.lv-now { background: var(--lv); color: #fff; }
+.lv-ok { background: #dff5e8; color: #1d7a48; }
+.lv-title { font-size: 1.3rem; font-weight: 900; }
+.lv-goal { font-size: .9rem; font-weight: 700; opacity: .8; }
+.lv-lock { font-size: .82rem; font-weight: 800; color: #8d84b3; }
+.lv-progress .place-bar { background: #ece7fb; }
+.lv-progress .place-bar span { background: var(--lv); }
+.lv-progress small { font-size: .78rem; font-weight: 800; opacity: .75; }
+.lv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.lv-actions .btn { font-size: .95rem; padding: 8px 16px; border-radius: 14px; }
+.lv-actions .btn-ghost { background: #efeaff; color: #5b3fd9; border-color: #d9cfff; }
+.lv-more { margin: 4px 0 0; text-align: center; color: #fff; font-weight: 800; opacity: .85; }
+
+/* After the test */
+.exam-end { padding-top: 3vh; gap: 10px; max-width: 640px; width: 100%; }
+.exam-score { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 24px; border-radius: 20px; background: #ffffff26; }
+.exam-score b { font-size: 3rem; line-height: 1; }
+.exam-score span { font-weight: 800; }
+.levelup-badge { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: #fff; font-size: 3.2rem; box-shadow: 0 0 0 8px color-mix(in srgb, var(--lv) 55%, transparent), 0 8px 0 #0003; }
+.certificate { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.certificate svg { width: min(100%, 520px); max-height: 34vh; height: auto; border-radius: 16px; box-shadow: 0 8px 0 #0002; }
+.levelup-rewards { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.levelup-medal { padding: 6px 12px; border-radius: 999px; background: #fff; color: #2a1b5e; font-weight: 900; }
+
+@media (max-width: 480px) {
+  .jt-level b { font-size: 1.1rem; }
+  .jt-level .jt-badge { width: 34px; height: 34px; font-size: 1.2rem; }
+  .lv-badge { flex-basis: 52px; height: 52px; font-size: 1.6rem; }
+  .exam-end h1 { font-size: 1.7rem; }
+  .exam-end .results-sub { font-size: 1rem; }
+  .levelup-badge { width: 72px; height: 72px; font-size: 2.4rem; }
+  .certificate .btn { font-size: 1rem; padding: 8px 16px; }
+}

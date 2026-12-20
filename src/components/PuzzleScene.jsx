@@ -1,9 +1,9 @@
-import { PUZZLES } from '../data/puzzles'
+import { puzzleFor } from '../data/puzzles'
 
 // Draws the world's scene. viewBox picks which part to show (a whole picture or one piece).
-export default function PuzzleScene({ worldId, viewBox = '0 0 300 300', className }) {
-  const pz = PUZZLES[worldId]
-  const id = `g-${worldId}`
+export default function PuzzleScene({ world, viewBox = '0 0 300 300', className }) {
+  const pz = puzzleFor(world)
+  const id = `g-${world.id}`
   return (
     <svg className={className} viewBox={viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden>
       <defs>
