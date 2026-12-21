@@ -1,0 +1,192 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index f401498..1956f78 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -1,5 +1,6 @@
+ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+ import { AnimatePresence, motion } from 'framer-motion'
++import ErrorBoundary from './components/ErrorBoundary'
+ import ProfileSelect from './components/ProfileSelect'
+ import ParentArea from './components/ParentArea'
+ import WorldMap, { worldUnlocked, TopBar, TabBar } from './components/WorldMap'
+@@ -193,7 +194,9 @@ export default function App() {
+       if (!got) note = 'Você já ganhou todos os pontos extras de hoje. Amanhã tem mais!'
+       return got
+     }
+-    missed.forEach((k) => (p.mistakes[k] = (p.mistakes[k] ?? 0) + 1))
++    // only what the practice round can train (words, sentences, gaps); old keys from games are dropped
++    missed.filter((k) => INDEX[k]).forEach((k) => (p.mistakes[k] = (p.mistakes[k] ?? 0) + 1))
++    Object.keys(p.mistakes).forEach((k) => !INDEX[k] && delete p.mistakes[k])
+     if (!special?.level.free) {
+       p.srs = review(p.srs, hits, missed, (k) => !!INDEX[k])
+       p.recent = [...(p.recent ?? []), ...hits.map(() => true), ...missed.map(() => false)].slice(-40)
+@@ -385,7 +388,9 @@ export default function App() {
+       <AnimatePresence mode="wait">
+         <motion.main key={screen === 'level' ? `level${run}` : screen} className="screen"
+           initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.25 }}>
+-          <DifficultyProvider value={lv.difficulty}>{view}</DifficultyProvider>
++          <ErrorBoundary resetKey={screen === 'level' ? `level${run}` : screen} onHome={() => { setSpecial(null); setScreen(profile ? 'journey' : 'profiles') }}>
++            <DifficultyProvider value={lv.difficulty}>{view}</DifficultyProvider>
++          </ErrorBoundary>
+         </motion.main>
+       </AnimatePresence>
+       <AnimatePresence>{showMedals && profile && <Medals profile={profile} onClose={() => setShowMedals(false)} />}</AnimatePresence>
+diff --git a/src/components/Level.jsx b/src/components/Level.jsx
+index cfaca2f..26260ae 100644
+--- a/src/components/Level.jsx
++++ b/src/components/Level.jsx
+@@ -23,7 +23,7 @@ import Mascot from './Mascot'
+ import Avatar from './Avatar'
+ import { isLook } from '../lib/avatarLook'
+ import { pick, sample, shuffle } from '../lib/util'
+-import { INDEX, ALL_WORDS, LEVELS, gapFull, levelContent } from '../data/levels/index.js'
++import { INDEX, ALL_WORDS, LEVELS, gapFull, levelContent, practiceKeys } from '../data/levels/index.js'
+ import { levelStars } from '../lib/levels'
+ import { dueKeys } from '../lib/srs'
+ import { speak } from '../lib/speech'
+@@ -117,11 +117,7 @@ function challengeFor(k, i) {
+ 
+ // Practice round made from the words and sentences a child got wrong most often.
+ export function buildPractice(mistakes) {
+-  const keys = Object.entries(mistakes)
+-    .filter(([k, n]) => n > 0 && INDEX[k])
+-    .sort((a, b) => b[1] - a[1])
+-    .slice(0, 8)
+-    .map(([k]) => k)
++  const keys = practiceKeys(mistakes).slice(0, 8)
+   return shuffle(keys).map(challengeFor)
+ }
+ 
+@@ -241,10 +237,13 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
+   }, [feedback, next])
+ 
+   const Comp = useMemo(
+-    () => ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword, storyread: StoryRead, storyq: StoryQuestion, phonics: Phonics, say: SayWord, dialogue: DialogueListen, dialogueq: DialogueQuestion, build: SentenceBuild, spellbee: SpellingBee, rush: TimeRush })[current.kind],
+-    [current.kind]
++    () => current && ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword, storyread: StoryRead, storyq: StoryQuestion, phonics: Phonics, say: SayWord, dialogue: DialogueListen, dialogueq: DialogueQuestion, build: SentenceBuild, spellbee: SpellingBee, rush: TimeRush })[current.kind],
++    [current]
+   )
+ 
++  // Nothing to play (e.g. no practice words left): say so instead of breaking the screen.
++  if (!current || !Comp) return <EmptyRound level={level} onExit={onExit} />
++
+   return (
+     <div className="level">
+       <div className="level-top">
+@@ -314,3 +313,16 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
+     </div>
+   )
+ }
++
++function EmptyRound({ level, onExit }) {
++  return (
++    <div className="level level-empty">
++      <div className="card" style={{ textAlign: 'center', padding: '2rem', margin: 'auto', maxWidth: 420 }}>
++        <div style={{ fontSize: '3rem' }} aria-hidden>{level.practice ? '🎉' : '🦉'}</div>
++        <h2>{level.practice ? 'Nenhum erro para treinar!' : 'Esta rodada está vazia'}</h2>
++        <p>{level.practice ? 'Você já treinou todas as palavras que errou. Continue jogando!' : 'Não encontramos atividades aqui. Tente outra lição.'}</p>
++        <button className="btn btn-primary" onClick={onExit}>Voltar</button>
++      </div>
++    </div>
++  )
++}
+diff --git a/src/components/ParentArea.jsx b/src/components/ParentArea.jsx
+index 7352e15..1dd0b82 100644
+--- a/src/components/ParentArea.jsx
++++ b/src/components/ParentArea.jsx
+@@ -4,7 +4,7 @@ import Avatar from './Avatar'
+ import { deletePhoto } from '../photo/photoStore'
+ import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
+ import { streak } from '../lib/storage'
+-import { LEVELS, INDEX, levelById } from '../data/levels/index.js'
++import { LEVELS, INDEX, levelById, practiceKeys } from '../data/levels/index.js'
+ import { wishList, decideWish } from '../lib/wishes'
+ import { askList, approveAsk, declineAsk } from '../lib/asks'
+ import { RewardEditor } from './Prizes'
+@@ -336,10 +336,9 @@ function KidDetail({ p, onBack, onCred, onRemove, onLevel, onGive }) {
+   const days = streak(p.days ?? [])
+   const earned = p.pointsTotal ?? 0
+   const spent = (p.redeemed ?? []).reduce((n, r) => n + (r.cost ?? 0), 0)
+-  const missed = Object.entries(p.mistakes ?? {})
+-    .filter(([, n]) => n > 0)
+-    .sort((a, b) => b[1] - a[1])
++  const missed = practiceKeys(p.mistakes)
+     .slice(0, 8)
++    .map((k) => [k, p.mistakes[k]])
+   const prizes = [...(p.redeemed ?? [])].sort((a, b) => (a.date < b.date ? 1 : -1))
+ 
+   return (
+diff --git a/src/components/WorldMap.jsx b/src/components/WorldMap.jsx
+index facdb56..5bdd543 100644
+--- a/src/components/WorldMap.jsx
++++ b/src/components/WorldMap.jsx
+@@ -4,6 +4,7 @@ import Mascot from './Mascot'
+ import Avatar from './Avatar'
+ import AvatarBuilder from './AvatarBuilder'
+ import { streak } from '../lib/storage'
++import { practiceKeys } from '../data/levels/index.js'
+ 
+ // Zig-zag trail of levels. Next level unlocks with at least 1 star.
+ const POS = [
+@@ -81,7 +82,7 @@ function Tab({ id, icon, label, onClick, badge, info, active }) {
+ 
+ // Bottom bar: a compact floating bar; the tab being viewed pops out of it.
+ export function TabBar({ active, profile, missionDone, reviews = 0, onJourney, onMission, onGames, onPrizes, onPractice }) {
+-  const toPractice = Object.values(profile.mistakes).filter((n) => n > 0).length
++  const toPractice = practiceKeys(profile.mistakes).length
+   return (
+     <nav className="tabbar" aria-label="Atalhos">
+       <Tab active={active} id="journey" icon="journey" label="Jornada" onClick={onJourney} />
+diff --git a/src/data/levels/index.js b/src/data/levels/index.js
+index cb1a989..7ba7a44 100644
+--- a/src/data/levels/index.js
++++ b/src/data/levels/index.js
+@@ -65,6 +65,13 @@ export const INDEX = (() => {
+   })))
+   return idx
+ })()
++// Mistakes that the practice round can train: only words, sentences and gaps (in INDEX).
++// Misses in mini games, stories, dialogues and grammar builds have no practice challenge.
++export const practiceKeys = (mistakes) =>
++  Object.entries(mistakes ?? {})
++    .filter(([k, n]) => n > 0 && INDEX[k])
++    .sort((a, b) => b[1] - a[1])
++    .map(([k]) => k)
+ export const ALL_WORDS = Object.values(INDEX).filter((x) => x.type === 'word').map((x) => x.item)
+ 
+ // The words, sentences and gaps of one level.
+diff --git a/src/index.css b/src/index.css
+index c8a7daf..0ca3dfa 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -1045,3 +1045,11 @@ img.edit-avatar { width: 64px; height: 64px; }
+   .tabbar { bottom: 0; border-radius: 22px 22px 0 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 18px #2a1b5e2e; }
+   .screen:has(.tabbar) { padding-bottom: 0; }
+ }
++
++/* Friendly error screen (src/components/ErrorBoundary.jsx) */
++.crash { min-height: 100%; display: grid; place-items: center; padding: 1.5rem; }
++.crash-card { background: #fff; color: #2b2b44; border-radius: 24px; padding: 2rem 1.5rem; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); }
++.crash-emoji { font-size: 3.5rem; line-height: 1; margin-bottom: 0.5rem; }
++.crash-card h2 { margin: 0.25rem 0 0.5rem; }
++.crash-card p { margin: 0 0 1.25rem; opacity: 0.8; }
++.crash-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+diff --git a/src/main.jsx b/src/main.jsx
+index f9b331b..1486583 100644
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -2,10 +2,13 @@ import { StrictMode } from 'react'
+ import { createRoot } from 'react-dom/client'
+ import './index.css'
+ import App from './App.jsx'
++import ErrorBoundary from './components/ErrorBoundary'
+ 
+ createRoot(document.getElementById('root')).render(
+   <StrictMode>
+-    <App />
++    <ErrorBoundary>
++      <App />
++    </ErrorBoundary>
+   </StrictMode>,
+ )
+ 
