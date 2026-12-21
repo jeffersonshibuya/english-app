@@ -65,6 +65,13 @@ export const INDEX = (() => {
   })))
   return idx
 })()
+// Mistakes that the practice round can train: only words, sentences and gaps (in INDEX).
+// Misses in mini games, stories, dialogues and grammar builds have no practice challenge.
+export const practiceKeys = (mistakes) =>
+  Object.entries(mistakes ?? {})
+    .filter(([k, n]) => n > 0 && INDEX[k])
+    .sort((a, b) => b[1] - a[1])
+    .map(([k]) => k)
 export const ALL_WORDS = Object.values(INDEX).filter((x) => x.type === 'word').map((x) => x.item)
 
 // The words, sentences and gaps of one level.

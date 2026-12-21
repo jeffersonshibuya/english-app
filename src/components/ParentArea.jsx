@@ -4,7 +4,7 @@ import Avatar from './Avatar'
 import { deletePhoto } from '../photo/photoStore'
 import { makeCred, checkCred, PASSWORD_MIN } from '../lib/password'
 import { streak } from '../lib/storage'
-import { LEVELS, INDEX, levelById } from '../data/levels/index.js'
+import { LEVELS, INDEX, levelById, practiceKeys } from '../data/levels/index.js'
 import { wishList, decideWish } from '../lib/wishes'
 import { askList, approveAsk, declineAsk } from '../lib/asks'
 import { RewardEditor } from './Prizes'
@@ -336,10 +336,9 @@ function KidDetail({ p, onBack, onCred, onRemove, onLevel, onGive }) {
   const days = streak(p.days ?? [])
   const earned = p.pointsTotal ?? 0
   const spent = (p.redeemed ?? []).reduce((n, r) => n + (r.cost ?? 0), 0)
-  const missed = Object.entries(p.mistakes ?? {})
-    .filter(([, n]) => n > 0)
-    .sort((a, b) => b[1] - a[1])
+  const missed = practiceKeys(p.mistakes)
     .slice(0, 8)
+    .map((k) => [k, p.mistakes[k]])
   const prizes = [...(p.redeemed ?? [])].sort((a, b) => (a.date < b.date ? 1 : -1))
 
   return (

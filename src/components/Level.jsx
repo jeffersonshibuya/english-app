@@ -23,7 +23,7 @@ import Mascot from './Mascot'
 import Avatar from './Avatar'
 import { isLook } from '../lib/avatarLook'
 import { pick, sample, shuffle } from '../lib/util'
-import { INDEX, ALL_WORDS, LEVELS, gapFull, levelContent } from '../data/levels/index.js'
+import { INDEX, ALL_WORDS, LEVELS, gapFull, levelContent, practiceKeys } from '../data/levels/index.js'
 import { levelStars } from '../lib/levels'
 import { dueKeys } from '../lib/srs'
 import { speak } from '../lib/speech'
@@ -117,11 +117,7 @@ function challengeFor(k, i) {
 
 // Practice round made from the words and sentences a child got wrong most often.
 export function buildPractice(mistakes) {
-  const keys = Object.entries(mistakes)
-    .filter(([k, n]) => n > 0 && INDEX[k])
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 8)
-    .map(([k]) => k)
+  const keys = practiceKeys(mistakes).slice(0, 8)
   return shuffle(keys).map(challengeFor)
 }
 
@@ -241,9 +237,12 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
   }, [feedback, next])
 
   const Comp = useMemo(
-    () => ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword, storyread: StoryRead, storyq: StoryQuestion, phonics: Phonics, say: SayWord, dialogue: DialogueListen, dialogueq: DialogueQuestion, build: SentenceBuild, spellbee: SpellingBee, rush: TimeRush })[current.kind],
-    [current.kind]
+    () => current && ({ listen: ListenPick, tiles: SpellTiles, type: SpellType, verb: VerbPick, sentence: SentenceBuild, gap: GapPick, dictation: Dictation, complete: CompleteWord, fix: FixWord, memory: MemoryGame, wordsearch: WordSearch, crossword: Crossword, storyread: StoryRead, storyq: StoryQuestion, phonics: Phonics, say: SayWord, dialogue: DialogueListen, dialogueq: DialogueQuestion, build: SentenceBuild, spellbee: SpellingBee, rush: TimeRush })[current.kind],
+    [current]
   )
+
+  // Nothing to play (e.g. no practice words left): say so instead of breaking the screen.
+  if (!current || !Comp) return <EmptyRound level={level} onExit={onExit} />
 
   return (
     <div className="level">
@@ -311,6 +310,19 @@ export default function Level({ level, initialQueue, mode = 'normal', onExit, on
           </motion.div>
         )}
       </AnimatePresence>
+    </div>
+  )
+}
+
+function EmptyRound({ level, onExit }) {
+  return (
+    <div className="level level-empty">
+      <div className="card" style={{ textAlign: 'center', padding: '2rem', margin: 'auto', maxWidth: 420 }}>
+        <div style={{ fontSize: '3rem' }} aria-hidden>{level.practice ? '🎉' : '🦉'}</div>
+        <h2>{level.practice ? 'Nenhum erro para treinar!' : 'Esta rodada está vazia'}</h2>
+        <p>{level.practice ? 'Você já treinou todas as palavras que errou. Continue jogando!' : 'Não encontramos atividades aqui. Tente outra lição.'}</p>
+        <button className="btn btn-primary" onClick={onExit}>Voltar</button>
+      </div>
     </div>
   )
 }

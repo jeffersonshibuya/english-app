@@ -4,6 +4,7 @@ import Mascot from './Mascot'
 import Avatar from './Avatar'
 import AvatarBuilder from './AvatarBuilder'
 import { streak } from '../lib/storage'
+import { practiceKeys } from '../data/levels/index.js'
 
 // Zig-zag trail of levels. Next level unlocks with at least 1 star.
 const POS = [
@@ -81,7 +82,7 @@ function Tab({ id, icon, label, onClick, badge, info, active }) {
 
 // Bottom bar: a compact floating bar; the tab being viewed pops out of it.
 export function TabBar({ active, profile, missionDone, reviews = 0, onJourney, onMission, onGames, onPrizes, onPractice }) {
-  const toPractice = Object.values(profile.mistakes).filter((n) => n > 0).length
+  const toPractice = practiceKeys(profile.mistakes).length
   return (
     <nav className="tabbar" aria-label="Atalhos">
       <Tab active={active} id="journey" icon="journey" label="Jornada" onClick={onJourney} />

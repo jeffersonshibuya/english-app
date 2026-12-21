@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import ErrorBoundary from './components/ErrorBoundary'
 import ProfileSelect from './components/ProfileSelect'
 import ParentArea from './components/ParentArea'
 import WorldMap, { worldUnlocked, TopBar, TabBar } from './components/WorldMap'
@@ -193,7 +194,9 @@ export default function App() {
       if (!got) note = 'Você já ganhou todos os pontos extras de hoje. Amanhã tem mais!'
       return got
     }
-    missed.forEach((k) => (p.mistakes[k] = (p.mistakes[k] ?? 0) + 1))
+    // only what the practice round can train (words, sentences, gaps); old keys from games are dropped
+    missed.filter((k) => INDEX[k]).forEach((k) => (p.mistakes[k] = (p.mistakes[k] ?? 0) + 1))
+    Object.keys(p.mistakes).forEach((k) => !INDEX[k] && delete p.mistakes[k])
     if (!special?.level.free) {
       p.srs = review(p.srs, hits, missed, (k) => !!INDEX[k])
       p.recent = [...(p.recent ?? []), ...hits.map(() => true), ...missed.map(() => false)].slice(-40)
@@ -385,7 +388,9 @@ export default function App() {
       <AnimatePresence mode="wait">
         <motion.main key={screen === 'level' ? `level${run}` : screen} className="screen"
           initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.25 }}>
-          <DifficultyProvider value={lv.difficulty}>{view}</DifficultyProvider>
+          <ErrorBoundary resetKey={screen === 'level' ? `level${run}` : screen} onHome={() => { setSpecial(null); setScreen(profile ? 'journey' : 'profiles') }}>
+            <DifficultyProvider value={lv.difficulty}>{view}</DifficultyProvider>
+          </ErrorBoundary>
         </motion.main>
       </AnimatePresence>
       <AnimatePresence>{showMedals && profile && <Medals profile={profile} onClose={() => setShowMedals(false)} />}</AnimatePresence>

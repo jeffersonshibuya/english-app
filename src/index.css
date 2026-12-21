@@ -1045,3 +1045,11 @@ img.edit-avatar { width: 64px; height: 64px; }
   .tabbar { bottom: 0; border-radius: 22px 22px 0 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 18px #2a1b5e2e; }
   .screen:has(.tabbar) { padding-bottom: 0; }
 }
+
+/* Friendly error screen (src/components/ErrorBoundary.jsx) */
+.crash { min-height: 100%; display: grid; place-items: center; padding: 1.5rem; }
+.crash-card { background: #fff; color: #2b2b44; border-radius: 24px; padding: 2rem 1.5rem; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); }
+.crash-emoji { font-size: 3.5rem; line-height: 1; margin-bottom: 0.5rem; }
+.crash-card h2 { margin: 0.25rem 0 0.5rem; }
+.crash-card p { margin: 0 0 1.25rem; opacity: 0.8; }
+.crash-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
